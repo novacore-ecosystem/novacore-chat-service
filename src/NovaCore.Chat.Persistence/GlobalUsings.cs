@@ -1,9 +1,17 @@
 global using Microsoft.EntityFrameworkCore;
 global using Microsoft.EntityFrameworkCore.Metadata.Builders;
-
 global using NovaCore.BuildingBlock.Application.Abstractions.Common;
 global using NovaCore.BuildingBlock.Application.Abstractions.Persistence;
 global using NovaCore.BuildingBlock.Persistence;
 global using NovaCore.BuildingBlock.Persistence.Ef.Configurations;
 global using NovaCore.BuildingBlock.Persistence.Repository;
-
+global using NovaCore.Chat.Domain.Contacts;
+global using NovaCore.Chat.Domain.Conversations;
+global using NovaCore.Chat.Domain.Conversations.Enums;
+global using NovaCore.Chat.Domain.Messages;
+global using NovaCore.Chat.Domain.Queues;
+global using NovaCore.Chat.Domain.ReasonSuggestions;
+global using NovaCore.Chat.Domain.Tags;
+global using NovaCore.Chat.Domain.ValueObjects;
+global using NovaCore.Chat.Domain.Messages.Enums;
+global using NovaCore.Chat.Domain.Messages.ValueObjects;
