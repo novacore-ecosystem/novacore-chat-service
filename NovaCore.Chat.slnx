@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/NovaCore.Chat.API/NovaCore.Chat.API.csproj" />
+    <Project Path="src/NovaCore.Chat.Application/NovaCore.Chat.Application.csproj" />
+    <Project Path="src/NovaCore.Chat.DbMigrator/NovaCore.Chat.DbMigrator.csproj" />
+    <Project Path="src/NovaCore.Chat.Domain/NovaCore.Chat.Domain.csproj" />
+    <Project Path="src/NovaCore.Chat.Infrastructure/NovaCore.Chat.Infrastructure.csproj" />
+    <Project Path="src/NovaCore.Chat.Persistence/NovaCore.Chat.Persistence.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/NovaCore.Chat.UnitTests/NovaCore.Chat.UnitTests.csproj" />
+  </Folder>
+</Solution>
