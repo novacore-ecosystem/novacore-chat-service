@@ -183,6 +183,19 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
 
     #endregion
 
+    /// <summary>
+    /// Takes the position of the next message.
+    /// </summary>
+    /// <param name="now">Current time</param>
+    /// <returns>The position</returns>
+    public long Advance(DateTime now)
+    {
+        EnsureNotClosed();
+        LastActivityAt = now;
+
+        return ++LastMessageSequence;
+    }
+
     #region Membership
 
     // Who is in the conversation and what role they hold.
