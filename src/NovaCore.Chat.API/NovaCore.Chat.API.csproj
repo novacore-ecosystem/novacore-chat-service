@@ -16,8 +16,6 @@
     <PackageReference Include="NovaCore.BuildingBlock.MultiTenancy.Web" />
     <PackageReference Include="NovaCore.BuildingBlock.Vault" />
     <PackageReference Include="Carter" />
-    <PackageReference Include="Microsoft.AspNetCore.SignalR.StackExchangeRedis" />
-    <PackageReference Include="MessagePack" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
   </ItemGroup>
 

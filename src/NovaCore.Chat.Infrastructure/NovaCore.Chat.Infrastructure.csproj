@@ -21,6 +21,8 @@
     <PackageReference Include="NovaCore.BuildingBlock.MultiTenancy" />
     <PackageReference Include="NovaCore.BuildingBlock.MultiTenancy.Grpc" />
     <PackageReference Include="MongoDB.Driver" />
+    <PackageReference Include="Microsoft.AspNetCore.SignalR.StackExchangeRedis" />
+    <PackageReference Include="MessagePack" />
   </ItemGroup>
 
 </Project>
