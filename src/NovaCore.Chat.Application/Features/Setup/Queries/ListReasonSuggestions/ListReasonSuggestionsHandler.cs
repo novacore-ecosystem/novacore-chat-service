@@ -9,6 +9,7 @@ public sealed class ListReasonSuggestionsHandler(
     {
         var records = await setupReadService.ListReasonSuggestionsAsync(ct);
         var items = records
+            .Where(x => !request.ActiveOnly || x.IsActive)
             .Select(ReasonSuggestionDto.From)
             .ToList();
 
