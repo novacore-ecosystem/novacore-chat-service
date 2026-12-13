@@ -1,6 +1,7 @@
 namespace NovaCore.Chat.Application.Features.Setup.Commands.CreateTag;
 
 public sealed class CreateTagHandler(
+    ISupportSetupReadService setupReadService,
     ISupportSetupWriteService setupWriteService) : ICommandHandler<CreateTagCommand, Guid>
 {
     public async Task<Guid> Handle(
@@ -8,6 +9,10 @@ public sealed class CreateTagHandler(
         CancellationToken ct = default)
     {
         var code = Code.Create(request.Code);
+        var existing = await setupReadService.ListTagsAsync(ct);
+        if (existing.Any(x => x.Code.Value == code.Value))
+            throw new ConflictException($"The tag code '{code.Value}' is already used.");
+
         var tag = Tag.Create(
             code,
             request.Name,

@@ -1,6 +1,7 @@
 namespace NovaCore.Chat.Application.Features.Setup.Commands.CreateQueue;
 
 public sealed class CreateQueueHandler(
+    ISupportSetupReadService setupReadService,
     ISupportSetupWriteService setupWriteService) : ICommandHandler<CreateQueueCommand, Guid>
 {
     public async Task<Guid> Handle(
@@ -8,6 +9,10 @@ public sealed class CreateQueueHandler(
         CancellationToken ct = default)
     {
         var code = Code.Create(request.Code);
+        var existing = await setupReadService.ListQueuesAsync(ct);
+        if (existing.Any(x => x.Code.Value == code.Value))
+            throw new ConflictException($"The queue code '{code.Value}' is already used.");
+
         var queue = SupportQueue.Create(
             code,
             request.Name,
