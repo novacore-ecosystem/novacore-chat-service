@@ -13,6 +13,13 @@ public sealed class PinnedMessage : BaseEntity
     {
     }
 
+    /// <summary>
+    /// Creates a pin.
+    /// </summary>
+    /// <param name="conversationId">Conversation id</param>
+    /// <param name="messageId">Message id</param>
+    /// <param name="pinnedBy">Pinned by</param>
+    /// <returns>The pin</returns>
     internal static PinnedMessage Create(
         Guid conversationId,
         Guid messageId,

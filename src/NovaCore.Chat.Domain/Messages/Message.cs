@@ -215,6 +215,9 @@ public sealed class Message : AggregateRoot<Guid>
 
     #endregion
 
+    /// <summary>
+    /// Stops changes to a recalled message.
+    /// </summary>
     private void EnsureActive()
     {
         if (Status != MessageStatus.Active)

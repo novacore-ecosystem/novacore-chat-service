@@ -11,6 +11,12 @@ public sealed class ConversationTag : BaseEntity
     {
     }
 
+    /// <summary>
+    /// Puts a label on a conversation.
+    /// </summary>
+    /// <param name="conversationId">Conversation id</param>
+    /// <param name="tagId">Tag id</param>
+    /// <returns>The link</returns>
     internal static ConversationTag Create(
         Guid conversationId,
         Guid tagId)

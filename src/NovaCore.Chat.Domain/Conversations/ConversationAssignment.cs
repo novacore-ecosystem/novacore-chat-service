@@ -25,6 +25,17 @@ public sealed class ConversationAssignment : BaseEntity<Guid>
     {
     }
 
+    /// <summary>
+    /// Creates a history line.
+    /// </summary>
+    /// <param name="conversationId">Conversation id</param>
+    /// <param name="action">Action</param>
+    /// <param name="outcome">Outcome</param>
+    /// <param name="actorId">Actor id</param>
+    /// <param name="previousAssigneeId">Previous assignee id</param>
+    /// <param name="newAssigneeId">New assignee id</param>
+    /// <param name="reason">Reason</param>
+    /// <returns>The line</returns>
     internal static ConversationAssignment Create(
         Guid conversationId,
         AssignmentAction action,

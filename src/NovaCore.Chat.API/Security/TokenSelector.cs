@@ -47,6 +47,12 @@ internal static class TokenSelector
             : AuthSchemes.User;
     }
 
+    /// <summary>
+    /// Whether a token claims the guest audience.
+    /// </summary>
+    /// <param name="token">Token</param>
+    /// <param name="guestAudience">Guest audience</param>
+    /// <returns>True for a guest token</returns>
     private static bool IsGuestToken(
         string? token,
         string guestAudience)

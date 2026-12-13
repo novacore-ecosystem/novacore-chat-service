@@ -26,7 +26,10 @@ public sealed class ConversationWriteService(
         return await ChangeAsync(
             id,
             IncludeMembers,
-            x => x.Rename(title, description, avatarUrl),
+            x => x.Rename(
+                title,
+                description,
+                avatarUrl),
             ct);
     }
 
@@ -373,11 +376,25 @@ public sealed class ConversationWriteService(
         return conversation;
     }
 
+    /// <summary>
+    /// Current time.
+    /// </summary>
+    /// <returns>UTC time</returns>
     private DateTime Now() => timeProvider.GetUtcNow().UtcDateTime;
 
+    /// <summary>
+    /// Loads the participants.
+    /// </summary>
+    /// <param name="query">Query</param>
+    /// <returns>The query</returns>
     private static IQueryable<Conversation> IncludeMembers(IQueryable<Conversation> query)
         => query.Include(x => x.Participants);
 
+    /// <summary>
+    /// Loads what support actions change.
+    /// </summary>
+    /// <param name="query">Query</param>
+    /// <returns>The query</returns>
     private static IQueryable<Conversation> IncludeSupport(IQueryable<Conversation> query)
         => query
             .AsSplitQuery()
@@ -385,9 +402,19 @@ public sealed class ConversationWriteService(
             .Include(x => x.Transfers)
             .Include(x => x.Assignments);
 
+    /// <summary>
+    /// Loads the notes.
+    /// </summary>
+    /// <param name="query">Query</param>
+    /// <returns>The query</returns>
     private static IQueryable<Conversation> IncludeNotes(IQueryable<Conversation> query)
         => query.Include(x => x.Notes);
 
+    /// <summary>
+    /// Loads the pins.
+    /// </summary>
+    /// <param name="query">Query</param>
+    /// <returns>The query</returns>
     private static IQueryable<Conversation> IncludePins(IQueryable<Conversation> query)
         => query
             .AsSplitQuery()

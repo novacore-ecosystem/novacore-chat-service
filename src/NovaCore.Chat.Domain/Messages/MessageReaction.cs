@@ -15,6 +15,13 @@ public sealed class MessageReaction : BaseEntity
     {
     }
 
+    /// <summary>
+    /// Creates a reaction.
+    /// </summary>
+    /// <param name="messageId">Message id</param>
+    /// <param name="participantId">Participant id</param>
+    /// <param name="type">Type</param>
+    /// <returns>The reaction</returns>
     internal static MessageReaction Create(
         Guid messageId,
         Guid participantId,
@@ -26,5 +33,9 @@ public sealed class MessageReaction : BaseEntity
             Type = type,
         };
 
+    /// <summary>
+    /// Changes the reaction.
+    /// </summary>
+    /// <param name="type">Type</param>
     internal void Change(ReactionType type) => Type = type;
 }

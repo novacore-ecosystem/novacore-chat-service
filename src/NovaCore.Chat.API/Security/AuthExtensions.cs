@@ -33,7 +33,10 @@ internal static class AuthExtensions
             .ValidateOnStart();
 
         services.AddAuthentication(AuthSchemes.Any)
-            .AddPolicyScheme(AuthSchemes.Any, AuthSchemes.Any, _ => { })
+            .AddPolicyScheme(
+                AuthSchemes.Any,
+                AuthSchemes.Any,
+                _ => { })
             .AddJwtBearer(AuthSchemes.User)
             .AddJwtBearer(AuthSchemes.Guest);
 
@@ -48,6 +51,10 @@ internal static class AuthExtensions
         return services;
     }
 
+    /// <summary>
+    /// Lets the token of a request pick the scheme that validates it.
+    /// </summary>
+    /// <param name="services">Services</param>
     private static void AddSchemeSelection(this IServiceCollection services)
     {
         services.AddOptions<Microsoft.AspNetCore.Authentication.PolicySchemeOptions>(AuthSchemes.Any)
@@ -59,6 +66,10 @@ internal static class AuthExtensions
             });
     }
 
+    /// <summary>
+    /// Sets what user tokens must carry.
+    /// </summary>
+    /// <param name="services">Services</param>
     private static void AddUserTokens(this IServiceCollection services)
     {
         services.AddOptions<JwtBearerOptions>(AuthSchemes.User)
@@ -72,6 +83,10 @@ internal static class AuthExtensions
             });
     }
 
+    /// <summary>
+    /// Sets what guest tokens must carry.
+    /// </summary>
+    /// <param name="services">Services</param>
     private static void AddGuestTokens(this IServiceCollection services)
     {
         services.AddOptions<JwtBearerOptions>(AuthSchemes.Guest)
@@ -106,6 +121,11 @@ internal static class AuthExtensions
         bearer.Events = new JwtBearerEvents { OnMessageReceived = ReadHubToken };
     }
 
+    /// <summary>
+    /// Takes the token from the header or the live connection query.
+    /// </summary>
+    /// <param name="context">Context</param>
+    /// <returns>A completed task</returns>
     private static Task ReadHubToken(MessageReceivedContext context)
     {
         context.Token = TokenSelector.ReadToken(context.Request, ChatHub.Path);
@@ -129,17 +149,33 @@ internal static class AuthExtensions
             .AddPolicy(ChatHub.PolicyName, policy => policy.RequireAuthenticatedUser());
     }
 
+    /// <summary>
+    /// Whether the signing settings are complete.
+    /// </summary>
+    /// <param name="settings">Settings</param>
+    /// <returns>True when complete</returns>
     private static bool HasSigningSettings(JwtSettings settings)
         => settings.SecretKey.Length >= 32
             && !string.IsNullOrWhiteSpace(settings.Issuer)
             && !string.IsNullOrWhiteSpace(settings.Audience);
 
+    /// <summary>
+    /// Whether the signing settings are complete.
+    /// </summary>
+    /// <param name="settings">Settings</param>
+    /// <returns>True when complete</returns>
     private static bool HasSigningSettings(GuestTokenSettings settings)
         => settings.SecretKey.Length >= 32
             && !string.IsNullOrWhiteSpace(settings.Issuer)
             && !string.IsNullOrWhiteSpace(settings.Audience)
             && settings.Lifetime > TimeSpan.Zero;
 
+    /// <summary>
+    /// Whether guest tokens cannot be mistaken for user tokens.
+    /// </summary>
+    /// <param name="guest">Guest</param>
+    /// <param name="user">User</param>
+    /// <returns>True when apart</returns>
     private static bool IsApartFromUserTokens(
         GuestTokenSettings guest,
         IOptions<JwtSettings> user)

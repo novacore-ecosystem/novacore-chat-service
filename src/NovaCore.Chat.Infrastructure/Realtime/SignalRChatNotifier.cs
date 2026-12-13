@@ -60,7 +60,10 @@ public sealed class SignalRChatNotifier(
         {
             await hubContext.Clients
                 .Groups(groups)
-                .SendAsync(eventName, payload, ct);
+                .SendAsync(
+                    eventName,
+                    payload,
+                    ct);
         }
         catch (Exception error) when (error is not OperationCanceledException)
         {

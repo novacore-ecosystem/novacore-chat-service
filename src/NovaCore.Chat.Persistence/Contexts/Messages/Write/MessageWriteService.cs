@@ -40,7 +40,10 @@ public sealed class MessageWriteService(
                         ct);
                 if (existing is not null)
                 {
-                    sent = new SentMessage(existing, conversation, IsNew: false);
+                    sent = new SentMessage(
+                        existing,
+                        conversation,
+                        IsNew: false);
                     return;
                 }
 
@@ -54,7 +57,10 @@ public sealed class MessageWriteService(
                 await messageRepository.AddAsync(message, ct);
                 conversation.FindActive(senderId)?.MarkRead(sequence);
 
-                sent = new SentMessage(message, conversation, IsNew: true);
+                sent = new SentMessage(
+                    message,
+                    conversation,
+                    IsNew: true);
             },
             ct: ct);
 
@@ -83,7 +89,10 @@ public sealed class MessageWriteService(
                     content);
                 await messageRepository.AddAsync(message, ct);
 
-                sent = new SentMessage(message, conversation, IsNew: true);
+                sent = new SentMessage(
+                    message,
+                    conversation,
+                    IsNew: true);
             },
             ct: ct);
 
@@ -166,6 +175,11 @@ public sealed class MessageWriteService(
         return conversation.Advance(timeProvider.GetUtcNow().UtcDateTime);
     }
 
+    /// <summary>
+    /// Loads the reactions.
+    /// </summary>
+    /// <param name="query">Query</param>
+    /// <returns>The query</returns>
     private static IQueryable<Message> IncludeReactions(IQueryable<Message> query)
         => query.Include(x => x.Reactions);
 }

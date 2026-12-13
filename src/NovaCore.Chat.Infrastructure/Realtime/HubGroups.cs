@@ -20,5 +20,10 @@ internal static class HubGroups
     /// <returns>Group name</returns>
     internal static string Staff(Guid? tenantId) => $"{Prefix(tenantId)}:staff";
 
+    /// <summary>
+    /// Start of a group name of a tenant.
+    /// </summary>
+    /// <param name="tenantId">Tenant id</param>
+    /// <returns>The prefix</returns>
     private static string Prefix(Guid? tenantId) => tenantId?.ToString() ?? "host";
 }

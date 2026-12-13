@@ -35,6 +35,12 @@ public sealed class MessageAttachment : BaseEntity<Guid>
     {
     }
 
+    /// <summary>
+    /// Creates an attachment.
+    /// </summary>
+    /// <param name="messageId">Message id</param>
+    /// <param name="attachment">Attachment</param>
+    /// <returns>The attachment</returns>
     internal static MessageAttachment Create(
         Guid messageId,
         NewAttachment attachment)

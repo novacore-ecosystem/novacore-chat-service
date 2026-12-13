@@ -30,7 +30,10 @@ public sealed record MessageDto(
             .ToList();
         var mentions = message.Mentions
             .Where(_ => !isRecalled)
-            .Select(x => new MentionDto(x.ParticipantId, x.Offset, x.Length))
+            .Select(x => new MentionDto(
+                x.ParticipantId,
+                x.Offset,
+                x.Length))
             .ToList();
         var reactions = message.Reactions
             .Where(_ => !isRecalled)

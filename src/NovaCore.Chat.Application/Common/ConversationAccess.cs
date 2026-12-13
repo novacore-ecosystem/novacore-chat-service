@@ -72,6 +72,12 @@ public static class ConversationAccess
         return ids;
     }
 
+    /// <summary>
+    /// Whether support staff may read it without being a member.
+    /// </summary>
+    /// <param name="conversation">Conversation</param>
+    /// <param name="actor">Actor</param>
+    /// <returns>True when allowed</returns>
     private static bool IsSupervisedBy(
         Conversation conversation,
         IChatActor actor)

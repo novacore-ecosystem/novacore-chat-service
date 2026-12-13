@@ -20,6 +20,14 @@ public sealed class ConversationNote : BaseEntity<Guid>, IAuditable
     {
     }
 
+    /// <summary>
+    /// Creates an internal note.
+    /// </summary>
+    /// <param name="conversationId">Conversation id</param>
+    /// <param name="authorId">Author id</param>
+    /// <param name="content">Content</param>
+    /// <param name="isPinned">Is pinned</param>
+    /// <returns>The note</returns>
     internal static ConversationNote Create(
         Guid conversationId,
         Guid authorId,
@@ -37,6 +45,12 @@ public sealed class ConversationNote : BaseEntity<Guid>, IAuditable
             IsPinned = isPinned,
         };
 
+    /// <summary>
+    /// Changes the note.
+    /// </summary>
+    /// <param name="editorId">Editor id</param>
+    /// <param name="content">Content</param>
+    /// <param name="isPinned">Is pinned</param>
     internal void Update(
         Guid editorId,
         string content,

@@ -77,6 +77,14 @@ public sealed class ConversationParticipant : BaseEntity, IAuditable
         MutedUntil = mutedUntil;
     }
 
+    /// <summary>
+    /// Creates an active membership.
+    /// </summary>
+    /// <param name="conversationId">Conversation id</param>
+    /// <param name="participantId">Participant id</param>
+    /// <param name="kind">Kind</param>
+    /// <param name="role">Role</param>
+    /// <returns>The participant</returns>
     internal static ConversationParticipant Create(
         Guid conversationId,
         Guid participantId,
@@ -93,6 +101,9 @@ public sealed class ConversationParticipant : BaseEntity, IAuditable
             NotificationMode = NotificationMode.All,
         };
 
+    /// <summary>
+    /// Brings a former participant back.
+    /// </summary>
     internal void Rejoin()
     {
         if (IsActive) return;
@@ -103,8 +114,16 @@ public sealed class ConversationParticipant : BaseEntity, IAuditable
         LeftAt = null;
     }
 
+    /// <summary>
+    /// Changes the role.
+    /// </summary>
+    /// <param name="role">Role</param>
     internal void ChangeRole(ParticipantRole role) => Role = role;
 
+    /// <summary>
+    /// Ends the membership.
+    /// </summary>
+    /// <param name="status">Status</param>
     internal void End(ParticipantStatus status)
     {
         Status = status;

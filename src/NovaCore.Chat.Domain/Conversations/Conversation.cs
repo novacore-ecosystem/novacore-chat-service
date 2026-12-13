@@ -666,6 +666,9 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
             throw ExceptionFactory.InvalidStatus("The conversation is closed.");
     }
 
+    /// <summary>
+    /// Stops group actions on other conversations.
+    /// </summary>
     private void EnsureGroup()
     {
         if (Type != ConversationType.Group)
@@ -674,12 +677,19 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
         EnsureNotClosed();
     }
 
+    /// <summary>
+    /// Stops support actions on other conversations.
+    /// </summary>
     private void EnsureSupport()
     {
         if (Type != ConversationType.Support)
             throw ExceptionFactory.InvalidState("Only support conversations support this.");
     }
 
+    /// <summary>
+    /// Stops users who do not own the conversation.
+    /// </summary>
+    /// <param name="userId">User id</param>
     private void EnsureAssignee(Guid userId)
     {
         EnsureSupport();
@@ -688,14 +698,30 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
             throw ExceptionFactory.InvalidState("Only the assignee can do this.");
     }
 
+    /// <summary>
+    /// Reads a current participant.
+    /// </summary>
+    /// <param name="participantId">Participant id</param>
+    /// <returns>The participant</returns>
     private ConversationParticipant GetActive(Guid participantId)
         => FindActive(participantId)
             ?? throw ExceptionFactory.EntityNotFound<ConversationParticipant>(participantId);
 
+    /// <summary>
+    /// Reads a note.
+    /// </summary>
+    /// <param name="noteId">Note id</param>
+    /// <returns>The note</returns>
     private ConversationNote GetNote(Guid noteId)
         => Notes.FirstOrDefault(x => x.Id == noteId)
             ?? throw ExceptionFactory.EntityNotFound<ConversationNote>(noteId);
 
+    /// <summary>
+    /// Reads an invitation that can still be answered.
+    /// </summary>
+    /// <param name="transferId">Transfer id</param>
+    /// <param name="now">Now</param>
+    /// <returns>The invitation</returns>
     private ConversationTransfer GetAnswerable(
         Guid transferId,
         DateTime now)
@@ -710,6 +736,12 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
         return transfer;
     }
 
+    /// <summary>
+    /// Adds a participant, or brings a former one back.
+    /// </summary>
+    /// <param name="participantId">Participant id</param>
+    /// <param name="kind">Kind</param>
+    /// <param name="role">Role</param>
     private void Join(
         Guid participantId,
         ParticipantKind kind,
@@ -730,6 +762,10 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
         Participants.Add(joined);
     }
 
+    /// <summary>
+    /// Makes a user the owner of the conversation.
+    /// </summary>
+    /// <param name="userId">User id</param>
     private void AssignTo(Guid userId)
     {
         AssigneeId = userId;
@@ -737,6 +773,14 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
         Join(userId, ParticipantKind.User);
     }
 
+    /// <summary>
+    /// Resolves an invitation and records its outcome.
+    /// </summary>
+    /// <param name="transfer">Transfer</param>
+    /// <param name="status">Status</param>
+    /// <param name="outcome">Outcome</param>
+    /// <param name="actorId">Actor id</param>
+    /// <param name="now">Now</param>
     private void EndTransfer(
         ConversationTransfer transfer,
         TransferStatus status,
@@ -754,6 +798,15 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
             transfer.Reason);
     }
 
+    /// <summary>
+    /// Adds a line to the assignment history.
+    /// </summary>
+    /// <param name="action">Action</param>
+    /// <param name="outcome">Outcome</param>
+    /// <param name="actorId">Actor id</param>
+    /// <param name="previousAssigneeId">Previous assignee id</param>
+    /// <param name="newAssigneeId">New assignee id</param>
+    /// <param name="reason">Reason</param>
     private void Record(
         AssignmentAction action,
         AssignmentOutcome outcome,
@@ -773,6 +826,9 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
         Assignments.Add(assignment);
     }
 
+    /// <summary>
+    /// Closes the conversation for good.
+    /// </summary>
     private void Close()
     {
         Status = ConversationStatus.Closed;

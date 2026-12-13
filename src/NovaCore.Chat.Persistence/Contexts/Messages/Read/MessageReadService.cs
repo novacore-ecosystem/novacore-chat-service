@@ -38,7 +38,10 @@ public sealed class MessageReadService(ChatDbContext context)
             ? query.OrderBy(x => x.Sequence)
             : query.OrderByDescending(x => x.Sequence);
         var messages = await ordered
-            .Take(Math.Clamp(limit, 1, _maxLimit))
+            .Take(Math.Clamp(
+                limit,
+                1,
+                _maxLimit))
             .ToListAsync(ct);
 
         if (!isForward)
@@ -61,7 +64,10 @@ public sealed class MessageReadService(ChatDbContext context)
             .Where(x => !context.HiddenMessages.Any(h => h.MessageId == x.Id && h.ParticipantId == participantId))
             .OrderBy(x => x.UpdatedAt)
             .ThenBy(x => x.Id)
-            .Take(Math.Clamp(limit, 1, _maxLimit))
+            .Take(Math.Clamp(
+                limit,
+                1,
+                _maxLimit))
             .ToListAsync(ct);
     }
 

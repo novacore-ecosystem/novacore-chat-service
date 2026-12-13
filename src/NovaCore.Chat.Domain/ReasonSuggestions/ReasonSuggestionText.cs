@@ -18,6 +18,13 @@ public sealed class ReasonSuggestionText : BaseEntity, IAuditable
     {
     }
 
+    /// <summary>
+    /// Creates a translation.
+    /// </summary>
+    /// <param name="reasonSuggestionId">Reason suggestion id</param>
+    /// <param name="language">Language</param>
+    /// <param name="text">Text</param>
+    /// <returns>The translation</returns>
     internal static ReasonSuggestionText Create(
         Guid reasonSuggestionId,
         LanguageCode language,
@@ -33,6 +40,10 @@ public sealed class ReasonSuggestionText : BaseEntity, IAuditable
         return reasonText;
     }
 
+    /// <summary>
+    /// Changes the wording.
+    /// </summary>
+    /// <param name="text">Text</param>
     internal void Update(string text)
         => Text = Guard.Required(
             text,

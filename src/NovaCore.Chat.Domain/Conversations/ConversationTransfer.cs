@@ -28,6 +28,16 @@ public sealed class ConversationTransfer : BaseEntity<Guid>, IAuditable
     {
     }
 
+    /// <summary>
+    /// Creates a pending invitation.
+    /// </summary>
+    /// <param name="conversationId">Conversation id</param>
+    /// <param name="fromUserId">From user id</param>
+    /// <param name="toUserId">To user id</param>
+    /// <param name="reason">Reason</param>
+    /// <param name="requestedAt">Requested at</param>
+    /// <param name="expiresAt">Expires at</param>
+    /// <returns>The invitation</returns>
     internal static ConversationTransfer Create(
         Guid conversationId,
         Guid fromUserId,
@@ -50,6 +60,11 @@ public sealed class ConversationTransfer : BaseEntity<Guid>, IAuditable
             ExpiresAt = expiresAt,
         };
 
+    /// <summary>
+    /// Records how the invitation ended.
+    /// </summary>
+    /// <param name="status">Status</param>
+    /// <param name="now">Now</param>
     internal void Resolve(
         TransferStatus status,
         DateTime now)

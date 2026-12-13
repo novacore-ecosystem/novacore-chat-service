@@ -38,6 +38,12 @@ public sealed class GuestTokenIssuer(
         return new GuestToken(token, expiresAt);
     }
 
+    /// <summary>
+    /// Lists what a guest token says about its holder.
+    /// </summary>
+    /// <param name="contactId">Contact id</param>
+    /// <param name="displayName">Display name</param>
+    /// <returns>A collection of claims</returns>
     private IEnumerable<Claim> Claims(
         Guid contactId,
         string displayName)

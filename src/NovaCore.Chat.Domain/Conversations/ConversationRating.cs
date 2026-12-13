@@ -16,6 +16,13 @@ public sealed class ConversationRating : BaseEntity, IAuditable
     {
     }
 
+    /// <summary>
+    /// Creates a rating.
+    /// </summary>
+    /// <param name="conversationId">Conversation id</param>
+    /// <param name="stars">Stars</param>
+    /// <param name="comment">Comment</param>
+    /// <returns>The rating</returns>
     internal static ConversationRating Create(
         Guid conversationId,
         byte stars,

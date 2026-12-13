@@ -43,6 +43,10 @@ public sealed class ChatHub(IOptions<TenancySettings> tenancy) : Hub
         await base.OnConnectedAsync();
     }
 
+    /// <summary>
+    /// Adds the connection to a group.
+    /// </summary>
+    /// <param name="group">Group</param>
     private async Task JoinAsync(string group)
     {
         await Groups.AddToGroupAsync(
@@ -51,6 +55,10 @@ public sealed class ChatHub(IOptions<TenancySettings> tenancy) : Hub
             Context.ConnectionAborted);
     }
 
+    /// <summary>
+    /// Whether the caller serves or watches support.
+    /// </summary>
+    /// <returns>True for staff</returns>
     private bool IsStaff()
     {
         var owned = Context.User!.GetPermissions().ToHashSet(StringComparer.Ordinal);
@@ -60,6 +68,10 @@ public sealed class ChatHub(IOptions<TenancySettings> tenancy) : Hub
             || owned.Contains(ChatPermissions.Support.View);
     }
 
+    /// <summary>
+    /// Reads the tenant of the caller.
+    /// </summary>
+    /// <returns>Tenant, or null for the host</returns>
     private Guid? GetTenantId()
     {
         if (!tenancy.Value.Enabled) return null;

@@ -18,6 +18,12 @@ public sealed class MessageMention : BaseEntity<Guid>
     {
     }
 
+    /// <summary>
+    /// Creates a mention.
+    /// </summary>
+    /// <param name="messageId">Message id</param>
+    /// <param name="mention">Mention</param>
+    /// <returns>The mention</returns>
     internal static MessageMention Create(
         Guid messageId,
         NewMention mention)
