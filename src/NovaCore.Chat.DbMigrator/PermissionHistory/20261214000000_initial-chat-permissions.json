@@ -1,0 +1,14 @@
+{
+  "added": [
+    { "key": "chat-support:view", "group": "chat-support", "providers": ["Role", "User"] },
+    { "key": "chat-support:serve", "group": "chat-support", "providers": ["Role", "User"] },
+    { "key": "chat-setup:view", "group": "chat-setup", "providers": ["Role", "User"] },
+    { "key": "chat-setup:manage", "group": "chat-setup", "providers": ["Role", "User"] },
+    { "key": "chat-contact:view", "group": "chat-contact", "providers": ["Role", "User"] },
+    { "key": "chat-contact:manage", "group": "chat-contact", "providers": ["Role", "User"] },
+    { "key": "chat-system-message:send", "group": "chat-system-message", "providers": ["Role", "User", "Client", "ServiceAccount"] },
+    { "key": "chat-dead-letter:view", "group": "chat-dead-letter", "providers": ["Role", "User"] },
+    { "key": "chat-dead-letter:manage", "group": "chat-dead-letter", "providers": ["Role", "User"] }
+  ],
+  "removed": []
+}
