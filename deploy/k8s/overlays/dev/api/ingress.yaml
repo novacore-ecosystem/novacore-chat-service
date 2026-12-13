@@ -1,0 +1,89 @@
+# Only the REST routes and the live connection are public; health and Swagger stay inside the cluster
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: chat-service
+  annotations:
+    # Live connections stay open and must keep reaching the instance that opened them
+    nginx.ingress.kubernetes.io/affinity: cookie
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts: ["chat.dev.example.com"]
+      secretName: chat-service-tls
+  rules:
+    - host: chat.dev.example.com
+      http:
+        paths:
+          - path: /conversations
+            pathType: Prefix
+            backend:
+              service:
+                name: chat-service
+                port:
+                  name: http
+          - path: /messages
+            pathType: Prefix
+            backend:
+              service:
+                name: chat-service
+                port:
+                  name: http
+          - path: /guest-sessions
+            pathType: Prefix
+            backend:
+              service:
+                name: chat-service
+                port:
+                  name: http
+          - path: /support
+            pathType: Prefix
+            backend:
+              service:
+                name: chat-service
+                port:
+                  name: http
+          - path: /contacts
+            pathType: Prefix
+            backend:
+              service:
+                name: chat-service
+                port:
+                  name: http
+          - path: /queues
+            pathType: Prefix
+            backend:
+              service:
+                name: chat-service
+                port:
+                  name: http
+          - path: /tags
+            pathType: Prefix
+            backend:
+              service:
+                name: chat-service
+                port:
+                  name: http
+          - path: /reason-suggestions
+            pathType: Prefix
+            backend:
+              service:
+                name: chat-service
+                port:
+                  name: http
+          - path: /hubs
+            pathType: Prefix
+            backend:
+              service:
+                name: chat-service
+                port:
+                  name: http
+          - path: /deadletters
+            pathType: Prefix
+            backend:
+              service:
+                name: chat-service
+                port:
+                  name: http
