@@ -63,4 +63,15 @@ public interface IConversationReadService
     Task<IReadOnlyList<Guid>> ListWithOverdueTransfersAsync(
         DateTime now,
         CancellationToken ct = default);
+
+    /// <summary>
+    /// Lists the invitations waiting for a user.
+    /// </summary>
+    /// <param name="userId">Invited user</param>
+    /// <param name="now">Current time</param>
+    /// <returns>A collection of invitations</returns>
+    Task<IReadOnlyList<ConversationTransfer>> ListPendingTransfersAsync(
+        Guid userId,
+        DateTime now,
+        CancellationToken ct = default);
 }

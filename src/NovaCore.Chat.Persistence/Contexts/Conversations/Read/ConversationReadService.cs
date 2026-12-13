@@ -128,6 +128,18 @@ public sealed class ConversationReadService(ChatDbContext context)
             ct);
     }
 
+    public async Task<IReadOnlyList<ConversationTransfer>> ListPendingTransfersAsync(
+        Guid userId,
+        DateTime now,
+        CancellationToken ct = default)
+    {
+        return await context.Set<ConversationTransfer>()
+            .AsNoTracking()
+            .Where(x => x.ToUserId == userId && x.Status == TransferStatus.Pending && x.ExpiresAt > now)
+            .OrderBy(x => x.RequestedAt)
+            .ToListAsync(ct);
+    }
+
     public async Task<IReadOnlyList<Guid>> ListWithOverdueTransfersAsync(
         DateTime now,
         CancellationToken ct = default)
