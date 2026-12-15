@@ -3,6 +3,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
 using NovaCore.BuildingBlock.Vault;
+using NovaCore.BuildingBlock.Vault.Configuration;
 using NovaCore.Chat.Application.Common.Queues;
 using NovaCore.Chat.Infrastructure.Messaging;
 using NovaCore.Chat.Infrastructure.Tenancy;
@@ -42,7 +43,8 @@ public static class ConfigurationEngine
                 optional: true,
                 reloadOnChange: false)
             .AddEnvironmentVariables();
-        await builder.AddVaultSecretsAsync();
+        var vault = builder.Build().GetSection("Vault").Get<VaultOptions>() ?? new();
+        await builder.AddVaultSecretsAsync(vault);
 
         return builder.Build();
     }
