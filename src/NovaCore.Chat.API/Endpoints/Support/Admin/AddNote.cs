@@ -1,7 +1,7 @@
 using NovaCore.Chat.Application.Common.Permissions;
 using NovaCore.Chat.Application.Features.Support.Commands.AddNote;
 
-namespace NovaCore.Chat.API.Endpoints.Support;
+namespace NovaCore.Chat.API.Endpoints.Support.Admin;
 
 public sealed record AddNoteRequest(
     string Content,
@@ -11,7 +11,7 @@ public sealed class AddNoteEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPost("/support/conversations/{id:guid}/notes", async (
+        app.MapPost("/admin/support/conversations/{id:guid}/notes", async (
             [FromRoute] Guid id,
             [FromBody] AddNoteRequest request,
             [FromServices] ISender sender,
@@ -24,7 +24,7 @@ public sealed class AddNoteEndpoint : ICarterModule
             var noteId = await sender.Send(command, ct);
             return ApiResponse<Guid>.Ok(noteId);
         })
-        .WithTags("Support")
+        .WithTags("Support (Admin)")
         .RequirePermissions(ChatPermissions.Support.Serve)
         .WithSummary("Chat_AddNote")
         .WithDisplayName("Add Note API")

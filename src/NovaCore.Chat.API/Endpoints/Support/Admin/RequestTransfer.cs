@@ -2,7 +2,7 @@ using NovaCore.Chat.Application.Common.Dtos;
 using NovaCore.Chat.Application.Common.Permissions;
 using NovaCore.Chat.Application.Features.Support.Commands.RequestTransfer;
 
-namespace NovaCore.Chat.API.Endpoints.Support;
+namespace NovaCore.Chat.API.Endpoints.Support.Admin;
 
 public sealed record RequestTransferRequest(
     Guid ToUserId,
@@ -12,7 +12,7 @@ public sealed class RequestTransferEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPost("/support/conversations/{id:guid}/transfers", async (
+        app.MapPost("/admin/support/conversations/{id:guid}/transfers", async (
             [FromRoute] Guid id,
             [FromBody] RequestTransferRequest request,
             [FromServices] ISender sender,
@@ -25,7 +25,7 @@ public sealed class RequestTransferEndpoint : ICarterModule
             var transfer = await sender.Send(command, ct);
             return ApiResponse<TransferDto>.Ok(transfer);
         })
-        .WithTags("Support")
+        .WithTags("Support (Admin)")
         .RequirePermissions(ChatPermissions.Support.Serve)
         .WithSummary("Chat_RequestTransfer")
         .WithDisplayName("Request Transfer API")

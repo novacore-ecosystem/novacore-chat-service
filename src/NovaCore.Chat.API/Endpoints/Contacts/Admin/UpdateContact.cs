@@ -1,7 +1,7 @@
 using NovaCore.Chat.Application.Common.Permissions;
 using NovaCore.Chat.Application.Features.Contacts.Commands.UpdateContact;
 
-namespace NovaCore.Chat.API.Endpoints.Contacts;
+namespace NovaCore.Chat.API.Endpoints.Contacts.Admin;
 
 public sealed record UpdateContactRequest(
     string DisplayName,
@@ -12,7 +12,7 @@ public sealed class UpdateContactEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPut("/contacts/{id:guid}", async (
+        app.MapPut("/admin/contacts/{id:guid}", async (
             [FromRoute] Guid id,
             [FromBody] UpdateContactRequest request,
             [FromServices] ISender sender,
@@ -26,7 +26,7 @@ public sealed class UpdateContactEndpoint : ICarterModule
             await sender.Send(command, ct);
             return ApiResponse<bool>.Ok(true);
         })
-        .WithTags("Contacts")
+        .WithTags("Contacts (Admin)")
         .RequirePermissions(ChatPermissions.Contact.Manage)
         .WithSummary("Chat_UpdateContact")
         .WithDisplayName("Update Contact API")

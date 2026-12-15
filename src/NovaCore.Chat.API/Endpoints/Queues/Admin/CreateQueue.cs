@@ -1,7 +1,7 @@
 using NovaCore.Chat.Application.Common.Permissions;
 using NovaCore.Chat.Application.Features.Setup.Commands.CreateQueue;
 
-namespace NovaCore.Chat.API.Endpoints.Queues;
+namespace NovaCore.Chat.API.Endpoints.Queues.Admin;
 
 public sealed record CreateQueueRequest(
     string Code,
@@ -13,7 +13,7 @@ public sealed class CreateQueueEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPost("/queues", async (
+        app.MapPost("/admin/queues", async (
             [FromBody] CreateQueueRequest request,
             [FromServices] ISender sender,
             CancellationToken ct = default) =>
@@ -26,7 +26,7 @@ public sealed class CreateQueueEndpoint : ICarterModule
             var id = await sender.Send(command, ct);
             return ApiResponse<Guid>.Ok(id);
         })
-        .WithTags("Queues")
+        .WithTags("Queues (Admin)")
         .RequirePermissions(ChatPermissions.Setup.Manage)
         .WithSummary("Chat_CreateQueue")
         .WithDisplayName("Create Queue API")

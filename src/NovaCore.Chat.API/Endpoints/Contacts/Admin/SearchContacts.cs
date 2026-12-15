@@ -2,13 +2,13 @@ using NovaCore.Chat.Application.Common.Dtos;
 using NovaCore.Chat.Application.Common.Permissions;
 using NovaCore.Chat.Application.Features.Contacts.Queries.SearchContacts;
 
-namespace NovaCore.Chat.API.Endpoints.Contacts;
+namespace NovaCore.Chat.API.Endpoints.Contacts.Admin;
 
 public sealed class SearchContactsEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapGet("/contacts", async (
+        app.MapGet("/admin/contacts", async (
             [FromQuery] string? text,
             [FromQuery] int? page,
             [FromQuery] int? pageSize,
@@ -22,7 +22,7 @@ public sealed class SearchContactsEndpoint : ICarterModule
             var result = await sender.Send(query, ct);
             return ApiResponse<PaginatedResult<ContactDto>>.Ok(result);
         })
-        .WithTags("Contacts")
+        .WithTags("Contacts (Admin)")
         .RequirePermissions(ChatPermissions.Contact.View)
         .WithSummary("Chat_SearchContacts")
         .WithDisplayName("Search Contacts API")

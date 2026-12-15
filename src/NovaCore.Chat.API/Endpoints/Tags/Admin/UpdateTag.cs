@@ -1,37 +1,37 @@
 using NovaCore.Chat.Application.Common.Permissions;
-using NovaCore.Chat.Application.Features.Setup.Commands.UpdateQueue;
+using NovaCore.Chat.Application.Features.Setup.Commands.UpdateTag;
 
-namespace NovaCore.Chat.API.Endpoints.Queues;
+namespace NovaCore.Chat.API.Endpoints.Tags.Admin;
 
-public sealed record UpdateQueueRequest(
+public sealed record UpdateTagRequest(
     string Name,
-    string? Description,
+    string? Color,
     int SortOrder,
     bool IsActive);
 
-public sealed class UpdateQueueEndpoint : ICarterModule
+public sealed class UpdateTagEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPut("/queues/{id:guid}", async (
+        app.MapPut("/admin/tags/{id:guid}", async (
             [FromRoute] Guid id,
-            [FromBody] UpdateQueueRequest request,
+            [FromBody] UpdateTagRequest request,
             [FromServices] ISender sender,
             CancellationToken ct = default) =>
         {
-            var command = new UpdateQueueCommand(
+            var command = new UpdateTagCommand(
                 id,
                 request.Name,
-                request.Description,
+                request.Color,
                 request.SortOrder,
                 request.IsActive);
             await sender.Send(command, ct);
             return ApiResponse<bool>.Ok(true);
         })
-        .WithTags("Queues")
+        .WithTags("Tags (Admin)")
         .RequirePermissions(ChatPermissions.Setup.Manage)
-        .WithSummary("Chat_UpdateQueue")
-        .WithDisplayName("Update Queue API")
+        .WithSummary("Chat_UpdateTag")
+        .WithDisplayName("Update Tag API")
         .Produces<ApiResponse<bool>>();
     }
 }

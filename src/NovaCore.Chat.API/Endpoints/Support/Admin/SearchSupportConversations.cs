@@ -3,13 +3,13 @@ using NovaCore.Chat.Application.Common.Permissions;
 using NovaCore.Chat.Application.Features.Support.Queries.SearchSupportConversations;
 using NovaCore.Chat.Domain.Conversations.Enums;
 
-namespace NovaCore.Chat.API.Endpoints.Support;
+namespace NovaCore.Chat.API.Endpoints.Support.Admin;
 
 public sealed class SearchSupportConversationsEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapGet("/support/conversations", async (
+        app.MapGet("/admin/support/conversations", async (
             [FromQuery] ConversationStatus? status,
             [FromQuery] Guid? queueId,
             [FromQuery] Guid? assigneeId,
@@ -31,7 +31,7 @@ public sealed class SearchSupportConversationsEndpoint : ICarterModule
             var result = await sender.Send(query, ct);
             return ApiResponse<PaginatedResult<ConversationSummaryDto>>.Ok(result);
         })
-        .WithTags("Support")
+        .WithTags("Support (Admin)")
         .RequirePermissions(ChatPermissions.Support.View, ChatPermissions.Support.Serve)
         .WithSummary("Chat_SearchSupportConversations")
         .WithDisplayName("Search Support Conversations API")

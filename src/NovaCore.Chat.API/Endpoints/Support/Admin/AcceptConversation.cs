@@ -1,13 +1,13 @@
 using NovaCore.Chat.Application.Common.Permissions;
 using NovaCore.Chat.Application.Features.Support.Commands.AcceptConversation;
 
-namespace NovaCore.Chat.API.Endpoints.Support;
+namespace NovaCore.Chat.API.Endpoints.Support.Admin;
 
 public sealed class AcceptConversationEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPost("/support/conversations/{id:guid}/accept", async (
+        app.MapPost("/admin/support/conversations/{id:guid}/accept", async (
             [FromRoute] Guid id,
             [FromServices] ISender sender,
             CancellationToken ct = default) =>
@@ -16,7 +16,7 @@ public sealed class AcceptConversationEndpoint : ICarterModule
             await sender.Send(command, ct);
             return ApiResponse<bool>.Ok(true);
         })
-        .WithTags("Support")
+        .WithTags("Support (Admin)")
         .RequirePermissions(ChatPermissions.Support.Serve)
         .WithSummary("Chat_AcceptConversation")
         .WithDisplayName("Accept Conversation API")

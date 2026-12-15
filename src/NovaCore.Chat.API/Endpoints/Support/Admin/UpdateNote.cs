@@ -1,7 +1,7 @@
 using NovaCore.Chat.Application.Common.Permissions;
 using NovaCore.Chat.Application.Features.Support.Commands.UpdateNote;
 
-namespace NovaCore.Chat.API.Endpoints.Support;
+namespace NovaCore.Chat.API.Endpoints.Support.Admin;
 
 public sealed record UpdateNoteRequest(
     string Content,
@@ -11,7 +11,7 @@ public sealed class UpdateNoteEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPut("/support/conversations/{id:guid}/notes/{noteId:guid}", async (
+        app.MapPut("/admin/support/conversations/{id:guid}/notes/{noteId:guid}", async (
             [FromRoute] Guid id,
             [FromRoute] Guid noteId,
             [FromBody] UpdateNoteRequest request,
@@ -26,7 +26,7 @@ public sealed class UpdateNoteEndpoint : ICarterModule
             await sender.Send(command, ct);
             return ApiResponse<bool>.Ok(true);
         })
-        .WithTags("Support")
+        .WithTags("Support (Admin)")
         .RequirePermissions(ChatPermissions.Support.Serve)
         .WithSummary("Chat_UpdateNote")
         .WithDisplayName("Update Note API")

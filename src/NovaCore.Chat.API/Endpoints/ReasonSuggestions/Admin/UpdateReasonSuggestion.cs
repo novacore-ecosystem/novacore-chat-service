@@ -1,7 +1,7 @@
 using NovaCore.Chat.Application.Common.Permissions;
 using NovaCore.Chat.Application.Features.Setup.Commands.UpdateReasonSuggestion;
 
-namespace NovaCore.Chat.API.Endpoints.ReasonSuggestions;
+namespace NovaCore.Chat.API.Endpoints.ReasonSuggestions.Admin;
 
 public sealed record UpdateReasonSuggestionRequest(
     int SortOrder,
@@ -12,7 +12,7 @@ public sealed class UpdateReasonSuggestionEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPut("/reason-suggestions/{id:guid}", async (
+        app.MapPut("/admin/reason-suggestions/{id:guid}", async (
             [FromRoute] Guid id,
             [FromBody] UpdateReasonSuggestionRequest request,
             [FromServices] ISender sender,
@@ -26,7 +26,7 @@ public sealed class UpdateReasonSuggestionEndpoint : ICarterModule
             await sender.Send(command, ct);
             return ApiResponse<bool>.Ok(true);
         })
-        .WithTags("ReasonSuggestions")
+        .WithTags("ReasonSuggestions (Admin)")
         .RequirePermissions(ChatPermissions.Setup.Manage)
         .WithSummary("Chat_UpdateReasonSuggestion")
         .WithDisplayName("Update Reason Suggestion API")

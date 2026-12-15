@@ -1,7 +1,7 @@
 using NovaCore.Chat.Application.Common.Permissions;
 using NovaCore.Chat.Application.Features.Setup.Commands.CreateReasonSuggestion;
 
-namespace NovaCore.Chat.API.Endpoints.ReasonSuggestions;
+namespace NovaCore.Chat.API.Endpoints.ReasonSuggestions.Admin;
 
 public sealed record CreateReasonSuggestionRequest(
     string Code,
@@ -12,7 +12,7 @@ public sealed class CreateReasonSuggestionEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPost("/reason-suggestions", async (
+        app.MapPost("/admin/reason-suggestions", async (
             [FromBody] CreateReasonSuggestionRequest request,
             [FromServices] ISender sender,
             CancellationToken ct = default) =>
@@ -24,7 +24,7 @@ public sealed class CreateReasonSuggestionEndpoint : ICarterModule
             var id = await sender.Send(command, ct);
             return ApiResponse<Guid>.Ok(id);
         })
-        .WithTags("ReasonSuggestions")
+        .WithTags("ReasonSuggestions (Admin)")
         .RequirePermissions(ChatPermissions.Setup.Manage)
         .WithSummary("Chat_CreateReasonSuggestion")
         .WithDisplayName("Create Reason Suggestion API")
