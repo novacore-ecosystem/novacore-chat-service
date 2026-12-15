@@ -51,9 +51,9 @@ public static class TenancyExtensions
         IConfiguration configuration,
         TenancySettings settings)
     {
-        var cacheConnectionString = configuration["Cache:ConnectionString"];
-        if (!string.IsNullOrWhiteSpace(cacheConnectionString))
-            services.AddRedisCache(cacheConnectionString);
+        var redis = configuration.GetSection("Redis");
+        if (!string.IsNullOrWhiteSpace(redis["ConnectionString"]))
+            services.AddRedisCache(options => redis.Bind(options));
 
         var key = SecretCipher.ParseKey(configuration["Encryption:DistributionKey"]);
         var options = new GrpcTenantStoreOptions

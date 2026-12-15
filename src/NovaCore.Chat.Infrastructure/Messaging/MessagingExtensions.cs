@@ -74,8 +74,8 @@ public static class MessagingExtensions
     /// <returns>The database</returns>
     private static IMongoDatabase GetDatabase(IConfiguration configuration)
     {
-        var connectionString = configuration["Mongo:ConnectionString"]
-            ?? throw new InvalidOperationException("Mongo:ConnectionString is not configured.");
+        var connectionString = configuration.GetConnectionString("MongoDB")
+            ?? throw new InvalidOperationException("ConnectionStrings:MongoDB is not configured.");
 
         return new MongoClient(connectionString).GetDatabase(configuration["Mongo:Database"] ?? _defaultDatabase);
     }

@@ -19,7 +19,7 @@ internal static class RealtimeExtensions
         IConfiguration configuration)
     {
         var signalR = services.AddSignalR();
-        var backplane = configuration["Realtime:RedisConnectionString"];
+        var backplane = configuration["Redis:ConnectionString"];
         if (!string.IsNullOrWhiteSpace(backplane))
             signalR.AddStackExchangeRedis(backplane, options => options.Configuration.ChannelPrefix = RedisChannel.Literal(ServiceNames.Self));
 
