@@ -23,15 +23,14 @@ Every `{{name}}` value of `appsettings.json` must be supplied, otherwise startup
 | Key | Value |
 |---|---|
 | `ConnectionStrings__DefaultConnection` | PostgreSQL of the host |
-| `Mongo__ConnectionString` | Inbox, outbox and jobs |
+| `ConnectionStrings__MongoDB` | Inbox, outbox and jobs |
 | `Kafka__BootstrapServers` | Brokers |
 | `Jwt__SecretKey`, `Jwt__Issuer`, `Jwt__Audience` | Access tokens (key of 32+ characters) |
 | `GuestToken__SecretKey`, `GuestToken__Issuer`, `GuestToken__Audience` | Guest tokens; key and audience must differ from the `Jwt` ones |
-| `Realtime__RedisConnectionString` | Redis that shares live events between instances; required with more than one replica |
 | `Logging__Seq__Url`, `Tracing__Endpoint` | Log and trace collectors |
 | `MultiTenancy__Enabled`, `MultiTenancy__TenantServiceAddress`, `MultiTenancy__ServiceKey` | A database per tenant, read from the tenant service |
 | `Encryption__DistributionKey` | Same value as the tenant service; needed with multi-tenancy |
-| `Cache__ConnectionString` | Optional Redis cache of tenant configuration |
+| `Redis__ConnectionString` | Optional Redis (tenant configuration cache and live-event backplane; needed with more than one replica) |
 
 ## Deploy
 
@@ -57,7 +56,6 @@ If `wait` fails, read `kubectl -n nova-dev logs job/chat-migrator` and do not ro
 
 ## Known limits
 
-- Prod runs two replicas: without `Realtime__RedisConnectionString` a live event only reaches clients of the instance that produced it.
 - A lost live event is not resent; clients catch up through `/messages/sync`.
 - Transfer invitations are marked expired once a minute. A late answer is refused right away.
 - Guest session creation is limited per address and per instance.
