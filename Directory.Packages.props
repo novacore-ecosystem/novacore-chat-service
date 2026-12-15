@@ -35,7 +35,7 @@
     <PackageVersion Include="NovaCore.BuildingBlock.Messaging.Kafka" Version="0.5.0" />
     <PackageVersion Include="NovaCore.BuildingBlock.Messaging.Mongo" Version="0.3.0" />
     <PackageVersion Include="NovaCore.BuildingBlock.Messaging.Outbox" Version="0.2.0" />
-    <PackageVersion Include="NovaCore.BuildingBlock.Migration" Version="0.2.0" />
+    <PackageVersion Include="NovaCore.BuildingBlock.Migration" Version="0.3.0" />
     <PackageVersion Include="NovaCore.BuildingBlock.MultiTenancy" Version="0.3.0" />
     <PackageVersion Include="NovaCore.BuildingBlock.MultiTenancy.Ef" Version="0.2.1" />
     <PackageVersion Include="NovaCore.BuildingBlock.MultiTenancy.Grpc" Version="0.1.0" />

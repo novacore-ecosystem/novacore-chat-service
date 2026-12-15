@@ -1,3 +1,5 @@
+using NovaCore.Chat.DbMigrator.Seeders.Permissions.Processors.PublishPermissionCatalog.Models;
+
 namespace NovaCore.Chat.DbMigrator.Seeders.Permissions.Processors.PublishPermissionCatalog.History;
 
 /// <summary>
