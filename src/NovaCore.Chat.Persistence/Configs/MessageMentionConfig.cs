@@ -8,7 +8,8 @@ public sealed class MessageMentionConfig : IEntityTypeConfiguration<MessageMenti
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.Id)
+        builder
+            .Property(x => x.Id)
             .ValueGeneratedNever();
 
         builder.HasIndex(x => x.MessageId);

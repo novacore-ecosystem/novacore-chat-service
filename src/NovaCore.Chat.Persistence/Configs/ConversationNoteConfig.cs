@@ -8,10 +8,12 @@ public sealed class ConversationNoteConfig : IEntityTypeConfiguration<Conversati
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.Id)
+        builder
+            .Property(x => x.Id)
             .ValueGeneratedNever();
 
-        builder.Property(x => x.Content)
+        builder
+            .Property(x => x.Content)
             .HasMaxLength(ConversationNote.MaxContentLength);
 
         builder.HasIndex(x => x.ConversationId);

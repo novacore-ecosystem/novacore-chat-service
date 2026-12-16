@@ -5,7 +5,7 @@ internal static class PagingExtensions
     private const int _maxPageSize = 100;
 
     /// <summary>
-    /// Reads one page of an ordered query and the total count.
+    /// Reads one page of an ordered query and the total count
     /// </summary>
     /// <param name="query">Ordered query</param>
     /// <param name="page">Page number from one</param>

@@ -8,7 +8,8 @@ public sealed class MessageReactionConfig : IEntityTypeConfiguration<MessageReac
 
         builder.HasKey(x => new { x.MessageId, x.ParticipantId });
 
-        builder.Property(x => x.Type)
+        builder
+            .Property(x => x.Type)
             .HasConversion<string>()
             .HasMaxLength(30)
             .IsRequired();

@@ -8,7 +8,8 @@ public sealed class ConversationTagConfig : IEntityTypeConfiguration<Conversatio
 
         builder.HasKey(x => new { x.ConversationId, x.TagId });
 
-        builder.HasOne<Tag>()
+        builder
+            .HasOne<Tag>()
             .WithMany()
             .HasForeignKey(x => x.TagId)
             .OnDelete(DeleteBehavior.Cascade);

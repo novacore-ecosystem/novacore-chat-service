@@ -10,13 +10,15 @@ public sealed class ReasonSuggestionTextConfig : IEntityTypeConfiguration<Reason
 
         builder.HasKey(x => new { x.ReasonSuggestionId, x.Language });
 
-        builder.Property(x => x.Language)
+        builder
+            .Property(x => x.Language)
             .HasConversion(
                 x => x.Value,
                 x => LanguageCode.Create(x))
             .HasMaxLength(10);
 
-        builder.Property(x => x.Text)
+        builder
+            .Property(x => x.Text)
             .HasMaxLength(ReasonSuggestionText.MaxLength);
 
         builder.ConfigureCommonFields();

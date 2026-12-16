@@ -8,25 +8,31 @@ public sealed class SupportQueueConfig : IEntityTypeConfiguration<SupportQueue>
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.Id)
+        builder
+            .Property(x => x.Id)
             .ValueGeneratedNever();
 
-        builder.Property(x => x.Code)
+        builder
+            .Property(x => x.Code)
             .HasConversion(
                 x => x.Value,
                 x => Code.Create(x))
             .HasMaxLength(Code.MaxLength)
             .IsRequired();
 
-        builder.Property(x => x.Name)
+        builder
+            .Property(x => x.Name)
             .HasMaxLength(SupportQueue.MaxNameLength);
 
-        builder.Property(x => x.Description)
+        builder
+            .Property(x => x.Description)
             .HasMaxLength(SupportQueue.MaxDescriptionLength);
 
-        builder.HasIndex(x => x.Code)
+        builder
+            .HasIndex(x => x.Code)
             .IsUnique();
-        builder.HasIndex(x => x.IsDefault)
+        builder
+            .HasIndex(x => x.IsDefault)
             .IsUnique()
             .HasFilter("is_default");
 

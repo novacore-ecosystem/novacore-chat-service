@@ -13,7 +13,9 @@ public sealed class ConversationRepo(ChatDbContext context)
         Func<IQueryable<Conversation>, IQueryable<Conversation>>? include = null,
         CancellationToken ct = default)
     {
-        await _context.Database.ExecuteSqlAsync($"SELECT 1 FROM conversations WHERE id = {id} FOR UPDATE", ct);
+        await _context.Database.ExecuteSqlAsync(
+            $"SELECT 1 FROM conversations WHERE id = {id} FOR UPDATE",
+            ct);
 
         IQueryable<Conversation> query = _context.Conversations;
         if (include is not null)

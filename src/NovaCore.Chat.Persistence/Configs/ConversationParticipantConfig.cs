@@ -8,22 +8,26 @@ public sealed class ConversationParticipantConfig : IEntityTypeConfiguration<Con
 
         builder.HasKey(x => new { x.ConversationId, x.ParticipantId });
 
-        builder.Property(x => x.Kind)
+        builder
+            .Property(x => x.Kind)
             .HasConversion<string>()
             .HasMaxLength(30)
             .IsRequired();
 
-        builder.Property(x => x.Role)
+        builder
+            .Property(x => x.Role)
             .HasConversion<string>()
             .HasMaxLength(30)
             .IsRequired();
 
-        builder.Property(x => x.Status)
+        builder
+            .Property(x => x.Status)
             .HasConversion<string>()
             .HasMaxLength(30)
             .IsRequired();
 
-        builder.Property(x => x.NotificationMode)
+        builder
+            .Property(x => x.NotificationMode)
             .HasConversion<string>()
             .HasMaxLength(30)
             .IsRequired();

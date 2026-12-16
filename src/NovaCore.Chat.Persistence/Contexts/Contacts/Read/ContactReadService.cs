@@ -37,8 +37,12 @@ public sealed class ContactReadService(ChatDbContext context)
             // Email and phone are converted values, which the database can only match exactly
             var pattern = LikePattern.Contains(text);
             var exact = text.Trim();
-            var email = Email.IsValid(exact) ? Email.Create(exact) : null;
-            var phone = PhoneNumber.IsValid(exact) ? PhoneNumber.Create(exact) : null;
+            var email = Email.IsValid(exact)
+                ? Email.Create(exact)
+                : null;
+            var phone = PhoneNumber.IsValid(exact)
+                ? PhoneNumber.Create(exact)
+                : null;
             query = query.Where(x => EF.Functions.ILike(x.DisplayName, pattern)
                 || (email != null && x.Email == email)
                 || (phone != null && x.Phone == phone));

@@ -51,7 +51,8 @@ public sealed class ConversationReadService(ChatDbContext context)
         int pageSize,
         CancellationToken ct = default)
     {
-        var memberships = await context.Set<ConversationParticipant>()
+        var memberships = await context
+            .Set<ConversationParticipant>()
             .AsNoTracking()
             .Where(x => x.ParticipantId == participantId && x.Status == ParticipantStatus.Active)
             .Join(
@@ -80,7 +81,9 @@ public sealed class ConversationReadService(ChatDbContext context)
                 x.conversation,
                 x.membership,
                 lastMessages.GetValueOrDefault(x.conversation.Id),
-                peers.TryGetValue(x.conversation.Id, out var peerId) ? peerId : null))
+                peers.TryGetValue(x.conversation.Id, out var peerId)
+                    ? peerId
+                    : null))
             .ToList();
 
         return PaginatedResult<ConversationListRow>.Create(
@@ -113,7 +116,8 @@ public sealed class ConversationReadService(ChatDbContext context)
         // Priority is stored as text, so its rank has to be spelled out
         var ordered = search.Status == ConversationStatus.Queued
             ? query
-                .OrderByDescending(x => x.Priority == ConversationPriority.Urgent ? 4
+                .OrderByDescending(x => x.Priority == ConversationPriority.Urgent
+                    ? 4
                     : x.Priority == ConversationPriority.High ? 3
                     : x.Priority == ConversationPriority.Normal ? 2
                     : 1)
@@ -133,7 +137,8 @@ public sealed class ConversationReadService(ChatDbContext context)
         DateTime now,
         CancellationToken ct = default)
     {
-        return await context.Set<ConversationTransfer>()
+        return await context
+            .Set<ConversationTransfer>()
             .AsNoTracking()
             .Where(x => x.ToUserId == userId && x.Status == TransferStatus.Pending && x.ExpiresAt > now)
             .OrderBy(x => x.RequestedAt)
@@ -144,7 +149,8 @@ public sealed class ConversationReadService(ChatDbContext context)
         DateTime now,
         CancellationToken ct = default)
     {
-        return await context.Set<ConversationTransfer>()
+        return await context
+            .Set<ConversationTransfer>()
             .Where(x => x.Status == TransferStatus.Pending && x.ExpiresAt <= now)
             .Select(x => x.ConversationId)
             .Distinct()
@@ -152,7 +158,7 @@ public sealed class ConversationReadService(ChatDbContext context)
     }
 
     /// <summary>
-    /// Reads the newest message of each conversation.
+    /// Reads the newest message of each conversation
     /// </summary>
     /// <param name="conversationIds">Conversations</param>
     /// <returns>Messages by conversation id</returns>
@@ -168,7 +174,7 @@ public sealed class ConversationReadService(ChatDbContext context)
     }
 
     /// <summary>
-    /// Reads the other person of each direct conversation.
+    /// Reads the other person of each direct conversation
     /// </summary>
     /// <param name="conversationIds">Conversations</param>
     /// <param name="participantId">Reader</param>
@@ -178,7 +184,8 @@ public sealed class ConversationReadService(ChatDbContext context)
         Guid participantId,
         CancellationToken ct)
     {
-        return await context.Set<ConversationParticipant>()
+        return await context
+            .Set<ConversationParticipant>()
             .Where(x => conversationIds.Contains(x.ConversationId) && x.ParticipantId != participantId)
             .Where(x => context.Conversations.Any(c => c.Id == x.ConversationId && c.Type == ConversationType.Direct))
             .ToDictionaryAsync(

@@ -10,25 +10,30 @@ public sealed class ContactConfig : IEntityTypeConfiguration<Contact>
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.Id)
+        builder
+            .Property(x => x.Id)
             .ValueGeneratedNever();
 
-        builder.Property(x => x.DisplayName)
+        builder
+            .Property(x => x.DisplayName)
             .HasMaxLength(Contact.MaxNameLength);
 
-        builder.Property(x => x.Email)
+        builder
+            .Property(x => x.Email)
             .HasConversion(
                 x => x!.Value,
                 x => Email.Create(x))
             .HasMaxLength(100);
 
-        builder.Property(x => x.Phone)
+        builder
+            .Property(x => x.Phone)
             .HasConversion(
                 x => x!.Value,
                 x => PhoneNumber.Create(x))
             .HasMaxLength(30);
 
-        builder.HasIndex(x => x.UserId)
+        builder
+            .HasIndex(x => x.UserId)
             .IsUnique();
 
         builder.ConfigureCommonFields();

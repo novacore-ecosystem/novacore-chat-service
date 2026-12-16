@@ -154,7 +154,10 @@ public sealed class ConversationWriteService(
         return await ChangeAsync(
             id,
             IncludeSupport,
-            x => x.AcceptTransfer(transferId, userId, Now()),
+            x => x.AcceptTransfer(
+                transferId,
+                userId,
+                Now()),
             ct);
     }
 
@@ -167,7 +170,10 @@ public sealed class ConversationWriteService(
         return await ChangeAsync(
             id,
             IncludeSupport,
-            x => x.RejectTransfer(transferId, userId, Now()),
+            x => x.RejectTransfer(
+                transferId,
+                userId,
+                Now()),
             ct);
     }
 
@@ -180,7 +186,10 @@ public sealed class ConversationWriteService(
         return await ChangeAsync(
             id,
             IncludeSupport,
-            x => x.CancelTransfer(transferId, userId, Now()),
+            x => x.CancelTransfer(
+                transferId,
+                userId,
+                Now()),
             ct);
     }
 
@@ -317,7 +326,8 @@ public sealed class ConversationWriteService(
         return await ChangeAsync(
             id,
             IncludeMembers,
-            x => x.FindActive(participantId)?.MarkDelivered(Math.Min(sequence, x.LastMessageSequence)),
+            x => x.FindActive(participantId)?.MarkDelivered(
+                Math.Min(sequence, x.LastMessageSequence)),
             ct);
     }
 
@@ -330,7 +340,8 @@ public sealed class ConversationWriteService(
         return await ChangeAsync(
             id,
             IncludeMembers,
-            x => x.FindActive(participantId)?.MarkRead(Math.Min(sequence, x.LastMessageSequence)),
+            x => x.FindActive(participantId)?.MarkRead(
+                Math.Min(sequence, x.LastMessageSequence)),
             ct);
     }
 
@@ -344,12 +355,14 @@ public sealed class ConversationWriteService(
         await ChangeAsync(
             id,
             IncludeMembers,
-            x => x.FindActive(participantId)?.ChangeNotification(mode, mutedUntil),
+            x => x.FindActive(participantId)?.ChangeNotification(
+                mode,
+                mutedUntil),
             ct);
     }
 
     /// <summary>
-    /// Applies a change while the conversation is locked.
+    /// Applies a change while the conversation is locked
     /// </summary>
     /// <param name="id">Conversation id</param>
     /// <param name="include">Related data the change needs</param>
@@ -377,25 +390,27 @@ public sealed class ConversationWriteService(
     }
 
     /// <summary>
-    /// Current time.
+    /// Current time
     /// </summary>
     /// <returns>UTC time</returns>
     private DateTime Now() => timeProvider.GetUtcNow().UtcDateTime;
 
     /// <summary>
-    /// Loads the participants.
+    /// Loads the participants
     /// </summary>
     /// <param name="query">Query</param>
     /// <returns>The query</returns>
-    private static IQueryable<Conversation> IncludeMembers(IQueryable<Conversation> query)
+    private static IQueryable<Conversation> IncludeMembers(
+        IQueryable<Conversation> query)
         => query.Include(x => x.Participants);
 
     /// <summary>
-    /// Loads what support actions change.
+    /// Loads what support actions change
     /// </summary>
     /// <param name="query">Query</param>
     /// <returns>The query</returns>
-    private static IQueryable<Conversation> IncludeSupport(IQueryable<Conversation> query)
+    private static IQueryable<Conversation> IncludeSupport(
+        IQueryable<Conversation> query)
         => query
             .AsSplitQuery()
             .Include(x => x.Participants)
@@ -403,19 +418,21 @@ public sealed class ConversationWriteService(
             .Include(x => x.Assignments);
 
     /// <summary>
-    /// Loads the notes.
+    /// Loads the notes
     /// </summary>
     /// <param name="query">Query</param>
     /// <returns>The query</returns>
-    private static IQueryable<Conversation> IncludeNotes(IQueryable<Conversation> query)
+    private static IQueryable<Conversation> IncludeNotes(
+        IQueryable<Conversation> query)
         => query.Include(x => x.Notes);
 
     /// <summary>
-    /// Loads the pins.
+    /// Loads the pins
     /// </summary>
     /// <param name="query">Query</param>
     /// <returns>The query</returns>
-    private static IQueryable<Conversation> IncludePins(IQueryable<Conversation> query)
+    private static IQueryable<Conversation> IncludePins(
+        IQueryable<Conversation> query)
         => query
             .AsSplitQuery()
             .Include(x => x.Participants)

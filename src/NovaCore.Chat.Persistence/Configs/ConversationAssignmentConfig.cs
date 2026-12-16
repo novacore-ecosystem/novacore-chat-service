@@ -8,20 +8,24 @@ public sealed class ConversationAssignmentConfig : IEntityTypeConfiguration<Conv
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.Id)
+        builder
+            .Property(x => x.Id)
             .ValueGeneratedNever();
 
-        builder.Property(x => x.Action)
+        builder
+            .Property(x => x.Action)
             .HasConversion<string>()
             .HasMaxLength(30)
             .IsRequired();
 
-        builder.Property(x => x.Outcome)
+        builder
+            .Property(x => x.Outcome)
             .HasConversion<string>()
             .HasMaxLength(30)
             .IsRequired();
 
-        builder.Property(x => x.Reason)
+        builder
+            .Property(x => x.Reason)
             .HasMaxLength(ConversationTransfer.MaxReasonLength);
 
         builder.HasIndex(x => new { x.ConversationId, x.OccurredAt });

@@ -8,7 +8,8 @@ public sealed class ConversationRatingConfig : IEntityTypeConfiguration<Conversa
 
         builder.HasKey(x => x.ConversationId);
 
-        builder.Property(x => x.Comment)
+        builder
+            .Property(x => x.Comment)
             .HasMaxLength(ConversationRating.MaxCommentLength);
 
 

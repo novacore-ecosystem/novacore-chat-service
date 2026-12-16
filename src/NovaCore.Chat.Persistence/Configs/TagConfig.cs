@@ -8,23 +8,28 @@ public sealed class TagConfig : IEntityTypeConfiguration<Tag>
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.Id)
+        builder
+            .Property(x => x.Id)
             .ValueGeneratedNever();
 
-        builder.Property(x => x.Code)
+        builder
+            .Property(x => x.Code)
             .HasConversion(
                 x => x.Value,
                 x => Code.Create(x))
             .HasMaxLength(Code.MaxLength)
             .IsRequired();
 
-        builder.Property(x => x.Name)
+        builder
+            .Property(x => x.Name)
             .HasMaxLength(Tag.MaxNameLength);
 
-        builder.Property(x => x.Color)
+        builder
+            .Property(x => x.Color)
             .HasMaxLength(Tag.MaxColorLength);
 
-        builder.HasIndex(x => x.Code)
+        builder
+            .HasIndex(x => x.Code)
             .IsUnique();
 
         builder.ConfigureCommonFields();

@@ -3,7 +3,7 @@ namespace NovaCore.Chat.Persistence.Contexts;
 internal static class LikePattern
 {
     /// <summary>
-    /// Builds a pattern matching the text anywhere, taking wildcards literally.
+    /// Builds a pattern matching the text anywhere, taking wildcards literally
     /// </summary>
     /// <param name="text">Text</param>
     /// <returns>The pattern</returns>
