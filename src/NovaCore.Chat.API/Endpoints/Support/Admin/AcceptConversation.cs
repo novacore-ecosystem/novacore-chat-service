@@ -7,19 +7,22 @@ public sealed class AcceptConversationEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPost("/admin/support/conversations/{id:guid}/accept", async (
-            [FromRoute] Guid id,
-            [FromServices] ISender sender,
-            CancellationToken ct = default) =>
-        {
-            var command = new AcceptConversationCommand(id);
-            await sender.Send(command, ct);
-            return ApiResponse<bool>.Ok(true);
-        })
-        .WithTags("Support (Admin)")
-        .RequirePermissions(ChatPermissions.Support.Serve)
-        .WithSummary("Chat_AcceptConversation")
-        .WithDisplayName("Accept Conversation API")
-        .Produces<ApiResponse<bool>>();
+        app
+            .MapPost(
+                "/admin/support/conversations/{id:guid}/accept",
+                async (
+                    [FromRoute] Guid id,
+                    [FromServices] ISender sender,
+                    CancellationToken ct = default) =>
+                {
+                    var command = new AcceptConversationCommand(id);
+                    await sender.Send(command, ct);
+                    return ApiResponse<bool>.Ok(true);
+                })
+            .WithTags("Support (Admin)")
+            .RequirePermissions(ChatPermissions.Support.Serve)
+            .WithSummary("Chat_AcceptConversation")
+            .WithDisplayName("Accept Conversation API")
+            .Produces<ApiResponse<bool>>();
     }
 }

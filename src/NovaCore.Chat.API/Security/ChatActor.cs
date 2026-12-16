@@ -8,11 +8,14 @@ using NovaCore.Chat.Domain.Conversations.Enums;
 namespace NovaCore.Chat.API.Security;
 
 /// <summary>
-/// Tells the use cases who is calling, a signed-in user or a guest.
+/// Tells the use cases who is calling, a signed-in user or a guest
 /// </summary>
-public sealed class ChatActor(IHttpContextAccessor httpContextAccessor) : IChatActor
+public sealed class ChatActor(
+    IHttpContextAccessor httpContextAccessor) : IChatActor
 {
-    public Guid Id => Guid.TryParse(User?.FindFirst(ClaimTypes.NameIdentifier)?.Value, out var id)
+    public Guid Id => Guid.TryParse(
+        User?.FindFirst(ClaimTypes.NameIdentifier)?.Value,
+        out var id)
         ? id
         : throw new UnauthorizedException("The token names no caller.");
 
@@ -22,5 +25,6 @@ public sealed class ChatActor(IHttpContextAccessor httpContextAccessor) : IChatA
 
     private ClaimsPrincipal? User => httpContextAccessor.HttpContext?.User;
 
-    public bool Has(string permission) => User?.HasAnyPermission(permission) == true;
+    public bool Has(
+        string permission) => User?.HasAnyPermission(permission) == true;
 }

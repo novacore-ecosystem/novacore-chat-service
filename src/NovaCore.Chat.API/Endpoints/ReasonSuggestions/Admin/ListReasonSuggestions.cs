@@ -8,18 +8,21 @@ public sealed class ListReasonSuggestionsEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapGet("/admin/reason-suggestions", async (
-            [FromServices] ISender sender,
-            CancellationToken ct = default) =>
-        {
-            var query = new ListReasonSuggestionsQuery(ActiveOnly: false);
-            var result = await sender.Send(query, ct);
-            return ApiResponse<IReadOnlyList<ReasonSuggestionDto>>.Ok(result);
-        })
-        .WithTags("ReasonSuggestions (Admin)")
-        .RequirePermissions(ChatPermissions.Setup.View)
-        .WithSummary("Chat_ListReasonSuggestions")
-        .WithDisplayName("List Reason Suggestions API")
-        .Produces<ApiResponse<IReadOnlyList<ReasonSuggestionDto>>>();
+        app
+            .MapGet(
+                "/admin/reason-suggestions",
+                async (
+                    [FromServices] ISender sender,
+                    CancellationToken ct = default) =>
+                {
+                    var query = new ListReasonSuggestionsQuery(ActiveOnly: false);
+                    var result = await sender.Send(query, ct);
+                    return ApiResponse<IReadOnlyList<ReasonSuggestionDto>>.Ok(result);
+                })
+            .WithTags("ReasonSuggestions (Admin)")
+            .RequirePermissions(ChatPermissions.Setup.View)
+            .WithSummary("Chat_ListReasonSuggestions")
+            .WithDisplayName("List Reason Suggestions API")
+            .Produces<ApiResponse<IReadOnlyList<ReasonSuggestionDto>>>();
     }
 }

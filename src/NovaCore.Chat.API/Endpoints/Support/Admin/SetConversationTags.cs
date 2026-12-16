@@ -9,20 +9,25 @@ public sealed class SetConversationTagsEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPut("/admin/support/conversations/{id:guid}/tags", async (
-            [FromRoute] Guid id,
-            [FromBody] SetConversationTagsRequest request,
-            [FromServices] ISender sender,
-            CancellationToken ct = default) =>
-        {
-            var command = new SetConversationTagsCommand(id, request.TagIds);
-            await sender.Send(command, ct);
-            return ApiResponse<bool>.Ok(true);
-        })
-        .WithTags("Support (Admin)")
-        .RequirePermissions(ChatPermissions.Support.Serve)
-        .WithSummary("Chat_SetConversationTags")
-        .WithDisplayName("Set Conversation Tags API")
-        .Produces<ApiResponse<bool>>();
+        app
+            .MapPut(
+                "/admin/support/conversations/{id:guid}/tags",
+                async (
+                    [FromRoute] Guid id,
+                    [FromBody] SetConversationTagsRequest request,
+                    [FromServices] ISender sender,
+                    CancellationToken ct = default) =>
+                {
+                    var command = new SetConversationTagsCommand(
+                        id,
+                        request.TagIds);
+                    await sender.Send(command, ct);
+                    return ApiResponse<bool>.Ok(true);
+                })
+            .WithTags("Support (Admin)")
+            .RequirePermissions(ChatPermissions.Support.Serve)
+            .WithSummary("Chat_SetConversationTags")
+            .WithDisplayName("Set Conversation Tags API")
+            .Produces<ApiResponse<bool>>();
     }
 }

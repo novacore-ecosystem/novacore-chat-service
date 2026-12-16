@@ -11,7 +11,7 @@ namespace NovaCore.Chat.API;
 public static class ApplicationPipeline
 {
     /// <summary>
-    /// Configures the request pipeline.
+    /// Configures the request pipeline
     /// </summary>
     /// <param name="app">Web application</param>
     /// <returns>The same application</returns>
@@ -34,7 +34,7 @@ public static class ApplicationPipeline
     }
 
     /// <summary>
-    /// Maps REST, live connection and health endpoints.
+    /// Maps REST, live connection and health endpoints
     /// </summary>
     /// <param name="app">Web application</param>
     private static void MapEndpoints(this WebApplication app)

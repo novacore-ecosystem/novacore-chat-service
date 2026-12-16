@@ -13,23 +13,26 @@ public sealed class CreateGuestSessionEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPost("/guest-sessions", async (
-            [FromBody] CreateGuestSessionRequest request,
-            [FromServices] ISender sender,
-            CancellationToken ct = default) =>
-        {
-            var command = new CreateGuestSessionCommand(
-                request.DisplayName,
-                request.Email,
-                request.Phone);
-            var session = await sender.Send(command, ct);
-            return ApiResponse<GuestSessionDto>.Ok(session);
-        })
-        .WithTags("GuestSessions")
-        .AllowAnonymous()
-        .RequireRateLimiting(RateLimits.GuestSession)
-        .WithSummary("Chat_CreateGuestSession")
-        .WithDisplayName("Create Guest Session API")
-        .Produces<ApiResponse<GuestSessionDto>>();
+        app
+            .MapPost(
+                "/guest-sessions",
+                async (
+                    [FromBody] CreateGuestSessionRequest request,
+                    [FromServices] ISender sender,
+                    CancellationToken ct = default) =>
+                {
+                    var command = new CreateGuestSessionCommand(
+                        request.DisplayName,
+                        request.Email,
+                        request.Phone);
+                    var session = await sender.Send(command, ct);
+                    return ApiResponse<GuestSessionDto>.Ok(session);
+                })
+            .WithTags("GuestSessions")
+            .AllowAnonymous()
+            .RequireRateLimiting(RateLimits.GuestSession)
+            .WithSummary("Chat_CreateGuestSession")
+            .WithDisplayName("Create Guest Session API")
+            .Produces<ApiResponse<GuestSessionDto>>();
     }
 }

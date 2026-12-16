@@ -20,29 +20,32 @@ public sealed class SendMessageEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPost("/conversations/{id:guid}/messages", async (
-            [FromRoute] Guid id,
-            [FromBody] SendMessageRequest request,
-            [FromServices] ISender sender,
-            CancellationToken ct = default) =>
-        {
-            var draft = new MessageDraft(
-                request.ClientMessageId,
-                request.Type,
-                request.Content,
-                request.Format,
-                request.ReferenceType,
-                request.ReferenceMessageId,
-                request.Attachments,
-                request.Mentions);
-            var command = new SendMessageCommand(id, draft);
-            var message = await sender.Send(command, ct);
-            return ApiResponse<MessageDto>.Ok(message);
-        })
-        .WithTags("Messages")
-        .RequireAuthorization(ChatHub.PolicyName)
-        .WithSummary("Chat_SendMessage")
-        .WithDisplayName("Send Message API")
-        .Produces<ApiResponse<MessageDto>>();
+        app
+            .MapPost(
+                "/conversations/{id:guid}/messages",
+                async (
+                    [FromRoute] Guid id,
+                    [FromBody] SendMessageRequest request,
+                    [FromServices] ISender sender,
+                    CancellationToken ct = default) =>
+                {
+                    var draft = new MessageDraft(
+                        request.ClientMessageId,
+                        request.Type,
+                        request.Content,
+                        request.Format,
+                        request.ReferenceType,
+                        request.ReferenceMessageId,
+                        request.Attachments,
+                        request.Mentions);
+                    var command = new SendMessageCommand(id, draft);
+                    var message = await sender.Send(command, ct);
+                    return ApiResponse<MessageDto>.Ok(message);
+                })
+            .WithTags("Messages")
+            .RequireAuthorization(ChatHub.PolicyName)
+            .WithSummary("Chat_SendMessage")
+            .WithDisplayName("Send Message API")
+            .Produces<ApiResponse<MessageDto>>();
     }
 }

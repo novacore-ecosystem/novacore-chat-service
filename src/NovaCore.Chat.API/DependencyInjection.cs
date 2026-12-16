@@ -16,7 +16,7 @@ namespace NovaCore.Chat.API;
 
 public static class DependencyInjection
 {
-    /// <summary>CORS policy of browser callers.</summary>
+    /// <summary>CORS policy of browser callers</summary>
     internal const string CorsPolicy = "browser";
 
     internal static readonly SwaggerDocOptions SwaggerOptions = new()
@@ -26,11 +26,11 @@ public static class DependencyInjection
         RoutePrefix = "/api/chat",
         ContactUrl = "http://localhost:5100",
         UiTitle = "Chat Service",
-        IncludeJwtBearerAuth = true
+        IncludeJwtBearerAuth = true,
     };
 
     /// <summary>
-    /// Registers the HTTP surface.
+    /// Registers the HTTP surface
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -49,7 +49,9 @@ public static class DependencyInjection
             .AddSwaggerDocumentation(SwaggerOptions)
             .AddHttpAuditMetadataProvider(ServiceNames.Self)
             .AddCors(configuration)
-            .AddCarter(new DependencyContextAssemblyCatalog(typeof(DependencyInjection).Assembly))
+            .AddCarter(
+                new DependencyContextAssemblyCatalog(
+                    typeof(DependencyInjection).Assembly))
             .AddHealthCheckServices()
             .AddDeadLetters();
 
@@ -57,15 +59,17 @@ public static class DependencyInjection
     }
 
     /// <summary>
-    /// Reads the browser origins.
+    /// Reads the browser origins
     /// </summary>
     /// <param name="configuration">Configuration</param>
     /// <returns>A collection of origins</returns>
     internal static string[] GetAllowedOrigins(IConfiguration configuration)
-        => configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
+        => configuration
+            .GetSection("Cors:AllowedOrigins")
+            .Get<string[]>() ?? [];
 
     /// <summary>
-    /// Allows the configured browser origins; none means no cross-origin access.
+    /// Allows the configured browser origins; none means no cross-origin access
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -82,19 +86,22 @@ public static class DependencyInjection
     }
 
     /// <summary>
-    /// Exposes events that kept failing, to read them and run them again.
+    /// Exposes events that kept failing, to read them and run them again
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <returns>The same collection</returns>
-    private static IServiceCollection AddDeadLetters(this IServiceCollection services)
+    private static IServiceCollection AddDeadLetters(
+        this IServiceCollection services)
     {
         var read = new DeadLetterEndpoint
         {
-            Protect = builder => builder.RequirePermissions(ChatPermissions.DeadLetter.View),
+            Protect = builder => builder.RequirePermissions(
+                ChatPermissions.DeadLetter.View),
         };
         var retry = new DeadLetterEndpoint
         {
-            Protect = builder => builder.RequirePermissions(ChatPermissions.DeadLetter.Manage),
+            Protect = builder => builder.RequirePermissions(
+                ChatPermissions.DeadLetter.Manage),
         };
         var options = new DeadLetterEndpointOptions
         {

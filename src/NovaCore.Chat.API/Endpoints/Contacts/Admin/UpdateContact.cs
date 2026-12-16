@@ -12,24 +12,27 @@ public sealed class UpdateContactEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPut("/admin/contacts/{id:guid}", async (
-            [FromRoute] Guid id,
-            [FromBody] UpdateContactRequest request,
-            [FromServices] ISender sender,
-            CancellationToken ct = default) =>
-        {
-            var command = new UpdateContactCommand(
-                id,
-                request.DisplayName,
-                request.Email,
-                request.Phone);
-            await sender.Send(command, ct);
-            return ApiResponse<bool>.Ok(true);
-        })
-        .WithTags("Contacts (Admin)")
-        .RequirePermissions(ChatPermissions.Contact.Manage)
-        .WithSummary("Chat_UpdateContact")
-        .WithDisplayName("Update Contact API")
-        .Produces<ApiResponse<bool>>();
+        app
+            .MapPut(
+                "/admin/contacts/{id:guid}",
+                async (
+                    [FromRoute] Guid id,
+                    [FromBody] UpdateContactRequest request,
+                    [FromServices] ISender sender,
+                    CancellationToken ct = default) =>
+                {
+                    var command = new UpdateContactCommand(
+                        id,
+                        request.DisplayName,
+                        request.Email,
+                        request.Phone);
+                    await sender.Send(command, ct);
+                    return ApiResponse<bool>.Ok(true);
+                })
+            .WithTags("Contacts (Admin)")
+            .RequirePermissions(ChatPermissions.Contact.Manage)
+            .WithSummary("Chat_UpdateContact")
+            .WithDisplayName("Update Contact API")
+            .Produces<ApiResponse<bool>>();
     }
 }

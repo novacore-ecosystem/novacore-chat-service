@@ -13,25 +13,28 @@ public sealed class UpdateQueueEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPut("/admin/queues/{id:guid}", async (
-            [FromRoute] Guid id,
-            [FromBody] UpdateQueueRequest request,
-            [FromServices] ISender sender,
-            CancellationToken ct = default) =>
-        {
-            var command = new UpdateQueueCommand(
-                id,
-                request.Name,
-                request.Description,
-                request.SortOrder,
-                request.IsActive);
-            await sender.Send(command, ct);
-            return ApiResponse<bool>.Ok(true);
-        })
-        .WithTags("Queues (Admin)")
-        .RequirePermissions(ChatPermissions.Setup.Manage)
-        .WithSummary("Chat_UpdateQueue")
-        .WithDisplayName("Update Queue API")
-        .Produces<ApiResponse<bool>>();
+        app
+            .MapPut(
+                "/admin/queues/{id:guid}",
+                async (
+                    [FromRoute] Guid id,
+                    [FromBody] UpdateQueueRequest request,
+                    [FromServices] ISender sender,
+                    CancellationToken ct = default) =>
+                {
+                    var command = new UpdateQueueCommand(
+                        id,
+                        request.Name,
+                        request.Description,
+                        request.SortOrder,
+                        request.IsActive);
+                    await sender.Send(command, ct);
+                    return ApiResponse<bool>.Ok(true);
+                })
+            .WithTags("Queues (Admin)")
+            .RequirePermissions(ChatPermissions.Setup.Manage)
+            .WithSummary("Chat_UpdateQueue")
+            .WithDisplayName("Update Queue API")
+            .Produces<ApiResponse<bool>>();
     }
 }
