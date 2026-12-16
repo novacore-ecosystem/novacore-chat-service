@@ -1,6 +1,4 @@
-using NovaCore.Chat.Application.Common.Dtos;
 using NovaCore.Chat.Application.Features.Support.Commands.RefreshGuestSession;
-using NovaCore.Chat.Infrastructure.Realtime;
 
 namespace NovaCore.Chat.API.Endpoints.GuestSessions;
 

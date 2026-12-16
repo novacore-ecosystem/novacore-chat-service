@@ -1,7 +1,6 @@
 using System.Security.Claims;
 
 using NovaCore.BuildingBlock.Application.Exceptions;
-using NovaCore.BuildingBlock.Web.Authorization;
 using NovaCore.Chat.Application.Abstractions.Security;
 using NovaCore.Chat.Domain.Conversations.Enums;
 

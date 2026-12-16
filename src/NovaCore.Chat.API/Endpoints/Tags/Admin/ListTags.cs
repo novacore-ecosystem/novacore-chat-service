@@ -1,5 +1,3 @@
-using NovaCore.Chat.Application.Common.Dtos;
-using NovaCore.Chat.Application.Common.Permissions;
 using NovaCore.Chat.Application.Features.Setup.Queries.ListTags;
 
 namespace NovaCore.Chat.API.Endpoints.Tags.Admin;

@@ -1,6 +1,4 @@
-using NovaCore.Chat.Application.Common.Dtos;
 using NovaCore.Chat.Application.Features.Messages.Queries.ListMessages;
-using NovaCore.Chat.Infrastructure.Realtime;
 
 namespace NovaCore.Chat.API.Endpoints.Messages;
 

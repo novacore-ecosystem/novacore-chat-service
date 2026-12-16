@@ -1,5 +1,4 @@
 using NovaCore.Chat.Application.Features.Messages.Commands.RecallMessage;
-using NovaCore.Chat.Infrastructure.Realtime;
 
 namespace NovaCore.Chat.API.Endpoints.Messages;
 

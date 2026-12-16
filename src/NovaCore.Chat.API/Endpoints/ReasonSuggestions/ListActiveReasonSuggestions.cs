@@ -1,4 +1,3 @@
-using NovaCore.Chat.Application.Common.Dtos;
 using NovaCore.Chat.Application.Features.Setup.Queries.ListReasonSuggestions;
 
 namespace NovaCore.Chat.API.Endpoints.ReasonSuggestions;

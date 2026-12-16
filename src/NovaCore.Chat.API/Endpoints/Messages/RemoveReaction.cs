@@ -1,5 +1,4 @@
 using NovaCore.Chat.Application.Features.Messages.Commands.RemoveReaction;
-using NovaCore.Chat.Infrastructure.Realtime;
 
 namespace NovaCore.Chat.API.Endpoints.Messages;
 

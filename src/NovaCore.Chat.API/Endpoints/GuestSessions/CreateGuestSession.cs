@@ -1,5 +1,4 @@
 using NovaCore.Chat.API.Security;
-using NovaCore.Chat.Application.Common.Dtos;
 using NovaCore.Chat.Application.Features.Support.Commands.CreateGuestSession;
 
 namespace NovaCore.Chat.API.Endpoints.GuestSessions;

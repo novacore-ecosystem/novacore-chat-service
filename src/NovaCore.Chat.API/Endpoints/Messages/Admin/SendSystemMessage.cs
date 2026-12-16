@@ -1,4 +1,3 @@
-using NovaCore.Chat.Application.Common.Permissions;
 using NovaCore.Chat.Application.Features.Messages.Commands.SendSystemMessage;
 
 namespace NovaCore.Chat.API.Endpoints.Messages.Admin;

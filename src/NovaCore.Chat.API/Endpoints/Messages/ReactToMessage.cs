@@ -1,6 +1,5 @@
 using NovaCore.Chat.Application.Features.Messages.Commands.ReactToMessage;
 using NovaCore.Chat.Domain.Messages.Enums;
-using NovaCore.Chat.Infrastructure.Realtime;
 
 namespace NovaCore.Chat.API.Endpoints.Messages;
 

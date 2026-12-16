@@ -1,6 +1,5 @@
 using NovaCore.Chat.Application.Features.Conversations.Commands.ChangeNotification;
 using NovaCore.Chat.Domain.Conversations.Enums;
-using NovaCore.Chat.Infrastructure.Realtime;
 
 namespace NovaCore.Chat.API.Endpoints.Conversations;
 

@@ -1,5 +1,4 @@
 using NovaCore.Chat.Application.Features.Support.Commands.RateConversation;
-using NovaCore.Chat.Infrastructure.Realtime;
 
 namespace NovaCore.Chat.API.Endpoints.Support;
 

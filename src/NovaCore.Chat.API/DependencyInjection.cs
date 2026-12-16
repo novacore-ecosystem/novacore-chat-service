@@ -9,7 +9,6 @@ using NovaCore.BuildingBlock.Web.HealthChecks;
 using NovaCore.BuildingBlock.Web.Swagger;
 using NovaCore.BuildingBlock.Web.Swagger.Configuration;
 using NovaCore.Chat.API.Security;
-using NovaCore.Chat.Application.Common.Permissions;
 using NovaCore.Chat.Infrastructure;
 
 namespace NovaCore.Chat.API;

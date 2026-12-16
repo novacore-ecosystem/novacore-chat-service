@@ -1,4 +1,3 @@
-using NovaCore.Chat.Application.Common.Permissions;
 using NovaCore.Chat.Application.Features.Setup.Commands.CreateReasonSuggestion;
 
 namespace NovaCore.Chat.API.Endpoints.ReasonSuggestions.Admin;

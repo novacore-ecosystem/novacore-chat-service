@@ -1,8 +1,6 @@
-using NovaCore.Chat.Application.Common.Dtos;
 using NovaCore.Chat.Application.Features.Messages.Commands.SendMessage;
 using NovaCore.Chat.Domain.Messages.Enums;
 using NovaCore.Chat.Domain.Messages.ValueObjects;
-using NovaCore.Chat.Infrastructure.Realtime;
 
 namespace NovaCore.Chat.API.Endpoints.Messages;
 

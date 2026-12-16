@@ -1,5 +1,4 @@
 using NovaCore.Chat.Application.Features.Messages.Commands.HideMessage;
-using NovaCore.Chat.Infrastructure.Realtime;
 
 namespace NovaCore.Chat.API.Endpoints.Messages;
 

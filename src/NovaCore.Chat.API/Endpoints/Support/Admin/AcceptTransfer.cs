@@ -1,4 +1,3 @@
-using NovaCore.Chat.Application.Common.Permissions;
 using NovaCore.Chat.Application.Features.Support.Commands.AcceptTransfer;
 
 namespace NovaCore.Chat.API.Endpoints.Support.Admin;

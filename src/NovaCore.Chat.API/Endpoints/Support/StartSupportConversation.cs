@@ -1,6 +1,5 @@
 using NovaCore.Chat.Application.Features.Support.Commands.StartSupportConversation;
 using NovaCore.Chat.Domain.Messages.ValueObjects;
-using NovaCore.Chat.Infrastructure.Realtime;
 
 namespace NovaCore.Chat.API.Endpoints.Support;
 

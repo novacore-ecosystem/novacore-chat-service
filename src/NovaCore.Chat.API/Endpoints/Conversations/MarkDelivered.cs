@@ -1,5 +1,4 @@
 using NovaCore.Chat.Application.Features.Conversations.Commands.MarkDelivered;
-using NovaCore.Chat.Infrastructure.Realtime;
 
 namespace NovaCore.Chat.API.Endpoints.Conversations;
 

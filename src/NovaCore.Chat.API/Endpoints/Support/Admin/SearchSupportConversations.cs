@@ -1,5 +1,3 @@
-using NovaCore.Chat.Application.Common.Dtos;
-using NovaCore.Chat.Application.Common.Permissions;
 using NovaCore.Chat.Application.Features.Support.Queries.SearchSupportConversations;
 using NovaCore.Chat.Domain.Conversations.Enums;
 

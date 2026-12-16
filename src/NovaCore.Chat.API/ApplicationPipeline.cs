@@ -4,7 +4,6 @@ using NovaCore.BuildingBlock.Web.DeadLetters;
 using NovaCore.BuildingBlock.Web.ExceptionHandling;
 using NovaCore.BuildingBlock.Web.Middleware;
 using NovaCore.BuildingBlock.Web.Swagger;
-using NovaCore.Chat.Infrastructure.Realtime;
 
 namespace NovaCore.Chat.API;
 
