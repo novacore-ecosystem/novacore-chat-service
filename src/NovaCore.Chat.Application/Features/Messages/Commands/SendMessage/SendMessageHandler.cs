@@ -88,7 +88,10 @@ public sealed class SendMessageHandler(
             ct);
         var isReadable = source?.FindActive(actor.Id) is not null;
         var isStray = draft.ReferenceType == ReferenceType.Reply && referenced.ConversationId != conversationId;
-        if (!isReadable || isStray || referenced.Status != MessageStatus.Active)
+        var isInvalidReference = !isReadable
+            || isStray
+            || referenced.Status != MessageStatus.Active;
+        if (isInvalidReference)
             throw new NotFoundException(nameof(Message), referencedId);
     }
 }
