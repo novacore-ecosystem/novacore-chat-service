@@ -1,5 +1,3 @@
-using NovaCore.Chat.Application.Abstractions.Persistence.Configuration;
-
 namespace NovaCore.Chat.Application.Common.Queues;
 
 /// <summary>

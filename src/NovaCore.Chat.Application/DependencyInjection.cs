@@ -2,7 +2,6 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
 using NovaCore.BuildingBlock.Application;
-using NovaCore.Chat.Application.Common;
 
 namespace NovaCore.Chat.Application;
 
