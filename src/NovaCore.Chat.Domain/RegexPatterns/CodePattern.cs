@@ -5,7 +5,7 @@ namespace NovaCore.Chat.Domain.RegexPatterns;
 internal static partial class CodePattern
 {
     /// <summary>
-    /// Lowercase segments joined by dots, underscores or hyphens.
+    /// Lowercase segments joined by dots, underscores or hyphens
     /// </summary>
     /// <returns>The expression</returns>
     [GeneratedRegex(

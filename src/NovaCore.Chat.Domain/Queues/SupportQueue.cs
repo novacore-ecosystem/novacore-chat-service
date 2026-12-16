@@ -2,22 +2,22 @@ namespace NovaCore.Chat.Domain.Queues;
 
 public sealed class SupportQueue : AggregateRoot<Guid>, IAuditable
 {
-    /// <summary>Longest name.</summary>
+    /// <summary>Longest name</summary>
     public const int MaxNameLength = 200;
-    /// <summary>Longest description.</summary>
+    /// <summary>Longest description</summary>
     public const int MaxDescriptionLength = 1000;
 
-    /// <summary>Stable key callers use.</summary>
+    /// <summary>Stable key callers use</summary>
     public Code Code { get; private set; } = null!;
-    /// <summary>Name shown to people.</summary>
+    /// <summary>Name shown to people</summary>
     public string Name { get; private set; } = string.Empty;
-    /// <summary>What the queue serves.</summary>
+    /// <summary>What the queue serves</summary>
     public string Description { get; private set; } = string.Empty;
-    /// <summary>Whether new conversations can join.</summary>
+    /// <summary>Whether new conversations can join</summary>
     public bool IsActive { get; private set; }
-    /// <summary>Whether it takes conversations that name no queue.</summary>
+    /// <summary>Whether it takes conversations that name no queue</summary>
     public bool IsDefault { get; private set; }
-    /// <summary>Order in lists.</summary>
+    /// <summary>Order in lists</summary>
     public int SortOrder { get; private set; }
 
     private SupportQueue()
@@ -25,7 +25,7 @@ public sealed class SupportQueue : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Creates an active queue.
+    /// Creates an active queue
     /// </summary>
     /// <param name="code">Code</param>
     /// <param name="name">Name</param>
@@ -53,7 +53,7 @@ public sealed class SupportQueue : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Changes the labels and order.
+    /// Changes the labels and order
     /// </summary>
     /// <param name="name">Name</param>
     /// <param name="description">Description</param>
@@ -75,12 +75,12 @@ public sealed class SupportQueue : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Lets new conversations join.
+    /// Lets new conversations join
     /// </summary>
     public void Activate() => IsActive = true;
 
     /// <summary>
-    /// Keeps new conversations out.
+    /// Keeps new conversations out
     /// </summary>
     public void Deactivate()
     {
@@ -91,7 +91,7 @@ public sealed class SupportQueue : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Makes it the queue used when none is named.
+    /// Makes it the queue used when none is named
     /// </summary>
     public void MakeDefault()
     {
@@ -102,7 +102,7 @@ public sealed class SupportQueue : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Stops being the default.
+    /// Stops being the default
     /// </summary>
     public void ClearDefault() => IsDefault = false;
 }

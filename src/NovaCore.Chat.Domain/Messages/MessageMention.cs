@@ -5,13 +5,13 @@ namespace NovaCore.Chat.Domain.Messages;
 
 public sealed class MessageMention : BaseEntity<Guid>
 {
-    /// <summary>Message of the mention.</summary>
+    /// <summary>Message of the mention</summary>
     public Guid MessageId { get; private set; }
-    /// <summary>Named person; empty means everyone.</summary>
+    /// <summary>Named person; empty means everyone</summary>
     public Guid? ParticipantId { get; private set; }
-    /// <summary>First character of the name in the text.</summary>
+    /// <summary>First character of the name in the text</summary>
     public int Offset { get; private set; }
-    /// <summary>Length of the name in the text.</summary>
+    /// <summary>Length of the name in the text</summary>
     public int Length { get; private set; }
 
     private MessageMention()
@@ -19,7 +19,7 @@ public sealed class MessageMention : BaseEntity<Guid>
     }
 
     /// <summary>
-    /// Creates a mention.
+    /// Creates a mention
     /// </summary>
     /// <param name="messageId">Message id</param>
     /// <param name="mention">Mention</param>

@@ -2,9 +2,9 @@ namespace NovaCore.Chat.Domain.Messages;
 
 public sealed class HiddenMessage : BaseEntity
 {
-    /// <summary>Hidden message.</summary>
+    /// <summary>Hidden message</summary>
     public Guid MessageId { get; private set; }
-    /// <summary>Person who hid it from their own view.</summary>
+    /// <summary>Person who hid it from their own view</summary>
     public Guid ParticipantId { get; private set; }
 
     private HiddenMessage()
@@ -12,7 +12,7 @@ public sealed class HiddenMessage : BaseEntity
     }
 
     /// <summary>
-    /// Hides a message from one person only.
+    /// Hides a message from one person only
     /// </summary>
     /// <param name="messageId">Message id</param>
     /// <param name="participantId">Person</param>

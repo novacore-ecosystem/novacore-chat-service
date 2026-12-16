@@ -2,14 +2,14 @@ namespace NovaCore.Chat.Domain.Conversations;
 
 public sealed class ConversationRating : BaseEntity, IAuditable
 {
-    /// <summary>Longest comment.</summary>
+    /// <summary>Longest comment</summary>
     public const int MaxCommentLength = 2000;
 
-    /// <summary>Rated conversation.</summary>
+    /// <summary>Rated conversation</summary>
     public Guid ConversationId { get; private set; }
-    /// <summary>Stars from one to five.</summary>
+    /// <summary>Stars from one to five</summary>
     public byte Stars { get; private set; }
-    /// <summary>What the customer said.</summary>
+    /// <summary>What the customer said</summary>
     public string Comment { get; private set; } = string.Empty;
 
     private ConversationRating()
@@ -17,7 +17,7 @@ public sealed class ConversationRating : BaseEntity, IAuditable
     }
 
     /// <summary>
-    /// Creates a rating.
+    /// Creates a rating
     /// </summary>
     /// <param name="conversationId">Conversation id</param>
     /// <param name="stars">Stars</param>

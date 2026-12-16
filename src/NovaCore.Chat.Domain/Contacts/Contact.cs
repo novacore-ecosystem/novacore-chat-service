@@ -4,18 +4,18 @@ namespace NovaCore.Chat.Domain.Contacts;
 
 public sealed class Contact : AggregateRoot<Guid>, IAuditable
 {
-    /// <summary>Longest name.</summary>
+    /// <summary>Longest name</summary>
     public const int MaxNameLength = 200;
 
-    /// <summary>Name of the customer.</summary>
+    /// <summary>Name of the customer</summary>
     public string DisplayName { get; private set; } = string.Empty;
-    /// <summary>Email address.</summary>
+    /// <summary>Email address</summary>
     public Email? Email { get; private set; }
-    /// <summary>Phone number.</summary>
+    /// <summary>Phone number</summary>
     public PhoneNumber? Phone { get; private set; }
-    /// <summary>Account of the customer; empty for a guest.</summary>
+    /// <summary>Account of the customer; empty for a guest</summary>
     public Guid? UserId { get; private set; }
-    /// <summary>Whether the customer has no account.</summary>
+    /// <summary>Whether the customer has no account</summary>
     public bool IsGuest => UserId is null;
 
     private Contact()
@@ -23,7 +23,7 @@ public sealed class Contact : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Creates a customer.
+    /// Creates a customer
     /// </summary>
     /// <param name="displayName">Name</param>
     /// <param name="email">Email</param>
@@ -50,7 +50,7 @@ public sealed class Contact : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Changes how the customer is called and reached.
+    /// Changes how the customer is called and reached
     /// </summary>
     /// <param name="displayName">Name</param>
     /// <param name="email">Email</param>

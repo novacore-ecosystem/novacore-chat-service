@@ -4,60 +4,60 @@ namespace NovaCore.Chat.Domain.Conversations;
 
 public sealed class Conversation : AggregateRoot<Guid>, IAuditable
 {
-    /// <summary>Longest title.</summary>
+    /// <summary>Longest title</summary>
     public const int MaxTitleLength = 200;
-    /// <summary>Longest description.</summary>
+    /// <summary>Longest description</summary>
     public const int MaxDescriptionLength = 1000;
-    /// <summary>Longest picture address.</summary>
+    /// <summary>Longest picture address</summary>
     public const int MaxAvatarUrlLength = 1000;
-    /// <summary>Longest support reason.</summary>
+    /// <summary>Longest support reason</summary>
     public const int MaxReasonLength = 500;
-    /// <summary>Most people in a group.</summary>
+    /// <summary>Most people in a group</summary>
     public const int MaxMembers = 1000;
-    /// <summary>Most pinned messages.</summary>
+    /// <summary>Most pinned messages</summary>
     public const int MaxPins = 50;
 
-    /// <summary>Kind of conversation.</summary>
+    /// <summary>Kind of conversation</summary>
     public ConversationType Type { get; private set; }
-    /// <summary>Whether it waits, runs or is finished.</summary>
+    /// <summary>Whether it waits, runs or is finished</summary>
     public ConversationStatus Status { get; private set; }
-    /// <summary>Name of a group.</summary>
+    /// <summary>Name of a group</summary>
     public string Title { get; private set; } = string.Empty;
-    /// <summary>What a group is about.</summary>
+    /// <summary>What a group is about</summary>
     public string Description { get; private set; } = string.Empty;
-    /// <summary>Picture of a group.</summary>
+    /// <summary>Picture of a group</summary>
     public string AvatarUrl { get; private set; } = string.Empty;
-    /// <summary>Key that keeps one direct conversation per pair of users.</summary>
+    /// <summary>Key that keeps one direct conversation per pair of users</summary>
     public string? DirectKey { get; private set; }
-    /// <summary>Customer served by a support conversation.</summary>
+    /// <summary>Customer served by a support conversation</summary>
     public Guid? ContactId { get; private set; }
-    /// <summary>Queue the support conversation belongs to.</summary>
+    /// <summary>Queue the support conversation belongs to</summary>
     public Guid? QueueId { get; private set; }
-    /// <summary>Staff member who owns the support conversation.</summary>
+    /// <summary>Staff member who owns the support conversation</summary>
     public Guid? AssigneeId { get; private set; }
-    /// <summary>Order in the queue.</summary>
+    /// <summary>Order in the queue</summary>
     public ConversationPriority Priority { get; private set; }
-    /// <summary>Why the customer asked for help.</summary>
+    /// <summary>Why the customer asked for help</summary>
     public string Reason { get; private set; } = string.Empty;
-    /// <summary>Number of the newest message.</summary>
+    /// <summary>Number of the newest message</summary>
     public long LastMessageSequence { get; private set; }
-    /// <summary>When something last happened.</summary>
+    /// <summary>When something last happened</summary>
     public DateTime LastActivityAt { get; private set; }
-    /// <summary>When the conversation was finished.</summary>
+    /// <summary>When the conversation was finished</summary>
     public DateTime? ClosedAt { get; private set; }
-    /// <summary>People in the conversation, present and past.</summary>
+    /// <summary>People in the conversation, present and past</summary>
     public ICollection<ConversationParticipant> Participants { get; private set; } = [];
-    /// <summary>Invitations to take over.</summary>
+    /// <summary>Invitations to take over</summary>
     public ICollection<ConversationTransfer> Transfers { get; private set; } = [];
-    /// <summary>History of who owned it.</summary>
+    /// <summary>History of who owned it</summary>
     public ICollection<ConversationAssignment> Assignments { get; private set; } = [];
-    /// <summary>Notes of the staff.</summary>
+    /// <summary>Notes of the staff</summary>
     public ICollection<ConversationNote> Notes { get; private set; } = [];
-    /// <summary>Labels of the staff.</summary>
+    /// <summary>Labels of the staff</summary>
     public ICollection<ConversationTag> Tags { get; private set; } = [];
-    /// <summary>Pinned messages.</summary>
+    /// <summary>Pinned messages</summary>
     public ICollection<PinnedMessage> Pins { get; private set; } = [];
-    /// <summary>Opinion of the customer.</summary>
+    /// <summary>Opinion of the customer</summary>
     public ConversationRating? Rating { get; private set; }
 
     private Conversation()
@@ -66,10 +66,10 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
 
     #region Creation
 
-    // The three ways a conversation starts.
+    // The three ways a conversation starts
 
     /// <summary>
-    /// Starts a conversation between two users.
+    /// Starts a conversation between two users
     /// </summary>
     /// <param name="userId">User who starts it</param>
     /// <param name="otherUserId">The other user</param>
@@ -90,7 +90,7 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Starts a group owned by its creator.
+    /// Starts a group owned by its creator
     /// </summary>
     /// <param name="ownerId">Creator</param>
     /// <param name="title">Title</param>
@@ -122,7 +122,7 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Puts a customer in line for support.
+    /// Puts a customer in line for support
     /// </summary>
     /// <param name="contactId">Customer contact</param>
     /// <param name="participantId">User id of the customer, or the contact id of a guest</param>
@@ -154,7 +154,7 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Key shared by both orders of a pair of users.
+    /// Key shared by both orders of a pair of users
     /// </summary>
     /// <param name="userId">One user</param>
     /// <param name="otherUserId">The other user</param>
@@ -167,7 +167,7 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
             : $"{otherUserId:N}:{userId:N}";
 
     /// <summary>
-    /// Builds the parts every conversation starts with.
+    /// Builds the parts every conversation starts with
     /// </summary>
     /// <param name="type">Kind</param>
     /// <returns>The conversation</returns>
@@ -184,7 +184,7 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
     #endregion
 
     /// <summary>
-    /// Takes the position of the next message.
+    /// Takes the position of the next message
     /// </summary>
     /// <param name="now">Current time</param>
     /// <returns>The position</returns>
@@ -198,10 +198,10 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
 
     #region Membership
 
-    // Who is in the conversation and what role they hold.
+    // Who is in the conversation and what role they hold
 
     /// <summary>
-    /// Finds someone who is currently in the conversation.
+    /// Finds someone who is currently in the conversation
     /// </summary>
     /// <param name="participantId">User or guest contact id</param>
     /// <returns>The participant, or null</returns>
@@ -209,7 +209,7 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
         => Participants.FirstOrDefault(x => x.ParticipantId == participantId && x.IsActive);
 
     /// <summary>
-    /// Changes the labels of a group.
+    /// Changes the labels of a group
     /// </summary>
     /// <param name="title">Title</param>
     /// <param name="description">Description</param>
@@ -236,7 +236,7 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Brings a user into a group, again if they were there before.
+    /// Brings a user into a group, again if they were there before
     /// </summary>
     /// <param name="userId">User</param>
     public void AddMember(Guid userId)
@@ -251,7 +251,7 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Takes someone out of a group.
+    /// Takes someone out of a group
     /// </summary>
     /// <param name="userId">User</param>
     public void RemoveMember(Guid userId)
@@ -265,7 +265,7 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Lets someone walk out of a group; the last one out closes it.
+    /// Lets someone walk out of a group; the last one out closes it
     /// </summary>
     /// <param name="userId">User</param>
     public void Leave(Guid userId)
@@ -282,7 +282,7 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Appoints or dismisses a deputy.
+    /// Appoints or dismisses a deputy
     /// </summary>
     /// <param name="userId">User</param>
     /// <param name="isDeputy">Is deputy</param>
@@ -295,11 +295,14 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
         if (participant.Role == ParticipantRole.Owner)
             throw ExceptionFactory.InvalidState("The owner cannot be a deputy.");
 
-        participant.ChangeRole(isDeputy ? ParticipantRole.Deputy : ParticipantRole.Member);
+        participant.ChangeRole(
+            isDeputy
+                ? ParticipantRole.Deputy
+                : ParticipantRole.Member);
     }
 
     /// <summary>
-    /// Hands the group to another member; the previous owner becomes a member.
+    /// Hands the group to another member; the previous owner becomes a member
     /// </summary>
     /// <param name="ownerId">Current owner</param>
     /// <param name="userId">New owner</param>
@@ -318,7 +321,7 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Closes a group for everyone.
+    /// Closes a group for everyone
     /// </summary>
     public void Dissolve()
     {
@@ -330,10 +333,10 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
 
     #region Support
 
-    // Queue acceptance, transfers, completion and the history they leave.
+    // Queue acceptance, transfers, completion and the history they leave
 
     /// <summary>
-    /// Gives a waiting conversation to a staff member.
+    /// Gives a waiting conversation to a staff member
     /// </summary>
     /// <param name="userId">Staff member</param>
     public void Accept(Guid userId)
@@ -353,7 +356,7 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Invites another staff member to take over; ownership stays until they accept.
+    /// Invites another staff member to take over; ownership stays until they accept
     /// </summary>
     /// <param name="fromUserId">Current assignee</param>
     /// <param name="toUserId">Invited user</param>
@@ -389,7 +392,7 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Moves ownership to the invited user.
+    /// Moves ownership to the invited user
     /// </summary>
     /// <param name="transferId">Invitation id</param>
     /// <param name="userId">Invited user</param>
@@ -416,7 +419,7 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Turns an invitation down.
+    /// Turns an invitation down
     /// </summary>
     /// <param name="transferId">Invitation id</param>
     /// <param name="userId">Invited user</param>
@@ -439,7 +442,7 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Withdraws an invitation.
+    /// Withdraws an invitation
     /// </summary>
     /// <param name="transferId">Invitation id</param>
     /// <param name="userId">Sender</param>
@@ -462,7 +465,7 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Ends invitations that ran out of time.
+    /// Ends invitations that ran out of time
     /// </summary>
     /// <param name="now">Current time</param>
     /// <returns>Number of invitations ended</returns>
@@ -485,7 +488,7 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Marks the conversation done; nothing can be said afterwards.
+    /// Marks the conversation done; nothing can be said afterwards
     /// </summary>
     /// <param name="userId">Assignee</param>
     /// <param name="now">Current time</param>
@@ -518,7 +521,7 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Stores the opinion of the customer about a finished conversation.
+    /// Stores the opinion of the customer about a finished conversation
     /// </summary>
     /// <param name="stars">Stars from one to five</param>
     /// <param name="comment">Comment</param>
@@ -543,10 +546,10 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
 
     #region Staff notes and labels
 
-    // Kept by staff and never shown to the customer.
+    // Kept by staff and never shown to the customer
 
     /// <summary>
-    /// Adds a note.
+    /// Adds a note
     /// </summary>
     /// <param name="authorId">Author</param>
     /// <param name="content">Text</param>
@@ -568,7 +571,7 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Changes a note.
+    /// Changes a note
     /// </summary>
     /// <param name="noteId">Note id</param>
     /// <param name="editorId">Editor</param>
@@ -585,13 +588,13 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
             isPinned);
 
     /// <summary>
-    /// Removes a note.
+    /// Removes a note
     /// </summary>
     /// <param name="noteId">Note id</param>
     public void RemoveNote(Guid noteId) => Notes.Remove(GetNote(noteId));
 
     /// <summary>
-    /// Replaces the labels.
+    /// Replaces the labels
     /// </summary>
     /// <param name="tagIds">Tag ids</param>
     public void SetTags(IReadOnlyCollection<Guid> tagIds)
@@ -615,10 +618,10 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
 
     #region Pins
 
-    // Messages kept on top of the conversation.
+    // Messages kept on top of the conversation
 
     /// <summary>
-    /// Pins a message.
+    /// Pins a message
     /// </summary>
     /// <param name="messageId">Message id</param>
     /// <param name="userId">Who pins</param>
@@ -640,7 +643,7 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Takes a pinned message down.
+    /// Takes a pinned message down
     /// </summary>
     /// <param name="messageId">Message id</param>
     public void Unpin(Guid messageId)
@@ -655,10 +658,10 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
 
     #region Guards
 
-    // Checks shared by the behaviors above.
+    // Checks shared by the behaviors above
 
     /// <summary>
-    /// Stops changes to a finished conversation.
+    /// Stops changes to a finished conversation
     /// </summary>
     public void EnsureNotClosed()
     {
@@ -667,7 +670,7 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Stops group actions on other conversations.
+    /// Stops group actions on other conversations
     /// </summary>
     private void EnsureGroup()
     {
@@ -678,7 +681,7 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Stops support actions on other conversations.
+    /// Stops support actions on other conversations
     /// </summary>
     private void EnsureSupport()
     {
@@ -687,7 +690,7 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Stops users who do not own the conversation.
+    /// Stops users who do not own the conversation
     /// </summary>
     /// <param name="userId">User id</param>
     private void EnsureAssignee(Guid userId)
@@ -699,7 +702,7 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Reads a current participant.
+    /// Reads a current participant
     /// </summary>
     /// <param name="participantId">Participant id</param>
     /// <returns>The participant</returns>
@@ -708,7 +711,7 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
             ?? throw ExceptionFactory.EntityNotFound<ConversationParticipant>(participantId);
 
     /// <summary>
-    /// Reads a note.
+    /// Reads a note
     /// </summary>
     /// <param name="noteId">Note id</param>
     /// <returns>The note</returns>
@@ -717,7 +720,7 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
             ?? throw ExceptionFactory.EntityNotFound<ConversationNote>(noteId);
 
     /// <summary>
-    /// Reads an invitation that can still be answered.
+    /// Reads an invitation that can still be answered
     /// </summary>
     /// <param name="transferId">Transfer id</param>
     /// <param name="now">Now</param>
@@ -737,7 +740,7 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Adds a participant, or brings a former one back.
+    /// Adds a participant, or brings a former one back
     /// </summary>
     /// <param name="participantId">Participant id</param>
     /// <param name="kind">Kind</param>
@@ -763,7 +766,7 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Makes a user the owner of the conversation.
+    /// Makes a user the owner of the conversation
     /// </summary>
     /// <param name="userId">User id</param>
     private void AssignTo(Guid userId)
@@ -774,7 +777,7 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Resolves an invitation and records its outcome.
+    /// Resolves an invitation and records its outcome
     /// </summary>
     /// <param name="transfer">Transfer</param>
     /// <param name="status">Status</param>
@@ -799,7 +802,7 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Adds a line to the assignment history.
+    /// Adds a line to the assignment history
     /// </summary>
     /// <param name="action">Action</param>
     /// <param name="outcome">Outcome</param>
@@ -827,7 +830,7 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Closes the conversation for good.
+    /// Closes the conversation for good
     /// </summary>
     private void Close()
     {

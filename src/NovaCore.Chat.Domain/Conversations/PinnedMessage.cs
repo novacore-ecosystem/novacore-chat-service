@@ -2,11 +2,11 @@ namespace NovaCore.Chat.Domain.Conversations;
 
 public sealed class PinnedMessage : BaseEntity
 {
-    /// <summary>Conversation of the pin.</summary>
+    /// <summary>Conversation of the pin</summary>
     public Guid ConversationId { get; private set; }
-    /// <summary>Pinned message.</summary>
+    /// <summary>Pinned message</summary>
     public Guid MessageId { get; private set; }
-    /// <summary>Who pinned it.</summary>
+    /// <summary>Who pinned it</summary>
     public Guid PinnedBy { get; private set; }
 
     private PinnedMessage()
@@ -14,7 +14,7 @@ public sealed class PinnedMessage : BaseEntity
     }
 
     /// <summary>
-    /// Creates a pin.
+    /// Creates a pin
     /// </summary>
     /// <param name="conversationId">Conversation id</param>
     /// <param name="messageId">Message id</param>

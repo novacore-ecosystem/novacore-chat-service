@@ -3,7 +3,7 @@ using NovaCore.Chat.Domain.Conversations.Enums;
 namespace NovaCore.Chat.Domain.Conversations.Permissions;
 
 /// <summary>
-/// What each fixed role may do in a group.
+/// What each fixed role may do in a group
 /// </summary>
 public static class GroupPermissions
 {
@@ -16,7 +16,7 @@ public static class GroupPermissions
     ];
 
     /// <summary>
-    /// Whether a role may do an action.
+    /// Whether a role may do an action
     /// </summary>
     /// <param name="role">Role</param>
     /// <param name="action">Action</param>

@@ -2,20 +2,20 @@ namespace NovaCore.Chat.Domain.Tags;
 
 public sealed class Tag : AggregateRoot<Guid>, IAuditable
 {
-    /// <summary>Longest name.</summary>
+    /// <summary>Longest name</summary>
     public const int MaxNameLength = 100;
-    /// <summary>Longest color.</summary>
+    /// <summary>Longest color</summary>
     public const int MaxColorLength = 20;
 
-    /// <summary>Stable key callers use.</summary>
+    /// <summary>Stable key callers use</summary>
     public Code Code { get; private set; } = null!;
-    /// <summary>Name shown to staff.</summary>
+    /// <summary>Name shown to staff</summary>
     public string Name { get; private set; } = string.Empty;
-    /// <summary>Color of the label.</summary>
+    /// <summary>Color of the label</summary>
     public string Color { get; private set; } = string.Empty;
-    /// <summary>Whether it can be put on conversations.</summary>
+    /// <summary>Whether it can be put on conversations</summary>
     public bool IsActive { get; private set; }
-    /// <summary>Order in lists.</summary>
+    /// <summary>Order in lists</summary>
     public int SortOrder { get; private set; }
 
     private Tag()
@@ -23,7 +23,7 @@ public sealed class Tag : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Creates an active label.
+    /// Creates an active label
     /// </summary>
     /// <param name="code">Code</param>
     /// <param name="name">Name</param>
@@ -51,7 +51,7 @@ public sealed class Tag : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Changes the label.
+    /// Changes the label
     /// </summary>
     /// <param name="name">Name</param>
     /// <param name="color">Color</param>

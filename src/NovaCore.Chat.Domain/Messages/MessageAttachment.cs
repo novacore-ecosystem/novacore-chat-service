@@ -5,30 +5,30 @@ namespace NovaCore.Chat.Domain.Messages;
 
 public sealed class MessageAttachment : BaseEntity<Guid>
 {
-    /// <summary>Longest file name.</summary>
+    /// <summary>Longest file name</summary>
     public const int MaxFileNameLength = 255;
-    /// <summary>Longest content type.</summary>
+    /// <summary>Longest content type</summary>
     public const int MaxContentTypeLength = 150;
-    /// <summary>Longest address.</summary>
+    /// <summary>Longest address</summary>
     public const int MaxUrlLength = 2000;
 
-    /// <summary>Message the file belongs to.</summary>
+    /// <summary>Message the file belongs to</summary>
     public Guid MessageId { get; private set; }
-    /// <summary>Kind of file.</summary>
+    /// <summary>Kind of file</summary>
     public AttachmentType Type { get; private set; }
-    /// <summary>Name shown to people.</summary>
+    /// <summary>Name shown to people</summary>
     public string FileName { get; private set; } = string.Empty;
-    /// <summary>Media type.</summary>
+    /// <summary>Media type</summary>
     public string ContentType { get; private set; } = string.Empty;
-    /// <summary>Size in bytes.</summary>
+    /// <summary>Size in bytes</summary>
     public long Size { get; private set; }
-    /// <summary>Address or storage key of the file.</summary>
+    /// <summary>Address or storage key of the file</summary>
     public string Url { get; private set; } = string.Empty;
-    /// <summary>Width of a picture or video.</summary>
+    /// <summary>Width of a picture or video</summary>
     public int? Width { get; private set; }
-    /// <summary>Height of a picture or video.</summary>
+    /// <summary>Height of a picture or video</summary>
     public int? Height { get; private set; }
-    /// <summary>Length of a video or sound.</summary>
+    /// <summary>Length of a video or sound</summary>
     public int? DurationSeconds { get; private set; }
 
     private MessageAttachment()
@@ -36,7 +36,7 @@ public sealed class MessageAttachment : BaseEntity<Guid>
     }
 
     /// <summary>
-    /// Creates an attachment.
+    /// Creates an attachment
     /// </summary>
     /// <param name="messageId">Message id</param>
     /// <param name="attachment">Attachment</param>

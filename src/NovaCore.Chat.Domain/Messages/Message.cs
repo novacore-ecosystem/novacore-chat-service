@@ -5,46 +5,46 @@ namespace NovaCore.Chat.Domain.Messages;
 
 public sealed class Message : AggregateRoot<Guid>
 {
-    /// <summary>Longest text.</summary>
+    /// <summary>Longest text</summary>
     public const int MaxContentLength = 10000;
-    /// <summary>Longest client message id.</summary>
+    /// <summary>Longest client message id</summary>
     public const int MaxClientMessageIdLength = 100;
-    /// <summary>Most attachments of one message.</summary>
+    /// <summary>Most attachments of one message</summary>
     public const int MaxAttachments = 20;
-    /// <summary>Most mentions of one message.</summary>
+    /// <summary>Most mentions of one message</summary>
     public const int MaxMentions = 50;
 
-    /// <summary>Conversation of the message.</summary>
+    /// <summary>Conversation of the message</summary>
     public Guid ConversationId { get; private set; }
-    /// <summary>Position in the conversation.</summary>
+    /// <summary>Position in the conversation</summary>
     public long Sequence { get; private set; }
-    /// <summary>Whom the message speaks for; empty for the system.</summary>
+    /// <summary>Whom the message speaks for; empty for the system</summary>
     public Guid? SenderId { get; private set; }
-    /// <summary>Kind of sender.</summary>
+    /// <summary>Kind of sender</summary>
     public SenderType SenderType { get; private set; }
-    /// <summary>Who actually performed the action.</summary>
+    /// <summary>Who actually performed the action</summary>
     public Guid? ActorId { get; private set; }
-    /// <summary>Id the client chose, so a retry does not repeat the message.</summary>
+    /// <summary>Id the client chose, so a retry does not repeat the message</summary>
     public string ClientMessageId { get; private set; } = string.Empty;
-    /// <summary>Kind of message.</summary>
+    /// <summary>Kind of message</summary>
     public MessageType Type { get; private set; }
-    /// <summary>Text; kept after a recall.</summary>
+    /// <summary>Text; kept after a recall</summary>
     public string Content { get; private set; } = string.Empty;
-    /// <summary>How the text is written.</summary>
+    /// <summary>How the text is written</summary>
     public MessageFormat Format { get; private set; }
-    /// <summary>Visible or taken back.</summary>
+    /// <summary>Visible or taken back</summary>
     public MessageStatus Status { get; private set; }
-    /// <summary>When it was taken back.</summary>
+    /// <summary>When it was taken back</summary>
     public DateTime? RecalledAt { get; private set; }
-    /// <summary>Whether it answers or copies another message.</summary>
+    /// <summary>Whether it answers or copies another message</summary>
     public ReferenceType? ReferenceType { get; private set; }
-    /// <summary>The other message.</summary>
+    /// <summary>The other message</summary>
     public Guid? ReferenceMessageId { get; private set; }
-    /// <summary>Attached files.</summary>
+    /// <summary>Attached files</summary>
     public ICollection<MessageAttachment> Attachments { get; private set; } = [];
-    /// <summary>Named people.</summary>
+    /// <summary>Named people</summary>
     public ICollection<MessageMention> Mentions { get; private set; } = [];
-    /// <summary>Reactions of people.</summary>
+    /// <summary>Reactions of people</summary>
     public ICollection<MessageReaction> Reactions { get; private set; } = [];
 
     private Message()
@@ -53,10 +53,10 @@ public sealed class Message : AggregateRoot<Guid>
 
     #region Writing
 
-    // Creating and taking back a message.
+    // Creating and taking back a message
 
     /// <summary>
-    /// Writes a message of a person.
+    /// Writes a message of a person
     /// </summary>
     /// <param name="conversationId">Conversation id</param>
     /// <param name="sequence">Position in the conversation</param>
@@ -109,7 +109,8 @@ public sealed class Message : AggregateRoot<Guid>
             ReferenceMessageId = draft.ReferenceMessageId,
         };
         foreach (var attachment in attachments)
-            message.Attachments.Add(MessageAttachment.Create(message.Id, attachment));
+            message.Attachments.Add(
+                MessageAttachment.Create(message.Id, attachment));
         foreach (var mention in mentions)
             message.Mentions.Add(MessageMention.Create(message.Id, mention));
 
@@ -117,7 +118,7 @@ public sealed class Message : AggregateRoot<Guid>
     }
 
     /// <summary>
-    /// Writes a notice of the service about something a person did.
+    /// Writes a notice of the service about something a person did
     /// </summary>
     /// <param name="conversationId">Conversation id</param>
     /// <param name="sequence">Position in the conversation</param>
@@ -151,7 +152,7 @@ public sealed class Message : AggregateRoot<Guid>
     }
 
     /// <summary>
-    /// Takes the message back for everyone.
+    /// Takes the message back for everyone
     /// </summary>
     /// <param name="senderId">Who asks</param>
     /// <param name="now">Current time</param>
@@ -176,10 +177,10 @@ public sealed class Message : AggregateRoot<Guid>
 
     #region Reactions
 
-    // One reaction per person.
+    // One reaction per person
 
     /// <summary>
-    /// Sets the reaction of a person, replacing an earlier one.
+    /// Sets the reaction of a person, replacing an earlier one
     /// </summary>
     /// <param name="participantId">Person</param>
     /// <param name="type">Reaction</param>
@@ -203,7 +204,7 @@ public sealed class Message : AggregateRoot<Guid>
     }
 
     /// <summary>
-    /// Removes the reaction of a person.
+    /// Removes the reaction of a person
     /// </summary>
     /// <param name="participantId">Person</param>
     public void RemoveReaction(Guid participantId)
@@ -216,7 +217,7 @@ public sealed class Message : AggregateRoot<Guid>
     #endregion
 
     /// <summary>
-    /// Stops changes to a recalled message.
+    /// Stops changes to a recalled message
     /// </summary>
     private void EnsureActive()
     {

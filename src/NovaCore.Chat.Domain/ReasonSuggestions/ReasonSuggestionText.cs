@@ -4,14 +4,14 @@ namespace NovaCore.Chat.Domain.ReasonSuggestions;
 
 public sealed class ReasonSuggestionText : BaseEntity, IAuditable
 {
-    /// <summary>Longest text.</summary>
+    /// <summary>Longest text</summary>
     public const int MaxLength = 200;
 
-    /// <summary>Suggestion translated.</summary>
+    /// <summary>Suggestion translated</summary>
     public Guid ReasonSuggestionId { get; private set; }
-    /// <summary>Language of the text.</summary>
+    /// <summary>Language of the text</summary>
     public LanguageCode Language { get; private set; } = null!;
-    /// <summary>Text shown to customers.</summary>
+    /// <summary>Text shown to customers</summary>
     public string Text { get; private set; } = string.Empty;
 
     private ReasonSuggestionText()
@@ -19,7 +19,7 @@ public sealed class ReasonSuggestionText : BaseEntity, IAuditable
     }
 
     /// <summary>
-    /// Creates a translation.
+    /// Creates a translation
     /// </summary>
     /// <param name="reasonSuggestionId">Reason suggestion id</param>
     /// <param name="language">Language</param>
@@ -41,7 +41,7 @@ public sealed class ReasonSuggestionText : BaseEntity, IAuditable
     }
 
     /// <summary>
-    /// Changes the wording.
+    /// Changes the wording
     /// </summary>
     /// <param name="text">Text</param>
     internal void Update(string text)

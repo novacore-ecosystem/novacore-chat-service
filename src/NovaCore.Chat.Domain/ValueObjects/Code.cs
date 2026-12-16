@@ -4,7 +4,7 @@ namespace NovaCore.Chat.Domain.ValueObjects;
 
 public sealed class Code : StringValueObject
 {
-    /// <summary>Longest code.</summary>
+    /// <summary>Longest code</summary>
     public const int MaxLength = 100;
 
     private Code(string value) : base(value)
@@ -12,7 +12,7 @@ public sealed class Code : StringValueObject
     }
 
     /// <summary>
-    /// Creates a code, lowercased.
+    /// Creates a code, lowercased
     /// </summary>
     /// <param name="value">Text</param>
     /// <returns>The code</returns>
@@ -25,7 +25,7 @@ public sealed class Code : StringValueObject
     }
 
     /// <summary>
-    /// Whether the text can be a code.
+    /// Whether the text can be a code
     /// </summary>
     /// <param name="value">Text</param>
     /// <returns>True when usable</returns>
@@ -36,13 +36,15 @@ public sealed class Code : StringValueObject
 
         var normalized = Normalize(value);
 
-        return normalized.Length <= MaxLength && CodePattern.Value().IsMatch(normalized);
+        return normalized.Length <= MaxLength && CodePattern.Value()
+            .IsMatch(normalized);
     }
 
     /// <summary>
-    /// Trims and lowercases.
+    /// Trims and lowercases
     /// </summary>
     /// <param name="value">Text</param>
     /// <returns>The normalized text</returns>
-    private static string Normalize(string value) => value.Trim().ToLowerInvariant();
+    private static string Normalize(
+        string value) => value.Trim().ToLowerInvariant();
 }
