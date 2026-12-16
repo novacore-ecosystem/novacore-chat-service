@@ -5,7 +5,7 @@ using NovaCore.BuildingBlock.MultiTenancy.Stores;
 namespace NovaCore.Chat.Infrastructure.Tenancy;
 
 /// <summary>
-/// Gives work outside a request the tenant a request would have had.
+/// Gives work outside a request the tenant a request would have had
 /// </summary>
 /// <remarks>
 /// The tenant is switched before the scope is created, so scoped services connect to its database.
@@ -28,7 +28,8 @@ public sealed class TenantRunner(
         await work(scope.ServiceProvider, ct);
     }
 
-    public async Task<IReadOnlyList<Guid?>> ListAsync(CancellationToken ct = default)
+    public async Task<IReadOnlyList<Guid?>> ListAsync(
+        CancellationToken ct = default)
     {
         if (!settings.Value.Enabled) return [null];
 
@@ -41,7 +42,7 @@ public sealed class TenantRunner(
     }
 
     /// <summary>
-    /// Reads the tenant to run as.
+    /// Reads the tenant to run as
     /// </summary>
     /// <param name="tenantId">Tenant id</param>
     /// <returns>The tenant, or null for the host</returns>

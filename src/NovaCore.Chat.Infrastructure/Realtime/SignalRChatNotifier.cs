@@ -6,7 +6,7 @@ using NovaCore.Chat.Application.Abstractions.Tenancy;
 namespace NovaCore.Chat.Infrastructure.Realtime;
 
 /// <summary>
-/// Pushes events through SignalR; a failed push never fails the request that caused it.
+/// Pushes events through SignalR; a failed push never fails the request that caused it
 /// </summary>
 public sealed class SignalRChatNotifier(
     IHubContext<ChatHub> hubContext,
@@ -45,7 +45,7 @@ public sealed class SignalRChatNotifier(
     }
 
     /// <summary>
-    /// Sends to groups; clients catch up through sync when a push is lost.
+    /// Sends to groups; clients catch up through sync when a push is lost
     /// </summary>
     /// <param name="groups">Groups</param>
     /// <param name="eventName">Event</param>
@@ -67,7 +67,10 @@ public sealed class SignalRChatNotifier(
         }
         catch (Exception error) when (error is not OperationCanceledException)
         {
-            logger.Error(error, "Push of {EventName} failed", eventName);
+            logger.Error(
+                error,
+                "Push of {EventName} failed",
+                eventName);
         }
     }
 }

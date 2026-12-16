@@ -9,7 +9,7 @@ namespace NovaCore.Chat.Infrastructure.Realtime;
 internal static class RealtimeExtensions
 {
     /// <summary>
-    /// Registers live connections, shared between instances when a Redis backplane is configured.
+    /// Registers live connections, shared between instances when a Redis backplane is configured
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -21,7 +21,9 @@ internal static class RealtimeExtensions
         var signalR = services.AddSignalR();
         var backplane = configuration["Redis:ConnectionString"];
         if (!string.IsNullOrWhiteSpace(backplane))
-            signalR.AddStackExchangeRedis(backplane, options => options.Configuration.ChannelPrefix = RedisChannel.Literal(ServiceNames.Self));
+            signalR.AddStackExchangeRedis(
+                backplane,
+                options => options.Configuration.ChannelPrefix = RedisChannel.Literal(ServiceNames.Self));
 
         services.AddScoped<IChatNotifier, SignalRChatNotifier>();
 

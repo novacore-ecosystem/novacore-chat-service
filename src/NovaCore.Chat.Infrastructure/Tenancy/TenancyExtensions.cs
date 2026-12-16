@@ -11,7 +11,7 @@ namespace NovaCore.Chat.Infrastructure.Tenancy;
 public static class TenancyExtensions
 {
     /// <summary>
-    /// Registers multi-tenancy; call it before anything that opens a tenant database.
+    /// Registers multi-tenancy; call it before anything that opens a tenant database
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -20,8 +20,11 @@ public static class TenancyExtensions
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        var settings = configuration.GetSection(TenancySettings.Section).Get<TenancySettings>() ?? new();
-        services.Configure<TenancySettings>(configuration.GetSection(TenancySettings.Section));
+        var settings = configuration
+            .GetSection(TenancySettings.Section)
+            .Get<TenancySettings>() ?? new();
+        services.Configure<TenancySettings>(
+            configuration.GetSection(TenancySettings.Section));
 
         var options = new MultiTenancyOptions
         {
@@ -41,7 +44,7 @@ public static class TenancyExtensions
     }
 
     /// <summary>
-    /// Reads tenants from the tenant service, caching them in Redis when configured.
+    /// Reads tenants from the tenant service, caching them in Redis when configured
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -55,7 +58,8 @@ public static class TenancyExtensions
         if (!string.IsNullOrWhiteSpace(redis["ConnectionString"]))
             services.AddRedisCache(options => redis.Bind(options));
 
-        var key = SecretCipher.ParseKey(configuration["Encryption:DistributionKey"]);
+        var key = SecretCipher.ParseKey(
+            configuration["Encryption:DistributionKey"]);
         var options = new GrpcTenantStoreOptions
         {
             Address = settings.TenantServiceAddress,
