@@ -1,6 +1,5 @@
 using NovaCore.BuildingBlock.Domain.Abstractions;
 using NovaCore.BuildingBlock.Persistence.Ef.Repository;
-using NovaCore.Chat.Persistence.Engine;
 
 namespace NovaCore.Chat.Persistence.Contexts;
 

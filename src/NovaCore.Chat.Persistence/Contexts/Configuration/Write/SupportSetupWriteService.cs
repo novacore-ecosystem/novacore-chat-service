@@ -1,6 +1,5 @@
 using NovaCore.Chat.Application.Abstractions.Persistence.Configuration;
 using NovaCore.Chat.Persistence.Contexts.Configuration.Repositories;
-using NovaCore.Chat.Persistence.Engine;
 
 namespace NovaCore.Chat.Persistence.Contexts.Configuration.Write;
 

@@ -1,6 +1,5 @@
 using NovaCore.BuildingBlock.Domain.ValueObjects;
 using NovaCore.Chat.Application.Abstractions.Persistence.Contacts;
-using NovaCore.Chat.Persistence.Engine;
 
 namespace NovaCore.Chat.Persistence.Contexts.Contacts.Read;
 

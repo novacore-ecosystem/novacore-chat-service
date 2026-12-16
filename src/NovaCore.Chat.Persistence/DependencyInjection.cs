@@ -6,7 +6,6 @@ using NovaCore.BuildingBlock.Application.Extensions;
 using NovaCore.BuildingBlock.MultiTenancy.Ef;
 using NovaCore.BuildingBlock.MultiTenancy.Ef.Configuration;
 using NovaCore.BuildingBlock.Persistence.Audit;
-using NovaCore.Chat.Persistence.Engine;
 using NovaCore.Chat.Persistence.Engine.UnitOfWork;
 
 using Npgsql;

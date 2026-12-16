@@ -1,5 +1,4 @@
 using NovaCore.Chat.Application.Abstractions.Persistence.Conversations;
-using NovaCore.Chat.Persistence.Engine;
 
 namespace NovaCore.Chat.Persistence.Contexts.Conversations.Read;
 
