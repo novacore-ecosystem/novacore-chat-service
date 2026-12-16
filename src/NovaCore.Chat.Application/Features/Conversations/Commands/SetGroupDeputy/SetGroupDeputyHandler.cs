@@ -11,7 +11,9 @@ public sealed class SetGroupDeputyHandler(
         SetGroupDeputyCommand request,
         CancellationToken ct = default)
     {
-        var conversation = await conversationReadService.FindAsync(request.Id, ct)
+        var conversation = await conversationReadService.FindAsync(
+            request.Id,
+            ct)
             ?? throw new NotFoundException(nameof(Conversation), request.Id);
         ConversationAccess.EnsureAllowed(
             conversation,
@@ -23,7 +25,9 @@ public sealed class SetGroupDeputyHandler(
             request.UserId,
             request.IsDeputy,
             ct);
-        var notice = request.IsDeputy ? "deputy.appointed" : "deputy.dismissed";
+        var notice = request.IsDeputy
+            ? "deputy.appointed"
+            : "deputy.dismissed";
         await notices.PostAsync(
             request.Id,
             actor.Id,

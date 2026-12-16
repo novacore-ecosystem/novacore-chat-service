@@ -10,7 +10,9 @@ public sealed class UnpinMessageHandler(
         UnpinMessageCommand request,
         CancellationToken ct = default)
     {
-        var conversation = await conversationReadService.FindAsync(request.Id, ct)
+        var conversation = await conversationReadService.FindAsync(
+            request.Id,
+            ct)
             ?? throw new NotFoundException(nameof(Conversation), request.Id);
         if (conversation.Type == ConversationType.Group)
             ConversationAccess.EnsureAllowed(

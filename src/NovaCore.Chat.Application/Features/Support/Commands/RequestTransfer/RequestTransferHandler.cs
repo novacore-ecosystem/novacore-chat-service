@@ -11,7 +11,9 @@ public sealed class RequestTransferHandler(
         RequestTransferCommand request,
         CancellationToken ct = default)
     {
-        var conversation = await conversationReadService.FindAsync(request.Id, ct)
+        var conversation = await conversationReadService.FindAsync(
+            request.Id,
+            ct)
             ?? throw new NotFoundException(nameof(Conversation), request.Id);
         ConversationAccess.EnsureAssignee(conversation, actor);
 

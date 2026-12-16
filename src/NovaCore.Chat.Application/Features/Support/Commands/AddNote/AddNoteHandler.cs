@@ -9,7 +9,9 @@ public sealed class AddNoteHandler(
         AddNoteCommand request,
         CancellationToken ct = default)
     {
-        var conversation = await conversationReadService.FindAsync(request.Id, ct);
+        var conversation = await conversationReadService.FindAsync(
+            request.Id,
+            ct);
         if (conversation?.Type != ConversationType.Support)
             throw new NotFoundException(nameof(Conversation), request.Id);
 

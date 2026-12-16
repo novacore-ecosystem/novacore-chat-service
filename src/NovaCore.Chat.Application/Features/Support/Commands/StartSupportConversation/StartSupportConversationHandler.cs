@@ -20,7 +20,9 @@ public sealed class StartSupportConversationHandler(
         var queues = await setupReadService.ListQueuesAsync(ct);
         var queue = string.IsNullOrWhiteSpace(request.QueueCode)
             ? queues.FirstOrDefault(x => x.IsDefault)
-            : queues.FirstOrDefault(x => x.Code.Value == request.QueueCode.Trim().ToLowerInvariant());
+            : queues.FirstOrDefault(x => x.Code.Value == request.QueueCode
+                .Trim()
+                .ToLowerInvariant());
         if (queue is not { IsActive: true })
             throw new BadRequestException("The support queue is not available.");
 
@@ -37,7 +39,9 @@ public sealed class StartSupportConversationHandler(
 
         if (request.Message is not null)
         {
-            var senderType = actor.Kind == ParticipantKind.Guest ? SenderType.Guest : SenderType.User;
+            var senderType = actor.Kind == ParticipantKind.Guest
+                ? SenderType.Guest
+                : SenderType.User;
             await messageWriteService.SendAsync(
                 conversation.Id,
                 actor.Id,
@@ -62,7 +66,7 @@ public sealed class StartSupportConversationHandler(
     }
 
     /// <summary>
-    /// Reads the customer contact of the signed-in user, creating it the first time.
+    /// Reads the customer contact of the signed-in user, creating it the first time
     /// </summary>
     /// <returns>Contact id</returns>
     private async Task<Guid> EnsureUserContactAsync(CancellationToken ct)
@@ -72,7 +76,9 @@ public sealed class StartSupportConversationHandler(
             return existing.Id;
 
         var userName = currentUser.GetUserName();
-        var displayName = string.IsNullOrWhiteSpace(userName) ? actor.Id.ToString() : userName;
+        var displayName = string.IsNullOrWhiteSpace(userName)
+            ? actor.Id.ToString()
+            : userName;
         var contact = Contact.Create(displayName, userId: actor.Id);
         await contactWriteService.AddAsync(contact, ct);
 

@@ -7,7 +7,9 @@ public sealed class GetSupportRecordHandler(
         GetSupportRecordQuery request,
         CancellationToken ct = default)
     {
-        var conversation = await conversationReadService.FindSupportRecordAsync(request.Id, ct);
+        var conversation = await conversationReadService.FindSupportRecordAsync(
+            request.Id,
+            ct);
         if (conversation?.Type != ConversationType.Support)
             throw new NotFoundException(nameof(Conversation), request.Id);
 

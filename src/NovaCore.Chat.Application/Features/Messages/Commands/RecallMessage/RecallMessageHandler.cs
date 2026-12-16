@@ -14,7 +14,9 @@ public sealed class RecallMessageHandler(
     {
         var message = await messageReadService.FindAsync(request.Id, ct)
             ?? throw new NotFoundException(nameof(Message), request.Id);
-        var conversation = await conversationReadService.FindAsync(message.ConversationId, ct)
+        var conversation = await conversationReadService.FindAsync(
+            message.ConversationId,
+            ct)
             ?? throw new NotFoundException(nameof(Message), request.Id);
         ConversationAccess.EnsureMember(conversation, actor);
         conversation.EnsureNotClosed();

@@ -17,7 +17,9 @@ public sealed class SyncMessagesHandler(
         var items = messages
             .Select(MessageDto.From)
             .ToList();
-        var nextSince = messages.Count == 0 ? since : messages[^1].UpdatedAt;
+        var nextSince = messages.Count == 0
+            ? since
+            : messages[^1].UpdatedAt;
 
         return new SyncDto(items, nextSince);
     }

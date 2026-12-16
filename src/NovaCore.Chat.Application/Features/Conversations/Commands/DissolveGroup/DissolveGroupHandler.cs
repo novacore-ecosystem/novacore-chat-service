@@ -10,14 +10,18 @@ public sealed class DissolveGroupHandler(
         DissolveGroupCommand request,
         CancellationToken ct = default)
     {
-        var conversation = await conversationReadService.FindAsync(request.Id, ct)
+        var conversation = await conversationReadService.FindAsync(
+            request.Id,
+            ct)
             ?? throw new NotFoundException(nameof(Conversation), request.Id);
         ConversationAccess.EnsureAllowed(
             conversation,
             actor,
             GroupAction.Dissolve);
 
-        var changed = await conversationWriteService.DissolveAsync(request.Id, ct);
+        var changed = await conversationWriteService.DissolveAsync(
+            request.Id,
+            ct);
 
         var recipients = ConversationAccess.ActiveIds(changed);
         var payload = new ConversationRefDto(changed.Id);

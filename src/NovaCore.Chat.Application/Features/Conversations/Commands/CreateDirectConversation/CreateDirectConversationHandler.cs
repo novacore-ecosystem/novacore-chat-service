@@ -14,11 +14,15 @@ public sealed class CreateDirectConversationHandler(
         CancellationToken ct = default)
     {
         var directKey = Conversation.ToDirectKey(actor.Id, request.OtherUserId);
-        var existingId = await conversationReadService.FindDirectIdAsync(directKey, ct);
+        var existingId = await conversationReadService.FindDirectIdAsync(
+            directKey,
+            ct);
         if (existingId is not null)
             return existingId.Value;
 
-        var conversation = Conversation.CreateDirect(actor.Id, request.OtherUserId);
+        var conversation = Conversation.CreateDirect(
+            actor.Id,
+            request.OtherUserId);
         await conversationWriteService.AddAsync(conversation, ct);
 
         var recipients = ConversationAccess.ActiveIds(conversation);

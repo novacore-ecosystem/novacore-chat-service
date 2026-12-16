@@ -9,7 +9,9 @@ public sealed class ListMessagesHandler(
         ListMessagesQuery request,
         CancellationToken ct = default)
     {
-        var conversation = await conversationReadService.FindAsync(request.ConversationId, ct)
+        var conversation = await conversationReadService.FindAsync(
+            request.ConversationId,
+            ct)
             ?? throw new NotFoundException(nameof(Conversation), request.ConversationId);
         ConversationAccess.EnsureCanRead(conversation, actor);
 
