@@ -10,8 +10,6 @@ public sealed class MessageReactionConfig : IEntityTypeConfiguration<MessageReac
 
         builder
             .Property(x => x.Type)
-            .HasConversion<string>()
-            .HasMaxLength(30)
             .IsRequired();
 
         builder.ConfigureCommonFields();

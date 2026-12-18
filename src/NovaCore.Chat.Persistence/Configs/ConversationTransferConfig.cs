@@ -14,8 +14,6 @@ public sealed class ConversationTransferConfig : IEntityTypeConfiguration<Conver
 
         builder
             .Property(x => x.Status)
-            .HasConversion<string>()
-            .HasMaxLength(30)
             .IsRequired();
 
         builder
@@ -25,7 +23,7 @@ public sealed class ConversationTransferConfig : IEntityTypeConfiguration<Conver
         builder
             .HasIndex(x => x.ConversationId)
             .IsUnique()
-            .HasFilter("status = 'Pending'");
+            .HasFilter("status = 1");
         builder.HasIndex(x => new { x.ToUserId, x.Status });
         builder.HasIndex(x => new { x.Status, x.ExpiresAt });
 

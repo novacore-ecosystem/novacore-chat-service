@@ -14,14 +14,10 @@ public sealed class ConversationAssignmentConfig : IEntityTypeConfiguration<Conv
 
         builder
             .Property(x => x.Action)
-            .HasConversion<string>()
-            .HasMaxLength(30)
             .IsRequired();
 
         builder
             .Property(x => x.Outcome)
-            .HasConversion<string>()
-            .HasMaxLength(30)
             .IsRequired();
 
         builder

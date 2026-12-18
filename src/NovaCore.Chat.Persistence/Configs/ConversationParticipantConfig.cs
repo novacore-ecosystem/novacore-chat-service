@@ -10,26 +10,18 @@ public sealed class ConversationParticipantConfig : IEntityTypeConfiguration<Con
 
         builder
             .Property(x => x.Kind)
-            .HasConversion<string>()
-            .HasMaxLength(30)
             .IsRequired();
 
         builder
             .Property(x => x.Role)
-            .HasConversion<string>()
-            .HasMaxLength(30)
             .IsRequired();
 
         builder
             .Property(x => x.Status)
-            .HasConversion<string>()
-            .HasMaxLength(30)
             .IsRequired();
 
         builder
             .Property(x => x.NotificationMode)
-            .HasConversion<string>()
-            .HasMaxLength(30)
             .IsRequired();
 
         builder.HasIndex(x => new { x.ParticipantId, x.Status });

@@ -14,20 +14,14 @@ public sealed class ConversationConfig : IEntityTypeConfiguration<Conversation>
 
         builder
             .Property(x => x.Type)
-            .HasConversion<string>()
-            .HasMaxLength(30)
             .IsRequired();
 
         builder
             .Property(x => x.Status)
-            .HasConversion<string>()
-            .HasMaxLength(30)
             .IsRequired();
 
         builder
             .Property(x => x.Priority)
-            .HasConversion<string>()
-            .HasMaxLength(30)
             .IsRequired();
 
         builder

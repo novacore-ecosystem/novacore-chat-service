@@ -14,32 +14,22 @@ public sealed class MessageConfig : IEntityTypeConfiguration<Message>
 
         builder
             .Property(x => x.SenderType)
-            .HasConversion<string>()
-            .HasMaxLength(30)
             .IsRequired();
 
         builder
             .Property(x => x.Type)
-            .HasConversion<string>()
-            .HasMaxLength(30)
             .IsRequired();
 
         builder
             .Property(x => x.Format)
-            .HasConversion<string>()
-            .HasMaxLength(30)
             .IsRequired();
 
         builder
             .Property(x => x.Status)
-            .HasConversion<string>()
-            .HasMaxLength(30)
             .IsRequired();
 
         builder
-            .Property(x => x.ReferenceType)
-            .HasConversion<string>()
-            .HasMaxLength(30);
+            .Property(x => x.ReferenceType);
 
         builder
             .Property(x => x.ClientMessageId)

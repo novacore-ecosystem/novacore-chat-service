@@ -125,10 +125,8 @@ namespace NovaCore.Chat.Persistence.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("last_message_sequence");
 
-                    b.Property<string>("Priority")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)")
+                    b.Property<byte>("Priority")
+                        .HasColumnType("smallint")
                         .HasColumnName("priority");
 
                     b.Property<Guid?>("QueueId")
@@ -141,10 +139,8 @@ namespace NovaCore.Chat.Persistence.Migrations
                         .HasColumnType("character varying(500)")
                         .HasColumnName("reason");
 
-                    b.Property<string>("Status")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)")
+                    b.Property<byte>("Status")
+                        .HasColumnType("smallint")
                         .HasColumnName("status");
 
                     b.Property<string>("Title")
@@ -153,10 +149,8 @@ namespace NovaCore.Chat.Persistence.Migrations
                         .HasColumnType("character varying(200)")
                         .HasColumnName("title");
 
-                    b.Property<string>("Type")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)")
+                    b.Property<byte>("Type")
+                        .HasColumnType("smallint")
                         .HasColumnName("type");
 
                     b.Property<DateTime>("UpdatedAt")
@@ -196,10 +190,8 @@ namespace NovaCore.Chat.Persistence.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
-                    b.Property<string>("Action")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)")
+                    b.Property<byte>("Action")
+                        .HasColumnType("smallint")
                         .HasColumnName("action");
 
                     b.Property<Guid?>("ActorId")
@@ -224,10 +216,8 @@ namespace NovaCore.Chat.Persistence.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("occurred_at");
 
-                    b.Property<string>("Outcome")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)")
+                    b.Property<byte>("Outcome")
+                        .HasColumnType("smallint")
                         .HasColumnName("outcome");
 
                     b.Property<Guid?>("PreviousAssigneeId")
@@ -336,10 +326,8 @@ namespace NovaCore.Chat.Persistence.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("joined_at");
 
-                    b.Property<string>("Kind")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)")
+                    b.Property<byte>("Kind")
+                        .HasColumnType("smallint")
                         .HasColumnName("kind");
 
                     b.Property<long>("LastDeliveredSequence")
@@ -358,22 +346,16 @@ namespace NovaCore.Chat.Persistence.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("muted_until");
 
-                    b.Property<string>("NotificationMode")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)")
+                    b.Property<byte>("NotificationMode")
+                        .HasColumnType("smallint")
                         .HasColumnName("notification_mode");
 
-                    b.Property<string>("Role")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)")
+                    b.Property<byte>("Role")
+                        .HasColumnType("smallint")
                         .HasColumnName("role");
 
-                    b.Property<string>("Status")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)")
+                    b.Property<byte>("Status")
+                        .HasColumnType("smallint")
                         .HasColumnName("status");
 
                     b.Property<DateTime>("UpdatedAt")
@@ -512,10 +494,8 @@ namespace NovaCore.Chat.Persistence.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("resolved_at");
 
-                    b.Property<string>("Status")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)")
+                    b.Property<byte>("Status")
+                        .HasColumnType("smallint")
                         .HasColumnName("status");
 
                     b.Property<Guid>("ToUserId")
@@ -540,7 +520,7 @@ namespace NovaCore.Chat.Persistence.Migrations
                     b.HasIndex("ConversationId")
                         .IsUnique()
                         .HasDatabaseName("ix_conversation_transfers_conversation_id")
-                        .HasFilter("status = 'Pending'");
+                        .HasFilter("status = 1");
 
                     b.HasIndex("Status", "ExpiresAt")
                         .HasDatabaseName("ix_conversation_transfers_status_expires_at");
@@ -661,10 +641,8 @@ namespace NovaCore.Chat.Persistence.Migrations
                         .HasColumnName("created_at")
                         .HasDefaultValueSql("now()");
 
-                    b.Property<string>("Format")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)")
+                    b.Property<byte>("Format")
+                        .HasColumnType("smallint")
                         .HasColumnName("format");
 
                     b.Property<DateTime?>("RecalledAt")
@@ -675,35 +653,28 @@ namespace NovaCore.Chat.Persistence.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("reference_message_id");
 
-                    b.Property<string>("ReferenceType")
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)")
+                    b.Property<byte?>("ReferenceType")
+                        .HasColumnType("smallint")
                         .HasColumnName("reference_type");
 
                     b.Property<Guid?>("SenderId")
                         .HasColumnType("uuid")
                         .HasColumnName("sender_id");
 
-                    b.Property<string>("SenderType")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)")
+                    b.Property<byte>("SenderType")
+                        .HasColumnType("smallint")
                         .HasColumnName("sender_type");
 
                     b.Property<long>("Sequence")
                         .HasColumnType("bigint")
                         .HasColumnName("sequence");
 
-                    b.Property<string>("Status")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)")
+                    b.Property<byte>("Status")
+                        .HasColumnType("smallint")
                         .HasColumnName("status");
 
-                    b.Property<string>("Type")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)")
+                    b.Property<byte>("Type")
+                        .HasColumnType("smallint")
                         .HasColumnName("type");
 
                     b.Property<DateTime>("UpdatedAt")
@@ -775,10 +746,8 @@ namespace NovaCore.Chat.Persistence.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("size");
 
-                    b.Property<string>("Type")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)")
+                    b.Property<byte>("Type")
+                        .HasColumnType("smallint")
                         .HasColumnName("type");
 
                     b.Property<DateTime>("UpdatedAt")
@@ -880,10 +849,8 @@ namespace NovaCore.Chat.Persistence.Migrations
                         .HasColumnName("created_at")
                         .HasDefaultValueSql("now()");
 
-                    b.Property<string>("Type")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)")
+                    b.Property<byte>("Type")
+                        .HasColumnType("smallint")
                         .HasColumnName("type");
 
                     b.Property<DateTime>("UpdatedAt")
