@@ -9,28 +9,40 @@ public sealed record ChangeNotificationRequest(
 
 public sealed class ChangeNotificationEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Change Notification API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can change notification.",
+        "",
+        "## Notes",
+        "- Requires an authenticated caller.",
+        "- Route values: `id`.",
+        "",
+        "## Values",
+        "- `mode`: `All` | `Mentions`",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapPut(
-                "/conversations/{id:guid}/notification",
-                async (
-                    [FromRoute] Guid id,
-                    [FromBody] ChangeNotificationRequest request,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var command = new ChangeNotificationCommand(
-                        id,
-                        request.Mode,
-                        request.MutedUntil);
-                    await sender.Send(command, ct);
-                    return ApiResponse<bool>.Ok(true);
-                })
-            .WithTags("Conversations")
-            .RequireAuthorization(ChatHub.PolicyName)
-            .WithSummary("Chat_ChangeNotification")
-            .WithDisplayName("Change Notification API")
-            .Produces<ApiResponse<bool>>();
+        app.MapPut("/conversations/{id:guid}/notification", async (
+            [FromRoute] Guid id,
+            [FromBody] ChangeNotificationRequest request,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new ChangeNotificationCommand(
+                id,
+                request.Mode,
+                request.MutedUntil);
+            await sender.Send(command, ct);
+            return ApiResponse<bool>.Ok(true);
+        })
+        .WithTags("Conversations")
+        .RequireAuthorization(ChatHub.PolicyName)
+        .WithSummary("Chat_ChangeNotification")
+        .WithDisplayName("Change Notification API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<bool>>();
     }
 }

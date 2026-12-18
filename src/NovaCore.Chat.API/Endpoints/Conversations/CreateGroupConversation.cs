@@ -8,26 +8,34 @@ public sealed record CreateGroupConversationRequest(
 
 public sealed class CreateGroupConversationEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Create Group Conversation API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can create group conversation.",
+        "",
+        "## Notes",
+        "- Requires an authenticated caller.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapPost(
-                "/conversations/groups",
-                async (
-                    [FromBody] CreateGroupConversationRequest request,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var command = new CreateGroupConversationCommand(
-                        request.Title,
-                        request.MemberIds);
-                    var id = await sender.Send(command, ct);
-                    return ApiResponse<Guid>.Ok(id);
-                })
-            .WithTags("Conversations")
-            .RequireAuthorization()
-            .WithSummary("Chat_CreateGroupConversation")
-            .WithDisplayName("Create Group Conversation API")
-            .Produces<ApiResponse<Guid>>();
+        app.MapPost("/conversations/groups", async (
+            [FromBody] CreateGroupConversationRequest request,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new CreateGroupConversationCommand(
+                request.Title,
+                request.MemberIds);
+            var id = await sender.Send(command, ct);
+            return ApiResponse<Guid>.Ok(id);
+        })
+        .WithTags("Conversations")
+        .RequireAuthorization()
+        .WithSummary("Chat_CreateGroupConversation")
+        .WithDisplayName("Create Group Conversation API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<Guid>>();
     }
 }

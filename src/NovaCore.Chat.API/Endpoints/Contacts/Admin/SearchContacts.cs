@@ -4,29 +4,37 @@ namespace NovaCore.Chat.API.Endpoints.Contacts.Admin;
 
 public sealed class SearchContactsEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Search Contacts API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can search contacts.",
+        "",
+        "## Notes",
+        "- Requires permission `chat-contact:view`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapGet(
-                "/admin/contacts",
-                async (
-                    [FromQuery] string? text,
-                    [FromQuery] int? page,
-                    [FromQuery] int? pageSize,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var query = new SearchContactsQuery(
-                        text,
-                        page ?? 1,
-                        pageSize ?? 20);
-                    var result = await sender.Send(query, ct);
-                    return ApiResponse<PaginatedResult<ContactDto>>.Ok(result);
-                })
-            .WithTags("Contacts (Admin)")
-            .RequirePermissions(ChatPermissions.Contact.View)
-            .WithSummary("Chat_SearchContacts")
-            .WithDisplayName("Search Contacts API")
-            .Produces<ApiResponse<PaginatedResult<ContactDto>>>();
+        app.MapGet("/admin/contacts", async (
+            [FromQuery] string? text,
+            [FromQuery] int? page,
+            [FromQuery] int? pageSize,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var query = new SearchContactsQuery(
+                text,
+                page ?? 1,
+                pageSize ?? 20);
+            var result = await sender.Send(query, ct);
+            return ApiResponse<PaginatedResult<ContactDto>>.Ok(result);
+        })
+        .WithTags("Contacts (Admin)")
+        .RequirePermissions(ChatPermissions.Contact.View)
+        .WithSummary("Chat_SearchContacts")
+        .WithDisplayName("Search Contacts API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<PaginatedResult<ContactDto>>>();
     }
 }

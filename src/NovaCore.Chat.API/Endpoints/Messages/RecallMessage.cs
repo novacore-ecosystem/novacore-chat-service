@@ -4,24 +4,33 @@ namespace NovaCore.Chat.API.Endpoints.Messages;
 
 public sealed class RecallMessageEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Recall Message API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can recall message.",
+        "",
+        "## Notes",
+        "- Requires an authenticated caller.",
+        "- Route values: `id`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapPost(
-                "/messages/{id:guid}/recall",
-                async (
-                    [FromRoute] Guid id,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var command = new RecallMessageCommand(id);
-                    await sender.Send(command, ct);
-                    return ApiResponse<bool>.Ok(true);
-                })
-            .WithTags("Messages")
-            .RequireAuthorization(ChatHub.PolicyName)
-            .WithSummary("Chat_RecallMessage")
-            .WithDisplayName("Recall Message API")
-            .Produces<ApiResponse<bool>>();
+        app.MapPost("/messages/{id:guid}/recall", async (
+            [FromRoute] Guid id,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new RecallMessageCommand(id);
+            await sender.Send(command, ct);
+            return ApiResponse<bool>.Ok(true);
+        })
+        .WithTags("Messages")
+        .RequireAuthorization(ChatHub.PolicyName)
+        .WithSummary("Chat_RecallMessage")
+        .WithDisplayName("Recall Message API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<bool>>();
     }
 }

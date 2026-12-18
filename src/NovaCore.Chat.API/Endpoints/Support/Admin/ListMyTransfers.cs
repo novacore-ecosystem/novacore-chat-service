@@ -4,23 +4,31 @@ namespace NovaCore.Chat.API.Endpoints.Support.Admin;
 
 public sealed class ListMyTransfersEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# List My Transfers API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can list my transfers.",
+        "",
+        "## Notes",
+        "- Requires permission `chat-support:serve`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapGet(
-                "/admin/support/transfers/mine",
-                async (
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var query = new ListMyTransfersQuery();
-                    var result = await sender.Send(query, ct);
-                    return ApiResponse<IReadOnlyList<TransferDto>>.Ok(result);
-                })
-            .WithTags("Support (Admin)")
-            .RequirePermissions(ChatPermissions.Support.Serve)
-            .WithSummary("Chat_ListMyTransfers")
-            .WithDisplayName("List My Transfers API")
-            .Produces<ApiResponse<IReadOnlyList<TransferDto>>>();
+        app.MapGet("/admin/support/transfers/mine", async (
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var query = new ListMyTransfersQuery();
+            var result = await sender.Send(query, ct);
+            return ApiResponse<IReadOnlyList<TransferDto>>.Ok(result);
+        })
+        .WithTags("Support (Admin)")
+        .RequirePermissions(ChatPermissions.Support.Serve)
+        .WithSummary("Chat_ListMyTransfers")
+        .WithDisplayName("List My Transfers API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<IReadOnlyList<TransferDto>>>();
     }
 }

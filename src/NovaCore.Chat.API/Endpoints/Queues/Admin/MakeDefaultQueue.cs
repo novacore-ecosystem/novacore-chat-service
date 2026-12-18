@@ -4,24 +4,33 @@ namespace NovaCore.Chat.API.Endpoints.Queues.Admin;
 
 public sealed class MakeDefaultQueueEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Make Default Queue API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can make default queue.",
+        "",
+        "## Notes",
+        "- Requires permission `chat-setup:manage`.",
+        "- Route values: `id`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapPut(
-                "/admin/queues/{id:guid}/default",
-                async (
-                    [FromRoute] Guid id,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var command = new MakeDefaultQueueCommand(id);
-                    await sender.Send(command, ct);
-                    return ApiResponse<bool>.Ok(true);
-                })
-            .WithTags("Queues (Admin)")
-            .RequirePermissions(ChatPermissions.Setup.Manage)
-            .WithSummary("Chat_MakeDefaultQueue")
-            .WithDisplayName("Make Default Queue API")
-            .Produces<ApiResponse<bool>>();
+        app.MapPut("/admin/queues/{id:guid}/default", async (
+            [FromRoute] Guid id,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new MakeDefaultQueueCommand(id);
+            await sender.Send(command, ct);
+            return ApiResponse<bool>.Ok(true);
+        })
+        .WithTags("Queues (Admin)")
+        .RequirePermissions(ChatPermissions.Setup.Manage)
+        .WithSummary("Chat_MakeDefaultQueue")
+        .WithDisplayName("Make Default Queue API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<bool>>();
     }
 }

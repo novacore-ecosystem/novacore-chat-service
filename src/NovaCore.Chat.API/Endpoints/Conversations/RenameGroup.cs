@@ -9,29 +9,38 @@ public sealed record RenameGroupRequest(
 
 public sealed class RenameGroupEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Rename Group API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can rename group.",
+        "",
+        "## Notes",
+        "- Requires an authenticated caller.",
+        "- Route values: `id`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapPut(
-                "/conversations/{id:guid}/group",
-                async (
-                    [FromRoute] Guid id,
-                    [FromBody] RenameGroupRequest request,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var command = new RenameGroupCommand(
-                        id,
-                        request.Title,
-                        request.Description,
-                        request.AvatarUrl);
-                    await sender.Send(command, ct);
-                    return ApiResponse<bool>.Ok(true);
-                })
-            .WithTags("Conversations")
-            .RequireAuthorization()
-            .WithSummary("Chat_RenameGroup")
-            .WithDisplayName("Rename Group API")
-            .Produces<ApiResponse<bool>>();
+        app.MapPut("/conversations/{id:guid}/group", async (
+            [FromRoute] Guid id,
+            [FromBody] RenameGroupRequest request,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new RenameGroupCommand(
+                id,
+                request.Title,
+                request.Description,
+                request.AvatarUrl);
+            await sender.Send(command, ct);
+            return ApiResponse<bool>.Ok(true);
+        })
+        .WithTags("Conversations")
+        .RequireAuthorization()
+        .WithSummary("Chat_RenameGroup")
+        .WithDisplayName("Rename Group API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<bool>>();
     }
 }

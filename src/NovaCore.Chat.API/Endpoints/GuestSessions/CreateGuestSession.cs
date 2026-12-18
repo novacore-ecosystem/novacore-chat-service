@@ -10,28 +10,36 @@ public sealed record CreateGuestSessionRequest(
 
 public sealed class CreateGuestSessionEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Create Guest Session API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can create guest session.",
+        "",
+        "## Notes",
+        "- Public endpoint.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapPost(
-                "/guest-sessions",
-                async (
-                    [FromBody] CreateGuestSessionRequest request,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var command = new CreateGuestSessionCommand(
-                        request.DisplayName,
-                        request.Email,
-                        request.Phone);
-                    var session = await sender.Send(command, ct);
-                    return ApiResponse<GuestSessionDto>.Ok(session);
-                })
-            .WithTags("GuestSessions")
-            .AllowAnonymous()
-            .RequireRateLimiting(RateLimits.GuestSession)
-            .WithSummary("Chat_CreateGuestSession")
-            .WithDisplayName("Create Guest Session API")
-            .Produces<ApiResponse<GuestSessionDto>>();
+        app.MapPost("/guest-sessions", async (
+            [FromBody] CreateGuestSessionRequest request,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new CreateGuestSessionCommand(
+                request.DisplayName,
+                request.Email,
+                request.Phone);
+            var session = await sender.Send(command, ct);
+            return ApiResponse<GuestSessionDto>.Ok(session);
+        })
+        .WithTags("GuestSessions")
+        .AllowAnonymous()
+        .RequireRateLimiting(RateLimits.GuestSession)
+        .WithSummary("Chat_CreateGuestSession")
+        .WithDisplayName("Create Guest Session API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<GuestSessionDto>>();
     }
 }
