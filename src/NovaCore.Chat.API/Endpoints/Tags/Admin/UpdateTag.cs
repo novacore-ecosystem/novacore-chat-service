@@ -14,7 +14,7 @@ public sealed class UpdateTagEndpoint : ICarterModule
         "# Update Tag API",
         "",
         "## User story",
-        "As a user with the right permission, I can update tag.",
+        "As a support administrator, I rename, recolor, reorder or deactivate a label.",
         "",
         "## Notes",
         "- Requires permission `chat-setup:manage`.",

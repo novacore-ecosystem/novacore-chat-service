@@ -8,7 +8,7 @@ public sealed class AppointGroupDeputyEndpoint : ICarterModule
         "# Appoint Group Deputy API",
         "",
         "## User story",
-        "As a user with the right permission, I can appoint group deputy.",
+        "As the group owner, I make a member a deputy who helps manage the group.",
         "",
         "## Notes",
         "- Requires an authenticated caller.",

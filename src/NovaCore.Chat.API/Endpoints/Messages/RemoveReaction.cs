@@ -8,7 +8,7 @@ public sealed class RemoveReactionEndpoint : ICarterModule
         "# Remove Reaction API",
         "",
         "## User story",
-        "As a user with the right permission, I can remove reaction.",
+        "As a member, I remove my reaction from a message.",
         "",
         "## Notes",
         "- Requires an authenticated caller.",

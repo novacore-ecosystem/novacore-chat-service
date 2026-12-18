@@ -8,7 +8,7 @@ public sealed class MakeDefaultQueueEndpoint : ICarterModule
         "# Make Default Queue API",
         "",
         "## User story",
-        "As a user with the right permission, I can make default queue.",
+        "As a support administrator, I choose the queue that receives conversations when none is named.",
         "",
         "## Notes",
         "- Requires permission `chat-setup:manage`.",

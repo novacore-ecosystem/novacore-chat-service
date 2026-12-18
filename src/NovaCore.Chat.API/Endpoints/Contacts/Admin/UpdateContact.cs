@@ -13,7 +13,7 @@ public sealed class UpdateContactEndpoint : ICarterModule
         "# Update Contact API",
         "",
         "## User story",
-        "As a user with the right permission, I can update contact.",
+        "As a support agent, I correct a contact's name, email or phone.",
         "",
         "## Notes",
         "- Requires permission `chat-contact:manage`.",

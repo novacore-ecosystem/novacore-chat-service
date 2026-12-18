@@ -13,10 +13,11 @@ public sealed class CreateReasonSuggestionEndpoint : ICarterModule
         "# Create Reason Suggestion API",
         "",
         "## User story",
-        "As a user with the right permission, I can create reason suggestion.",
+        "As a support administrator, I add a suggested reason customers can pick when asking for help.",
         "",
         "## Notes",
         "- Requires permission `chat-setup:manage`.",
+        "- `texts` is keyed by language code. `code` is unique (409 when used).",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

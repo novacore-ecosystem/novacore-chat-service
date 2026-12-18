@@ -8,11 +8,12 @@ public sealed class ListMessagesEndpoint : ICarterModule
         "# List Messages API",
         "",
         "## User story",
-        "As a user with the right permission, I can list messages.",
+        "As a member, I load messages of a conversation in pages.",
         "",
         "## Notes",
         "- Requires an authenticated caller.",
         "- Route values: `id`.",
+        "- Use `beforeSequence` to load older messages and `afterSequence` to load newer ones. `limit` caps the page size.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

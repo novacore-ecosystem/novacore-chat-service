@@ -12,7 +12,7 @@ public sealed class UpdateNoteEndpoint : ICarterModule
         "# Update Note API",
         "",
         "## User story",
-        "As a user with the right permission, I can update note.",
+        "As a support agent, I edit an internal note.",
         "",
         "## Notes",
         "- Requires permission `chat-support:serve`.",

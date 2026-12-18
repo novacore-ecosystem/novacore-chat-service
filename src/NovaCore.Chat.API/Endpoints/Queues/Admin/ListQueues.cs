@@ -8,10 +8,10 @@ public sealed class ListQueuesEndpoint : ICarterModule
         "# List Queues API",
         "",
         "## User story",
-        "As a user with the right permission, I can list queues.",
+        "As a support administrator or agent, I list the support queues.",
         "",
         "## Notes",
-        "- Requires permission `chat-support:serve`.",
+        "- Requires permission `chat-setup:view` or `chat-support:serve`.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

@@ -14,10 +14,11 @@ public sealed class CreateTagEndpoint : ICarterModule
         "# Create Tag API",
         "",
         "## User story",
-        "As a user with the right permission, I can create tag.",
+        "As a support administrator, I create a label for support conversations.",
         "",
         "## Notes",
         "- Requires permission `chat-setup:manage`.",
+        "- `code` is unique (409 when used). `color` is a display color.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

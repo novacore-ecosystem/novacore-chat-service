@@ -10,7 +10,7 @@ public sealed class TransferGroupOwnershipEndpoint : ICarterModule
         "# Transfer Group Ownership API",
         "",
         "## User story",
-        "As a user with the right permission, I can transfer group ownership.",
+        "As the group owner, I hand ownership to another member.",
         "",
         "## Notes",
         "- Requires an authenticated caller.",

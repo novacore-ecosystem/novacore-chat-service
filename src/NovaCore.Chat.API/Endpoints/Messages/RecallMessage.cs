@@ -8,11 +8,12 @@ public sealed class RecallMessageEndpoint : ICarterModule
         "# Recall Message API",
         "",
         "## User story",
-        "As a user with the right permission, I can recall message.",
+        "As the sender, I recall a message I sent.",
         "",
         "## Notes",
         "- Requires an authenticated caller.",
         "- Route values: `id`.",
+        "- Only the sender can recall, and only within the recall window. The message stays in the history as recalled.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

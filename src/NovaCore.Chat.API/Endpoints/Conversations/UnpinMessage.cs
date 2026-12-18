@@ -8,7 +8,7 @@ public sealed class UnpinMessageEndpoint : ICarterModule
         "# Unpin Message API",
         "",
         "## User story",
-        "As a user with the right permission, I can unpin message.",
+        "As a member, I unpin a message.",
         "",
         "## Notes",
         "- Requires an authenticated caller.",

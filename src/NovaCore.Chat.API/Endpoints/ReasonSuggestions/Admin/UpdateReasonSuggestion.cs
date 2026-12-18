@@ -13,7 +13,7 @@ public sealed class UpdateReasonSuggestionEndpoint : ICarterModule
         "# Update Reason Suggestion API",
         "",
         "## User story",
-        "As a user with the right permission, I can update reason suggestion.",
+        "As a support administrator, I change a reason suggestion's texts, order or active state.",
         "",
         "## Notes",
         "- Requires permission `chat-setup:manage`.",

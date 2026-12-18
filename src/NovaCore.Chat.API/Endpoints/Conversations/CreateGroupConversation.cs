@@ -12,10 +12,11 @@ public sealed class CreateGroupConversationEndpoint : ICarterModule
         "# Create Group Conversation API",
         "",
         "## User story",
-        "As a user with the right permission, I can create group conversation.",
+        "As a user, I create a group conversation with a title and members.",
         "",
         "## Notes",
         "- Requires an authenticated caller.",
+        "- I become the owner of the group.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

@@ -10,11 +10,12 @@ public sealed class SetConversationTagsEndpoint : ICarterModule
         "# Set Conversation Tags API",
         "",
         "## User story",
-        "As a user with the right permission, I can set conversation tags.",
+        "As a support agent, I label a conversation with tags.",
         "",
         "## Notes",
         "- Requires permission `chat-support:serve`.",
         "- Route values: `id`.",
+        "- Send the full list of tag ids. A tag that does not exist or is inactive returns 400.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

@@ -8,7 +8,7 @@ public sealed class CancelTransferEndpoint : ICarterModule
         "# Cancel Transfer API",
         "",
         "## User story",
-        "As a user with the right permission, I can cancel transfer.",
+        "As a support agent, I cancel a transfer I requested.",
         "",
         "## Notes",
         "- Requires permission `chat-support:serve`.",

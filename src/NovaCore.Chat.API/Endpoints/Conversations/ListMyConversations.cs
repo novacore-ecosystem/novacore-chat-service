@@ -8,10 +8,11 @@ public sealed class ListMyConversationsEndpoint : ICarterModule
         "# List My Conversations API",
         "",
         "## User story",
-        "As a user with the right permission, I can list my conversations.",
+        "As a user, I list my conversations.",
         "",
         "## Notes",
         "- Requires an authenticated caller.",
+        "- Filter with `status` and page with `page` and `pageSize`.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

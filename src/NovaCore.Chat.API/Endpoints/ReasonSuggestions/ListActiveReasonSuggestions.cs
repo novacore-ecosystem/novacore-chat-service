@@ -8,7 +8,7 @@ public sealed class ListActiveReasonSuggestionsEndpoint : ICarterModule
         "# List Active Reason Suggestions API",
         "",
         "## User story",
-        "As a user with the right permission, I can list active reason suggestions.",
+        "As a customer, I see the reasons I can choose when starting a support conversation.",
         "",
         "## Notes",
         "- Public endpoint.",

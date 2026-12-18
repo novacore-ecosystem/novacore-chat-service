@@ -8,7 +8,7 @@ public sealed class DismissGroupDeputyEndpoint : ICarterModule
         "# Dismiss Group Deputy API",
         "",
         "## User story",
-        "As a user with the right permission, I can dismiss group deputy.",
+        "As the group owner, I take the deputy role away from a member.",
         "",
         "## Notes",
         "- Requires an authenticated caller.",

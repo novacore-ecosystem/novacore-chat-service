@@ -8,7 +8,7 @@ public sealed class ListMyTransfersEndpoint : ICarterModule
         "# List My Transfers API",
         "",
         "## User story",
-        "As a user with the right permission, I can list my transfers.",
+        "As a support agent, I list transfers waiting for me to accept or reject.",
         "",
         "## Notes",
         "- Requires permission `chat-support:serve`.",

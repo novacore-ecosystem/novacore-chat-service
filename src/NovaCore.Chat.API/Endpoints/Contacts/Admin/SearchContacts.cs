@@ -8,10 +8,11 @@ public sealed class SearchContactsEndpoint : ICarterModule
         "# Search Contacts API",
         "",
         "## User story",
-        "As a user with the right permission, I can search contacts.",
+        "As a support agent, I find customer contacts.",
         "",
         "## Notes",
         "- Requires permission `chat-contact:view`.",
+        "- `page` starts at 1.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

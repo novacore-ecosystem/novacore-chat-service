@@ -14,10 +14,11 @@ public sealed class StartSupportConversationEndpoint : ICarterModule
         "# Start Support Conversation API",
         "",
         "## User story",
-        "As a user with the right permission, I can start support conversation.",
+        "As a customer, I start a support conversation, optionally with a first message.",
         "",
         "## Notes",
         "- Requires an authenticated caller.",
+        "- `queueCode` picks the queue; leave it empty for the default queue. An unavailable queue returns 400.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

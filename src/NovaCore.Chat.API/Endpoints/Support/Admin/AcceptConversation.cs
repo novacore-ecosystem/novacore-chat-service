@@ -8,7 +8,7 @@ public sealed class AcceptConversationEndpoint : ICarterModule
         "# Accept Conversation API",
         "",
         "## User story",
-        "As a user with the right permission, I can accept conversation.",
+        "As a support agent, I take a queued conversation.",
         "",
         "## Notes",
         "- Requires permission `chat-support:serve`.",

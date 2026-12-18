@@ -8,7 +8,7 @@ public sealed class DissolveGroupEndpoint : ICarterModule
         "# Dissolve Group API",
         "",
         "## User story",
-        "As a user with the right permission, I can dissolve group.",
+        "As the group owner, I dissolve a group.",
         "",
         "## Notes",
         "- Requires an authenticated caller.",

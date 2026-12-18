@@ -12,11 +12,12 @@ public sealed class RequestTransferEndpoint : ICarterModule
         "# Request Transfer API",
         "",
         "## User story",
-        "As a user with the right permission, I can request transfer.",
+        "As a support agent, I ask another agent to take over a conversation.",
         "",
         "## Notes",
         "- Requires permission `chat-support:serve`.",
         "- Route values: `id`.",
+        "- `toUserId` is required; `reason` is optional. A pending transfer expires if it is not answered.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

@@ -14,10 +14,11 @@ public sealed class CreateGuestSessionEndpoint : ICarterModule
         "# Create Guest Session API",
         "",
         "## User story",
-        "As a user with the right permission, I can create guest session.",
+        "As an anonymous visitor, I start a guest session so I can contact support.",
         "",
         "## Notes",
         "- Public endpoint.",
+        "- `displayName` is required; `email` and `phone` are optional.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

@@ -8,7 +8,7 @@ public sealed class ListReasonSuggestionsEndpoint : ICarterModule
         "# List Reason Suggestions API",
         "",
         "## User story",
-        "As a user with the right permission, I can list reason suggestions.",
+        "As a support administrator, I list all reason suggestions.",
         "",
         "## Notes",
         "- Requires permission `chat-setup:view`.",

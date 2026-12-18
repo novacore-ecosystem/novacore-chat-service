@@ -8,10 +8,11 @@ public sealed class SyncMessagesEndpoint : ICarterModule
         "# Sync Messages API",
         "",
         "## User story",
-        "As a user with the right permission, I can sync messages.",
+        "As a client, I fetch every message I missed across my conversations since a time.",
         "",
         "## Notes",
         "- Requires an authenticated caller.",
+        "- `since` is a UTC date-time; `limit` caps the result size.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

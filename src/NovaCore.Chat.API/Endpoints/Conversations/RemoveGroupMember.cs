@@ -8,7 +8,7 @@ public sealed class RemoveGroupMemberEndpoint : ICarterModule
         "# Remove Group Member API",
         "",
         "## User story",
-        "As a user with the right permission, I can remove group member.",
+        "As the group owner or a deputy, I remove a member from a group.",
         "",
         "## Notes",
         "- Requires an authenticated caller.",

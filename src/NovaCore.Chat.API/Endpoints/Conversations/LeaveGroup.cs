@@ -8,7 +8,7 @@ public sealed class LeaveGroupEndpoint : ICarterModule
         "# Leave Group API",
         "",
         "## User story",
-        "As a user with the right permission, I can leave group.",
+        "As a member, I leave a group.",
         "",
         "## Notes",
         "- Requires an authenticated caller.",

@@ -8,7 +8,7 @@ public sealed class RejectTransferEndpoint : ICarterModule
         "# Reject Transfer API",
         "",
         "## User story",
-        "As a user with the right permission, I can reject transfer.",
+        "As a support agent, I reject a transfer sent to me.",
         "",
         "## Notes",
         "- Requires permission `chat-support:serve`.",

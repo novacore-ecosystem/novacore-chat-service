@@ -8,10 +8,11 @@ public sealed class RefreshGuestSessionEndpoint : ICarterModule
         "# Refresh Guest Session API",
         "",
         "## User story",
-        "As a user with the right permission, I can refresh guest session.",
+        "As a guest, I renew my guest session before it expires.",
         "",
         "## Notes",
         "- Requires an authenticated caller.",
+        "- Only guest sessions can be renewed (403 otherwise).",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

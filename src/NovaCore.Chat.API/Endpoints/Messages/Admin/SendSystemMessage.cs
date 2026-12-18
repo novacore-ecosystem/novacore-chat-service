@@ -10,7 +10,7 @@ public sealed class SendSystemMessageEndpoint : ICarterModule
         "# Send System Message API",
         "",
         "## User story",
-        "As a user with the right permission, I can send system message.",
+        "As a backend service or administrator, I post a system message into a conversation.",
         "",
         "## Notes",
         "- Requires permission `chat-system-message:send`.",

@@ -10,10 +10,11 @@ public sealed class CreateDirectConversationEndpoint : ICarterModule
         "# Create Direct Conversation API",
         "",
         "## User story",
-        "As a user with the right permission, I can create direct conversation.",
+        "As a user, I open a one-to-one conversation with another user.",
         "",
         "## Notes",
         "- Requires an authenticated caller.",
+        "- Returns the existing conversation when the two users already have one.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

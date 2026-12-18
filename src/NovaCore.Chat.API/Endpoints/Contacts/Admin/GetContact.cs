@@ -8,7 +8,7 @@ public sealed class GetContactEndpoint : ICarterModule
         "# Get Contact API",
         "",
         "## User story",
-        "As a user with the right permission, I can get contact.",
+        "As a support agent, I read a customer contact.",
         "",
         "## Notes",
         "- Requires permission `chat-contact:view`.",

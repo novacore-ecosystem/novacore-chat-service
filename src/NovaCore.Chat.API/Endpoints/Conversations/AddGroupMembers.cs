@@ -10,11 +10,12 @@ public sealed class AddGroupMembersEndpoint : ICarterModule
         "# Add Group Members API",
         "",
         "## User story",
-        "As a user with the right permission, I can add group members.",
+        "As a group member with the right to invite, I add people to a group conversation.",
         "",
         "## Notes",
         "- Requires an authenticated caller.",
         "- Route values: `id`.",
+        "- `userIds` is required. A group holds at most 1000 people.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

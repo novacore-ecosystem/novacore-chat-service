@@ -12,11 +12,12 @@ public sealed class RateConversationEndpoint : ICarterModule
         "# Rate Conversation API",
         "",
         "## User story",
-        "As a user with the right permission, I can rate conversation.",
+        "As a customer, I rate a finished support conversation.",
         "",
         "## Notes",
         "- Requires an authenticated caller.",
         "- Route values: `id`.",
+        "- `stars` is 1 to 5. Only the customer can rate (403 otherwise).",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

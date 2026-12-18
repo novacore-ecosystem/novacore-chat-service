@@ -12,11 +12,12 @@ public sealed class AddNoteEndpoint : ICarterModule
         "# Add Note API",
         "",
         "## User story",
-        "As a user with the right permission, I can add note.",
+        "As a support agent, I add an internal note to a conversation.",
         "",
         "## Notes",
         "- Requires permission `chat-support:serve`.",
         "- Route values: `id`.",
+        "- Notes are visible to agents only. `isPinned` keeps the note on top.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

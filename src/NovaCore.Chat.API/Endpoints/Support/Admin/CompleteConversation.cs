@@ -8,7 +8,7 @@ public sealed class CompleteConversationEndpoint : ICarterModule
         "# Complete Conversation API",
         "",
         "## User story",
-        "As a user with the right permission, I can complete conversation.",
+        "As a support agent, I close a conversation I handled.",
         "",
         "## Notes",
         "- Requires permission `chat-support:serve`.",

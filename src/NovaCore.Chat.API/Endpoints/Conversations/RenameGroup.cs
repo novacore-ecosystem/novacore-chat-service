@@ -13,7 +13,7 @@ public sealed class RenameGroupEndpoint : ICarterModule
         "# Rename Group API",
         "",
         "## User story",
-        "As a user with the right permission, I can rename group.",
+        "As the group owner or a deputy, I change a group's title, description or avatar.",
         "",
         "## Notes",
         "- Requires an authenticated caller.",

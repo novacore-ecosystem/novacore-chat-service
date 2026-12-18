@@ -8,7 +8,7 @@ public sealed class PinMessageEndpoint : ICarterModule
         "# Pin Message API",
         "",
         "## User story",
-        "As a user with the right permission, I can pin message.",
+        "As a member, I pin a message in the conversation.",
         "",
         "## Notes",
         "- Requires an authenticated caller.",

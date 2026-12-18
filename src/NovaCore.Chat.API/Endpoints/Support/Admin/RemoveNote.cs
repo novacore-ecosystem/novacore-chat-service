@@ -8,7 +8,7 @@ public sealed class RemoveNoteEndpoint : ICarterModule
         "# Remove Note API",
         "",
         "## User story",
-        "As a user with the right permission, I can remove note.",
+        "As a support agent, I delete an internal note.",
         "",
         "## Notes",
         "- Requires permission `chat-support:serve`.",

@@ -8,7 +8,7 @@ public sealed class GetConversationEndpoint : ICarterModule
         "# Get Conversation API",
         "",
         "## User story",
-        "As a user with the right permission, I can get conversation.",
+        "As a member, I read a conversation with its participants.",
         "",
         "## Notes",
         "- Requires an authenticated caller.",

@@ -14,7 +14,7 @@ public sealed class UpdateQueueEndpoint : ICarterModule
         "# Update Queue API",
         "",
         "## User story",
-        "As a user with the right permission, I can update queue.",
+        "As a support administrator, I rename, reorder or deactivate a queue.",
         "",
         "## Notes",
         "- Requires permission `chat-setup:manage`.",

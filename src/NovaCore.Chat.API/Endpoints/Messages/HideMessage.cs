@@ -8,7 +8,7 @@ public sealed class HideMessageEndpoint : ICarterModule
         "# Hide Message API",
         "",
         "## User story",
-        "As a user with the right permission, I can hide message.",
+        "As a user, I hide a message from my own view.",
         "",
         "## Notes",
         "- Requires an authenticated caller.",

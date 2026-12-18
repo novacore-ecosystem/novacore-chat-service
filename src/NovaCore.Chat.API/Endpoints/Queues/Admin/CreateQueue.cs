@@ -14,10 +14,11 @@ public sealed class CreateQueueEndpoint : ICarterModule
         "# Create Queue API",
         "",
         "## User story",
-        "As a user with the right permission, I can create queue.",
+        "As a support administrator, I create a support queue.",
         "",
         "## Notes",
         "- Requires permission `chat-setup:manage`.",
+        "- `code` is unique (409 when used).",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

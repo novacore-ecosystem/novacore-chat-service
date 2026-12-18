@@ -8,10 +8,10 @@ public sealed class ListTagsEndpoint : ICarterModule
         "# List Tags API",
         "",
         "## User story",
-        "As a user with the right permission, I can list tags.",
+        "As a support administrator or agent, I list the labels.",
         "",
         "## Notes",
-        "- Requires permission `chat-support:serve`.",
+        "- Requires permission `chat-setup:view` or `chat-support:serve`.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

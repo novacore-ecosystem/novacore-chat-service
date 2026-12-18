@@ -10,11 +10,12 @@ public sealed class MarkReadEndpoint : ICarterModule
         "# Mark Read API",
         "",
         "## User story",
-        "As a user with the right permission, I can mark read.",
+        "As a member, I mark messages as read up to a sequence.",
         "",
         "## Notes",
         "- Requires an authenticated caller.",
         "- Route values: `id`.",
+        "- `sequence` is the highest message sequence read.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

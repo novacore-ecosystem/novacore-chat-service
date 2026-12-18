@@ -8,7 +8,7 @@ public sealed class AcceptTransferEndpoint : ICarterModule
         "# Accept Transfer API",
         "",
         "## User story",
-        "As a user with the right permission, I can accept transfer.",
+        "As a support agent, I accept a conversation another agent transferred to me.",
         "",
         "## Notes",
         "- Requires permission `chat-support:serve`.",

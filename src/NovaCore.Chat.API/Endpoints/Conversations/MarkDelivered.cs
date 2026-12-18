@@ -10,11 +10,12 @@ public sealed class MarkDeliveredEndpoint : ICarterModule
         "# Mark Delivered API",
         "",
         "## User story",
-        "As a user with the right permission, I can mark delivered.",
+        "As a client, I tell the server which messages reached this device.",
         "",
         "## Notes",
         "- Requires an authenticated caller.",
         "- Route values: `id`.",
+        "- `sequence` is the highest message sequence delivered.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)
