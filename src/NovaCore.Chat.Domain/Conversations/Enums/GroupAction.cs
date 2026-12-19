@@ -1,4 +1,4 @@
-namespace NovaCore.Chat.Domain.Conversations.Permissions;
+namespace NovaCore.Chat.Domain.Conversations.Enums;
 
 public enum GroupAction : byte
 {

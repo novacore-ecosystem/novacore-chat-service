@@ -1,7 +1,7 @@
 using NovaCore.BuildingBlock.Domain.Exceptions;
 using NovaCore.Chat.Domain.Conversations;
 using NovaCore.Chat.Domain.Conversations.Enums;
-using NovaCore.Chat.Domain.Conversations.Permissions;
+using NovaCore.Chat.Domain.Conversations.Constants;
 
 namespace NovaCore.Chat.UnitTests.Domain;
 

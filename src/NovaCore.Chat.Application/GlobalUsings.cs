@@ -7,7 +7,7 @@ global using NovaCore.BuildingBlock.Application.Exceptions;
 global using NovaCore.Chat.Domain.Contacts;
 global using NovaCore.Chat.Domain.Conversations;
 global using NovaCore.Chat.Domain.Conversations.Enums;
-global using NovaCore.Chat.Domain.Conversations.Permissions;
+global using NovaCore.Chat.Domain.Conversations.Constants;
 global using NovaCore.Chat.Domain.Messages;
 global using NovaCore.Chat.Domain.Messages.Enums;
 global using NovaCore.Chat.Domain.Messages.ValueObjects;

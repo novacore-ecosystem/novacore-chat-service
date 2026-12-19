@@ -1,6 +1,6 @@
 using NovaCore.Chat.Domain.Conversations.Enums;
 
-namespace NovaCore.Chat.Domain.Conversations.Permissions;
+namespace NovaCore.Chat.Domain.Conversations.Constants;
 
 /// <summary>
 /// What each fixed role may do in a group
