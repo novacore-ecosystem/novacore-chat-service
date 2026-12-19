@@ -8,7 +8,7 @@ public sealed class SupportQueue : AggregateRoot<Guid>, IAuditable
     public const int MaxDescriptionLength = 1000;
 
     /// <summary>Stable key callers use</summary>
-    public Code Code { get; private set; } = null!;
+    public QueueCode Code { get; private set; } = null!;
     /// <summary>Name shown to people</summary>
     public string Name { get; private set; } = string.Empty;
     /// <summary>What the queue serves</summary>
@@ -33,7 +33,7 @@ public sealed class SupportQueue : AggregateRoot<Guid>, IAuditable
     /// <param name="sortOrder">Order in lists</param>
     /// <returns>The queue</returns>
     public static SupportQueue Create(
-        Code code,
+        QueueCode code,
         string name,
         string? description,
         int sortOrder = 0)

@@ -1,13 +1,13 @@
-using NovaCore.Chat.Domain.RegexPatterns;
+using System.Text.RegularExpressions;
 
-namespace NovaCore.Chat.Domain.ValueObjects;
+namespace NovaCore.Chat.Domain.ReasonSuggestions.ValueObjects;
 
-public sealed class Code : StringValueObject
+public sealed partial class ReasonCode : StringValueObject
 {
     /// <summary>Longest code</summary>
     public const int MaxLength = 100;
 
-    private Code(string value) : base(value)
+    private ReasonCode(string value) : base(value)
     {
     }
 
@@ -16,12 +16,12 @@ public sealed class Code : StringValueObject
     /// </summary>
     /// <param name="value">Text</param>
     /// <returns>The code</returns>
-    public static Code Create(string? value)
+    public static ReasonCode Create(string? value)
     {
         if (!IsValid(value))
-            throw ExceptionFactory.InvalidFormat($"Code must be lowercase segments of at most {MaxLength} characters.");
+            throw ExceptionFactory.InvalidFormat($"Reason code must be lowercase segments of at most {MaxLength} characters.");
 
-        return new Code(Normalize(value!));
+        return new ReasonCode(Normalize(value!));
     }
 
     /// <summary>
@@ -36,7 +36,7 @@ public sealed class Code : StringValueObject
 
         var normalized = Normalize(value);
 
-        return normalized.Length <= MaxLength && CodePattern.Value()
+        return normalized.Length <= MaxLength && Pattern()
             .IsMatch(normalized);
     }
 
@@ -47,4 +47,10 @@ public sealed class Code : StringValueObject
     /// <returns>The normalized text</returns>
     private static string Normalize(
         string value) => value.Trim().ToLowerInvariant();
+
+    [GeneratedRegex(
+        "^[a-z0-9]+([._-][a-z0-9]+)*$",
+        RegexOptions.CultureInvariant,
+        matchTimeoutMilliseconds: 250)]
+    private static partial Regex Pattern();
 }

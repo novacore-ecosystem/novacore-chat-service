@@ -16,8 +16,8 @@ public sealed class ReasonSuggestionConfig : IEntityTypeConfiguration<ReasonSugg
             .Property(x => x.Code)
             .HasConversion(
                 x => x.Value,
-                x => Code.Create(x))
-            .HasMaxLength(Code.MaxLength)
+                x => ReasonCode.Create(x))
+            .HasMaxLength(ReasonCode.MaxLength)
             .IsRequired();
 
         builder

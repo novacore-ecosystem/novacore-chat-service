@@ -16,8 +16,8 @@ public sealed class TagConfig : IEntityTypeConfiguration<Tag>
             .Property(x => x.Code)
             .HasConversion(
                 x => x.Value,
-                x => Code.Create(x))
-            .HasMaxLength(Code.MaxLength)
+                x => TagCode.Create(x))
+            .HasMaxLength(TagCode.MaxLength)
             .IsRequired();
 
         builder

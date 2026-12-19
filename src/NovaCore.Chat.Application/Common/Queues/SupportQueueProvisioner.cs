@@ -17,7 +17,7 @@ public sealed class SupportQueueProvisioner(
         var queues = await setupReadService.ListQueuesAsync(ct);
         if (queues.Count > 0) return;
 
-        var code = Code.Create(_code);
+        var code = QueueCode.Create(_code);
         var queue = SupportQueue.Create(
             code,
             "General",

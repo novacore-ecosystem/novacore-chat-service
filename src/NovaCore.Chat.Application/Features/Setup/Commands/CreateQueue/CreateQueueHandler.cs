@@ -8,7 +8,7 @@ public sealed class CreateQueueHandler(
         CreateQueueCommand request,
         CancellationToken ct = default)
     {
-        var code = Code.Create(request.Code);
+        var code = QueueCode.Create(request.Code);
         var existing = await setupReadService.ListQueuesAsync(ct);
         if (existing.Any(x => x.Code.Value == code.Value))
             throw new ConflictException($"The queue code '{code.Value}' is already used.");

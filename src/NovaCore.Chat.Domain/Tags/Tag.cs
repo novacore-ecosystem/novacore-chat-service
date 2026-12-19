@@ -8,7 +8,7 @@ public sealed class Tag : AggregateRoot<Guid>, IAuditable
     public const int MaxColorLength = 20;
 
     /// <summary>Stable key callers use</summary>
-    public Code Code { get; private set; } = null!;
+    public TagCode Code { get; private set; } = null!;
     /// <summary>Name shown to staff</summary>
     public string Name { get; private set; } = string.Empty;
     /// <summary>Color of the label</summary>
@@ -31,7 +31,7 @@ public sealed class Tag : AggregateRoot<Guid>, IAuditable
     /// <param name="sortOrder">Order in lists</param>
     /// <returns>The label</returns>
     public static Tag Create(
-        Code code,
+        TagCode code,
         string name,
         string? color,
         int sortOrder = 0)

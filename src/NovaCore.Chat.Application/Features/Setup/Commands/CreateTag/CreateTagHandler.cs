@@ -8,7 +8,7 @@ public sealed class CreateTagHandler(
         CreateTagCommand request,
         CancellationToken ct = default)
     {
-        var code = Code.Create(request.Code);
+        var code = TagCode.Create(request.Code);
         var existing = await setupReadService.ListTagsAsync(ct);
         if (existing.Any(x => x.Code.Value == code.Value))
             throw new ConflictException($"The tag code '{code.Value}' is already used.");

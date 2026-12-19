@@ -14,5 +14,7 @@ global using NovaCore.Chat.Domain.Messages.ValueObjects;
 global using NovaCore.Chat.Domain.Queues;
 global using NovaCore.Chat.Domain.ReasonSuggestions;
 global using NovaCore.Chat.Domain.Tags;
-global using NovaCore.Chat.Domain.ValueObjects;
+global using NovaCore.Chat.Domain.Queues.ValueObjects;
+global using NovaCore.Chat.Domain.ReasonSuggestions.ValueObjects;
+global using NovaCore.Chat.Domain.Tags.ValueObjects;
 global using NovaCore.Chat.Persistence.Engine;

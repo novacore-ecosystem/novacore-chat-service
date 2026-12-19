@@ -3,7 +3,7 @@ using NovaCore.Chat.Application.Abstractions.Persistence.Configuration;
 using NovaCore.Chat.Application.Common.Queues;
 using NovaCore.Chat.Application.Features.Setup.Commands.CreateQueue;
 using NovaCore.Chat.Domain.Queues;
-using NovaCore.Chat.Domain.ValueObjects;
+using NovaCore.Chat.Domain.Queues.ValueObjects;
 
 namespace NovaCore.Chat.UnitTests.Application;
 
@@ -72,7 +72,7 @@ public class SupportSetupTests
 
     private static SupportQueue CreateQueue(string code)
         => SupportQueue.Create(
-            Code.Create(code),
+            QueueCode.Create(code),
             code,
             description: null);
 }

@@ -16,8 +16,8 @@ public sealed class SupportQueueConfig : IEntityTypeConfiguration<SupportQueue>
             .Property(x => x.Code)
             .HasConversion(
                 x => x.Value,
-                x => Code.Create(x))
-            .HasMaxLength(Code.MaxLength)
+                x => QueueCode.Create(x))
+            .HasMaxLength(QueueCode.MaxLength)
             .IsRequired();
 
         builder

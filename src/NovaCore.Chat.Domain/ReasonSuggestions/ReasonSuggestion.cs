@@ -5,7 +5,7 @@ namespace NovaCore.Chat.Domain.ReasonSuggestions;
 public sealed class ReasonSuggestion : AggregateRoot<Guid>, IAuditable
 {
     /// <summary>Stable key callers use</summary>
-    public Code Code { get; private set; } = null!;
+    public ReasonCode Code { get; private set; } = null!;
     /// <summary>Whether customers are offered it</summary>
     public bool IsActive { get; private set; }
     /// <summary>Order in lists</summary>
@@ -24,7 +24,7 @@ public sealed class ReasonSuggestion : AggregateRoot<Guid>, IAuditable
     /// <param name="sortOrder">Order in lists</param>
     /// <returns>The suggestion</returns>
     public static ReasonSuggestion Create(
-        Code code,
+        ReasonCode code,
         int sortOrder = 0)
         => new()
         {
