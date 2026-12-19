@@ -8,7 +8,7 @@ public sealed class CreateReasonSuggestionHandler(
         CreateReasonSuggestionCommand request,
         CancellationToken ct = default)
     {
-        var code = Code.Create(request.Code);
+        var code = ReasonCode.Create(request.Code);
         var existing = await setupReadService.ListReasonSuggestionsAsync(ct);
         if (existing.Any(x => x.Code.Value == code.Value))
             throw new ConflictException($"The reason suggestion code '{code.Value}' is already used.");

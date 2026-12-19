@@ -4,6 +4,17 @@ namespace NovaCore.Chat.API.Endpoints.Conversations;
 
 public sealed class RemoveGroupMemberEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Remove Group Member API",
+        "",
+        "## User story",
+        "As the group owner or a deputy, I remove a member from a group.",
+        "",
+        "## Notes",
+        "- Requires an authenticated caller.",
+        "- Route values: `id`, `userId`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
         app.MapDelete("/conversations/{id:guid}/members/{userId:guid}", async (
@@ -20,6 +31,7 @@ public sealed class RemoveGroupMemberEndpoint : ICarterModule
         .RequireAuthorization()
         .WithSummary("Chat_RemoveGroupMember")
         .WithDisplayName("Remove Group Member API")
+        .WithDescription(API_DESC.JoinToString("\n"))
         .Produces<ApiResponse<bool>>();
     }
 }

@@ -11,7 +11,7 @@ using NovaCore.Chat.Infrastructure.Tenancy;
 namespace NovaCore.Chat.Infrastructure.Realtime;
 
 /// <summary>
-/// Live connection of a user or guest; joins the groups events are addressed to.
+/// Live connection of a user or guest; joins the groups events are addressed to
 /// </summary>
 /// <remarks>
 /// Events only: everything is changed through the REST API.
@@ -19,13 +19,13 @@ namespace NovaCore.Chat.Infrastructure.Realtime;
 [Authorize(Policy = PolicyName)]
 public sealed class ChatHub(IOptions<TenancySettings> tenancy) : Hub
 {
-    /// <summary>Route of the hub.</summary>
+    /// <summary>Route of the hub</summary>
     public const string Path = "/hubs/chat";
-    /// <summary>Authorization policy that admits users and guests.</summary>
+    /// <summary>Authorization policy that admits users and guests</summary>
     public const string PolicyName = "chat-participant";
 
     /// <summary>
-    /// Joins the groups of the caller.
+    /// Joins the groups of the caller
     /// </summary>
     public override async Task OnConnectedAsync()
     {
@@ -44,7 +44,7 @@ public sealed class ChatHub(IOptions<TenancySettings> tenancy) : Hub
     }
 
     /// <summary>
-    /// Adds the connection to a group.
+    /// Adds the connection to a group
     /// </summary>
     /// <param name="group">Group</param>
     private async Task JoinAsync(string group)
@@ -56,12 +56,13 @@ public sealed class ChatHub(IOptions<TenancySettings> tenancy) : Hub
     }
 
     /// <summary>
-    /// Whether the caller serves or watches support.
+    /// Whether the caller serves or watches support
     /// </summary>
     /// <returns>True for staff</returns>
     private bool IsStaff()
     {
-        var owned = Context.User!.GetPermissions().ToHashSet(StringComparer.Ordinal);
+        var owned = Context.User!.GetPermissions()
+            .ToHashSet(StringComparer.Ordinal);
 
         return owned.Contains(Permissions.Root)
             || owned.Contains(ChatPermissions.Support.Serve)
@@ -69,14 +70,16 @@ public sealed class ChatHub(IOptions<TenancySettings> tenancy) : Hub
     }
 
     /// <summary>
-    /// Reads the tenant of the caller.
+    /// Reads the tenant of the caller
     /// </summary>
     /// <returns>Tenant, or null for the host</returns>
     private Guid? GetTenantId()
     {
         if (!tenancy.Value.Enabled) return null;
 
-        return Guid.TryParse(Context.User?.FindFirst(AppClaimTypes.TenantId)?.Value, out var id)
+        return Guid.TryParse(
+            Context.User?.FindFirst(AppClaimTypes.TenantId)?.Value,
+            out var id)
             ? id
             : null;
     }

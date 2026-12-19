@@ -1,10 +1,21 @@
 using NovaCore.Chat.Application.Features.Messages.Commands.RecallMessage;
-using NovaCore.Chat.Infrastructure.Realtime;
 
 namespace NovaCore.Chat.API.Endpoints.Messages;
 
 public sealed class RecallMessageEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Recall Message API",
+        "",
+        "## User story",
+        "As the sender, I recall a message I sent.",
+        "",
+        "## Notes",
+        "- Requires an authenticated caller.",
+        "- Route values: `id`.",
+        "- Only the sender can recall, and only within the recall window. The message stays in the history as recalled.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
         app.MapPost("/messages/{id:guid}/recall", async (
@@ -20,6 +31,7 @@ public sealed class RecallMessageEndpoint : ICarterModule
         .RequireAuthorization(ChatHub.PolicyName)
         .WithSummary("Chat_RecallMessage")
         .WithDisplayName("Recall Message API")
+        .WithDescription(API_DESC.JoinToString("\n"))
         .Produces<ApiResponse<bool>>();
     }
 }

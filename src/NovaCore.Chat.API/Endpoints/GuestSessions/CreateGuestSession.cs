@@ -1,5 +1,4 @@
 using NovaCore.Chat.API.Security;
-using NovaCore.Chat.Application.Common.Dtos;
 using NovaCore.Chat.Application.Features.Support.Commands.CreateGuestSession;
 
 namespace NovaCore.Chat.API.Endpoints.GuestSessions;
@@ -11,6 +10,17 @@ public sealed record CreateGuestSessionRequest(
 
 public sealed class CreateGuestSessionEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Create Guest Session API",
+        "",
+        "## User story",
+        "As an anonymous visitor, I start a guest session so I can contact support.",
+        "",
+        "## Notes",
+        "- Public endpoint.",
+        "- `displayName` is required; `email` and `phone` are optional.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
         app.MapPost("/guest-sessions", async (
@@ -30,6 +40,7 @@ public sealed class CreateGuestSessionEndpoint : ICarterModule
         .RequireRateLimiting(RateLimits.GuestSession)
         .WithSummary("Chat_CreateGuestSession")
         .WithDisplayName("Create Guest Session API")
+        .WithDescription(API_DESC.JoinToString("\n"))
         .Produces<ApiResponse<GuestSessionDto>>();
     }
 }

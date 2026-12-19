@@ -1,11 +1,20 @@
-using NovaCore.Chat.Application.Common.Dtos;
 using NovaCore.Chat.Application.Features.Conversations.Queries.GetConversation;
-using NovaCore.Chat.Infrastructure.Realtime;
 
 namespace NovaCore.Chat.API.Endpoints.Conversations;
 
 public sealed class GetConversationEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Get Conversation API",
+        "",
+        "## User story",
+        "As a member, I read a conversation with its participants.",
+        "",
+        "## Notes",
+        "- Requires an authenticated caller.",
+        "- Route values: `id`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
         app.MapGet("/conversations/{id:guid}", async (
@@ -21,6 +30,7 @@ public sealed class GetConversationEndpoint : ICarterModule
         .RequireAuthorization(ChatHub.PolicyName)
         .WithSummary("Chat_GetConversation")
         .WithDisplayName("Get Conversation API")
+        .WithDescription(API_DESC.JoinToString("\n"))
         .Produces<ApiResponse<ConversationDto>>();
     }
 }

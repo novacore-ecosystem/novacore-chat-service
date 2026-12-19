@@ -19,7 +19,10 @@ public class MessageTests
     {
         var message = Create("hello");
 
-        message.Recall(_sender, message.CreatedAt.AddHours(1), _window);
+        message.Recall(
+            _sender,
+            message.CreatedAt.AddHours(1),
+            _window);
 
         message.Status.ShouldBe(MessageStatus.Recalled);
         message.Content.ShouldBe("hello");
@@ -30,7 +33,10 @@ public class MessageTests
     {
         var message = Create("hello");
 
-        Should.Throw<InvalidStateException>(() => message.Recall(Guid.CreateVersion7(), message.CreatedAt, _window));
+        Should.Throw<InvalidStateException>(() => message.Recall(
+            Guid.CreateVersion7(),
+            message.CreatedAt,
+            _window));
     }
 
     [Fact]
@@ -38,7 +44,10 @@ public class MessageTests
     {
         var message = Create("hello");
 
-        Should.Throw<InvalidStateException>(() => message.Recall(_sender, message.CreatedAt.AddHours(25), _window));
+        Should.Throw<InvalidStateException>(() => message.Recall(
+            _sender,
+            message.CreatedAt.AddHours(25),
+            _window));
     }
 
     [Fact]
@@ -50,7 +59,10 @@ public class MessageTests
         message.React(person, ReactionType.Like);
         message.React(person, ReactionType.Love);
 
-        message.Reactions.ShouldHaveSingleItem().Type.ShouldBe(ReactionType.Love);
+        message.Reactions
+            .ShouldHaveSingleItem()
+            .Type
+            .ShouldBe(ReactionType.Love);
     }
 
     private Message Create(string content)

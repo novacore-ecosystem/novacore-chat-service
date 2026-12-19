@@ -3,7 +3,7 @@ namespace NovaCore.Chat.Application.Common;
 public static class ConversationAccess
 {
     /// <summary>
-    /// Stops callers who may not read the conversation; outsiders are told it does not exist.
+    /// Stops callers who may not read the conversation; outsiders are told it does not exist
     /// </summary>
     /// <param name="conversation">Conversation</param>
     /// <param name="actor">Caller</param>
@@ -17,7 +17,7 @@ public static class ConversationAccess
     }
 
     /// <summary>
-    /// Reads the membership of the caller.
+    /// Reads the membership of the caller
     /// </summary>
     /// <param name="conversation">Conversation</param>
     /// <param name="actor">Caller</param>
@@ -29,7 +29,7 @@ public static class ConversationAccess
             ?? throw new NotFoundException(nameof(Conversation), conversation.Id);
 
     /// <summary>
-    /// Stops members whose role does not allow a group action.
+    /// Stops members whose role does not allow a group action
     /// </summary>
     /// <param name="conversation">Conversation</param>
     /// <param name="actor">Caller</param>
@@ -45,7 +45,7 @@ public static class ConversationAccess
     }
 
     /// <summary>
-    /// Stops callers who are not the current owner of a support conversation.
+    /// Stops callers who are not the current owner of a support conversation
     /// </summary>
     /// <param name="conversation">Conversation</param>
     /// <param name="actor">Caller</param>
@@ -58,7 +58,7 @@ public static class ConversationAccess
     }
 
     /// <summary>
-    /// Lists the people currently in the conversation.
+    /// Lists the people currently in the conversation
     /// </summary>
     /// <param name="conversation">Conversation</param>
     /// <returns>A collection of ids</returns>
@@ -73,7 +73,7 @@ public static class ConversationAccess
     }
 
     /// <summary>
-    /// Whether support staff may read it without being a member.
+    /// Whether support staff may read it without being a member
     /// </summary>
     /// <param name="conversation">Conversation</param>
     /// <param name="actor">Actor</param>
@@ -83,5 +83,7 @@ public static class ConversationAccess
         IChatActor actor)
         => conversation.Type == ConversationType.Support
             && actor.Kind == ParticipantKind.User
-            && (actor.Has(ChatPermissions.Support.View) || actor.Has(ChatPermissions.Support.Serve));
+            && (actor.Has(
+                ChatPermissions.Support.View) || actor.Has(
+                    ChatPermissions.Support.Serve));
 }

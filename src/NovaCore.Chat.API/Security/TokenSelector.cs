@@ -3,7 +3,7 @@ using Microsoft.IdentityModel.JsonWebTokens;
 namespace NovaCore.Chat.API.Security;
 
 /// <summary>
-/// Reads the token of a request and names the scheme that has to validate it.
+/// Reads the token of a request and names the scheme that has to validate it
 /// </summary>
 /// <remarks>
 /// The audience is read unverified only to choose; the chosen scheme validates the whole token.
@@ -13,7 +13,7 @@ internal static class TokenSelector
     private const string BearerPrefix = "Bearer ";
 
     /// <summary>
-    /// Reads the token from the header, or from the query on the live connection.
+    /// Reads the token from the header, or from the query on the live connection
     /// </summary>
     /// <param name="request">Request</param>
     /// <param name="hubPath">Route of the live connection</param>
@@ -33,7 +33,7 @@ internal static class TokenSelector
     }
 
     /// <summary>
-    /// Names the scheme for a token.
+    /// Names the scheme for a token
     /// </summary>
     /// <param name="token">Token, when the request carries one</param>
     /// <param name="guestAudience">Audience of guest tokens</param>
@@ -48,7 +48,7 @@ internal static class TokenSelector
     }
 
     /// <summary>
-    /// Whether a token claims the guest audience.
+    /// Whether a token claims the guest audience
     /// </summary>
     /// <param name="token">Token</param>
     /// <param name="guestAudience">Guest audience</param>
@@ -62,7 +62,10 @@ internal static class TokenSelector
 
         try
         {
-            return handler.ReadJsonWebToken(token).Audiences.Contains(guestAudience);
+            return handler
+                .ReadJsonWebToken(token)
+                .Audiences
+                .Contains(guestAudience);
         }
         catch (ArgumentException)
         {

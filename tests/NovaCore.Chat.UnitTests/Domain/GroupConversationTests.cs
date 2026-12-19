@@ -1,7 +1,7 @@
 using NovaCore.BuildingBlock.Domain.Exceptions;
 using NovaCore.Chat.Domain.Conversations;
 using NovaCore.Chat.Domain.Conversations.Enums;
-using NovaCore.Chat.Domain.Conversations.Permissions;
+using NovaCore.Chat.Domain.Conversations.Constants;
 
 namespace NovaCore.Chat.UnitTests.Domain;
 
@@ -75,7 +75,8 @@ public class GroupConversationTests
 
     [Fact]
     public void A_direct_conversation_has_one_key_for_both_users()
-        => Conversation.ToDirectKey(_owner, _member).ShouldBe(Conversation.ToDirectKey(_member, _owner));
+        => Conversation.ToDirectKey(_owner, _member)
+            .ShouldBe(Conversation.ToDirectKey(_member, _owner));
 
     private Conversation CreateGroup()
         => Conversation.CreateGroup(

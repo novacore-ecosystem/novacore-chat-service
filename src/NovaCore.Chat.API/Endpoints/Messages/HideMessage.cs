@@ -1,10 +1,20 @@
 using NovaCore.Chat.Application.Features.Messages.Commands.HideMessage;
-using NovaCore.Chat.Infrastructure.Realtime;
 
 namespace NovaCore.Chat.API.Endpoints.Messages;
 
 public sealed class HideMessageEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Hide Message API",
+        "",
+        "## User story",
+        "As a user, I hide a message from my own view.",
+        "",
+        "## Notes",
+        "- Requires an authenticated caller.",
+        "- Route values: `id`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
         app.MapDelete("/messages/{id:guid}", async (
@@ -20,6 +30,7 @@ public sealed class HideMessageEndpoint : ICarterModule
         .RequireAuthorization(ChatHub.PolicyName)
         .WithSummary("Chat_HideMessage")
         .WithDisplayName("Hide Message API")
+        .WithDescription(API_DESC.JoinToString("\n"))
         .Produces<ApiResponse<bool>>();
     }
 }

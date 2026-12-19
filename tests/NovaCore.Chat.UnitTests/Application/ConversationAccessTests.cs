@@ -16,24 +16,36 @@ public class ConversationAccessTests
     {
         var actor = CreateActor(ParticipantKind.User);
 
-        Should.Throw<NotFoundException>(() => ConversationAccess.EnsureCanRead(CreateSupport(), actor));
+        Should.Throw<NotFoundException>(() => ConversationAccess.EnsureCanRead(
+            CreateSupport(),
+            actor));
     }
 
     [Fact]
     public void Support_staff_read_support_conversations()
     {
-        var actor = CreateActor(ParticipantKind.User, ChatPermissions.Support.View);
+        var actor = CreateActor(
+            ParticipantKind.User,
+            ChatPermissions.Support.View);
 
-        Should.NotThrow(() => ConversationAccess.EnsureCanRead(CreateSupport(), actor));
+        Should.NotThrow(() => ConversationAccess.EnsureCanRead(
+            CreateSupport(),
+            actor));
     }
 
     [Fact]
     public void Support_staff_do_not_read_direct_conversations()
     {
-        var actor = CreateActor(ParticipantKind.User, ChatPermissions.Support.View);
-        var direct = Conversation.CreateDirect(Guid.CreateVersion7(), Guid.CreateVersion7());
+        var actor = CreateActor(
+            ParticipantKind.User,
+            ChatPermissions.Support.View);
+        var direct = Conversation.CreateDirect(
+            Guid.CreateVersion7(),
+            Guid.CreateVersion7());
 
-        Should.Throw<NotFoundException>(() => ConversationAccess.EnsureCanRead(direct, actor));
+        Should.Throw<NotFoundException>(() => ConversationAccess.EnsureCanRead(
+            direct,
+            actor));
     }
 
     [Fact]
@@ -43,8 +55,12 @@ public class ConversationAccessTests
         var assignee = CreateActor(ParticipantKind.User);
         conversation.Accept(assignee.Id);
 
-        Should.NotThrow(() => ConversationAccess.EnsureAssignee(conversation, assignee));
-        Should.Throw<ForbiddenException>(() => ConversationAccess.EnsureAssignee(conversation, CreateActor(ParticipantKind.User)));
+        Should.NotThrow(() => ConversationAccess.EnsureAssignee(
+            conversation,
+            assignee));
+        Should.Throw<ForbiddenException>(() => ConversationAccess.EnsureAssignee(
+            conversation,
+            CreateActor(ParticipantKind.User)));
     }
 
     private Conversation CreateSupport()
@@ -63,7 +79,9 @@ public class ConversationAccessTests
         var id = Guid.CreateVersion7();
         actor.Id.Returns(id);
         actor.Kind.Returns(kind);
-        actor.Has(Arg.Any<string>()).Returns(x => permissions.Contains(x.Arg<string>()));
+        actor
+            .Has(Arg.Any<string>())
+            .Returns(x => permissions.Contains(x.Arg<string>()));
 
         return actor;
     }

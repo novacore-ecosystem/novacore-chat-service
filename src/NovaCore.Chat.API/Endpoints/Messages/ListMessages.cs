@@ -1,11 +1,21 @@
-using NovaCore.Chat.Application.Common.Dtos;
 using NovaCore.Chat.Application.Features.Messages.Queries.ListMessages;
-using NovaCore.Chat.Infrastructure.Realtime;
 
 namespace NovaCore.Chat.API.Endpoints.Messages;
 
 public sealed class ListMessagesEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# List Messages API",
+        "",
+        "## User story",
+        "As a member, I load messages of a conversation in pages.",
+        "",
+        "## Notes",
+        "- Requires an authenticated caller.",
+        "- Route values: `id`.",
+        "- Use `beforeSequence` to load older messages and `afterSequence` to load newer ones. `limit` caps the page size.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
         app.MapGet("/conversations/{id:guid}/messages", async (
@@ -28,6 +38,7 @@ public sealed class ListMessagesEndpoint : ICarterModule
         .RequireAuthorization(ChatHub.PolicyName)
         .WithSummary("Chat_ListMessages")
         .WithDisplayName("List Messages API")
+        .WithDescription(API_DESC.JoinToString("\n"))
         .Produces<ApiResponse<IReadOnlyList<MessageDto>>>();
     }
 }

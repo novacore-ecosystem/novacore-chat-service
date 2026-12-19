@@ -2,11 +2,11 @@ namespace NovaCore.Chat.Application.Abstractions.Tenancy;
 
 public interface ITenantContext
 {
-    /// <summary>Current tenant, or null for the host.</summary>
+    /// <summary>Current tenant, or null for the host</summary>
     Guid? TenantId { get; }
 
     /// <summary>
-    /// Drops what is cached about a tenant.
+    /// Drops what is cached about a tenant
     /// </summary>
     /// <param name="tenantId">Tenant</param>
     Task RefreshAsync(

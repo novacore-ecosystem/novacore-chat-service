@@ -10,8 +10,12 @@ public sealed class CreateGuestSessionHandler(
         CreateGuestSessionCommand request,
         CancellationToken ct = default)
     {
-        var email = string.IsNullOrWhiteSpace(request.Email) ? null : Email.Create(request.Email.Trim());
-        var phone = string.IsNullOrWhiteSpace(request.Phone) ? null : PhoneNumber.Create(request.Phone.Trim());
+        var email = string.IsNullOrWhiteSpace(request.Email)
+            ? null
+            : Email.Create(request.Email.Trim());
+        var phone = string.IsNullOrWhiteSpace(request.Phone)
+            ? null
+            : PhoneNumber.Create(request.Phone.Trim());
         var contact = Contact.Create(
             request.DisplayName,
             email,

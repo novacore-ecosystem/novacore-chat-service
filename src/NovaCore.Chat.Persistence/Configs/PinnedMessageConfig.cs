@@ -8,7 +8,8 @@ public sealed class PinnedMessageConfig : IEntityTypeConfiguration<PinnedMessage
 
         builder.HasKey(x => new { x.ConversationId, x.MessageId });
 
-        builder.HasOne<Message>()
+        builder
+            .HasOne<Message>()
             .WithMany()
             .HasForeignKey(x => x.MessageId)
             .OnDelete(DeleteBehavior.Cascade);

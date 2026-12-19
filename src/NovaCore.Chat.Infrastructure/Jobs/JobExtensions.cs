@@ -12,7 +12,7 @@ internal static class JobExtensions
     private const string _defaultDatabase = "nova_core";
 
     /// <summary>
-    /// Schedules the expiry of transfer invitations, unless switched off.
+    /// Schedules the expiry of transfer invitations, unless switched off
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -21,7 +21,9 @@ internal static class JobExtensions
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        var settings = configuration.GetSection(ChatJobSettings.Section).Get<ChatJobSettings>() ?? new();
+        var settings = configuration
+            .GetSection(ChatJobSettings.Section)
+            .Get<ChatJobSettings>() ?? new();
         if (!settings.Enabled) return services;
 
         var connectionString = configuration.GetConnectionString("MongoDB")
@@ -29,7 +31,10 @@ internal static class JobExtensions
         var database = new MongoClient(connectionString)
             .GetDatabase(configuration["Mongo:Database"] ?? _defaultDatabase);
 
-        services.AddMongoJobStore(new MongoJobStoreOptions { Database = database });
+        services.AddMongoJobStore(new MongoJobStoreOptions
+        {
+            Database = database,
+        });
         services.AddBackgroundJobs(new BackgroundJobOptions
         {
             WorkerCount = 1,

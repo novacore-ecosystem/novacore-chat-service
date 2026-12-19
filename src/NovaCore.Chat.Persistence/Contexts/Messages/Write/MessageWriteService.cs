@@ -1,7 +1,6 @@
 using NovaCore.Chat.Application.Abstractions.Persistence.Messages;
 using NovaCore.Chat.Persistence.Contexts.Conversations.Repositories;
 using NovaCore.Chat.Persistence.Contexts.Messages.Repositories;
-using NovaCore.Chat.Persistence.Engine;
 
 namespace NovaCore.Chat.Persistence.Contexts.Messages.Write;
 
@@ -155,7 +154,9 @@ public sealed class MessageWriteService(
         Guid participantId,
         CancellationToken ct = default)
     {
-        var isHidden = await context.HiddenMessages.AnyAsync(x => x.MessageId == id && x.ParticipantId == participantId, ct);
+        var isHidden = await context.HiddenMessages.AnyAsync(
+            x => x.MessageId == id && x.ParticipantId == participantId,
+            ct);
         if (isHidden) return;
 
         var hidden = HiddenMessage.Create(id, participantId);
@@ -164,7 +165,7 @@ public sealed class MessageWriteService(
     }
 
     /// <summary>
-    /// Takes the next position of a locked conversation, refusing closed ones.
+    /// Takes the next position of a locked conversation, refusing closed ones
     /// </summary>
     /// <param name="conversation">Conversation</param>
     /// <returns>The position</returns>
@@ -176,10 +177,11 @@ public sealed class MessageWriteService(
     }
 
     /// <summary>
-    /// Loads the reactions.
+    /// Loads the reactions
     /// </summary>
     /// <param name="query">Query</param>
     /// <returns>The query</returns>
-    private static IQueryable<Message> IncludeReactions(IQueryable<Message> query)
+    private static IQueryable<Message> IncludeReactions(
+        IQueryable<Message> query)
         => query.Include(x => x.Reactions);
 }

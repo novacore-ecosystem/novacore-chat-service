@@ -8,20 +8,22 @@ public sealed class ConversationTransferConfig : IEntityTypeConfiguration<Conver
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.Id)
+        builder
+            .Property(x => x.Id)
             .ValueGeneratedNever();
 
-        builder.Property(x => x.Status)
-            .HasConversion<string>()
-            .HasMaxLength(30)
+        builder
+            .Property(x => x.Status)
             .IsRequired();
 
-        builder.Property(x => x.Reason)
+        builder
+            .Property(x => x.Reason)
             .HasMaxLength(ConversationTransfer.MaxReasonLength);
 
-        builder.HasIndex(x => x.ConversationId)
+        builder
+            .HasIndex(x => x.ConversationId)
             .IsUnique()
-            .HasFilter("status = 'Pending'");
+            .HasFilter("status = 1");
         builder.HasIndex(x => new { x.ToUserId, x.Status });
         builder.HasIndex(x => new { x.Status, x.ExpiresAt });
 

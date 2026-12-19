@@ -1,8 +1,6 @@
-using NovaCore.Chat.Application.Common.Dtos;
 using NovaCore.Chat.Application.Features.Messages.Commands.SendMessage;
 using NovaCore.Chat.Domain.Messages.Enums;
 using NovaCore.Chat.Domain.Messages.ValueObjects;
-using NovaCore.Chat.Infrastructure.Realtime;
 
 namespace NovaCore.Chat.API.Endpoints.Messages;
 
@@ -18,6 +16,24 @@ public sealed record SendMessageRequest(
 
 public sealed class SendMessageEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Send Message API",
+        "",
+        "## User story",
+        "As a member, I send a message to a conversation.",
+        "",
+        "## Notes",
+        "- Requires an authenticated caller.",
+        "- Route values: `id`.",
+        "- `clientMessageId` (max 100) is chosen by the client and returned with the message so the client can match it.",
+        "- A mention must refer to a member of the conversation (400 otherwise). A reply or forward must refer to an existing message.",
+        "",
+        "## Values",
+        "- `type`: `Text` | `Image` | `File` | `System`",
+        "- `format`: `PlainText` | `Markdown`",
+        "- `referenceType`: `Reply` | `Forward`",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
         app.MapPost("/conversations/{id:guid}/messages", async (
@@ -43,6 +59,7 @@ public sealed class SendMessageEndpoint : ICarterModule
         .RequireAuthorization(ChatHub.PolicyName)
         .WithSummary("Chat_SendMessage")
         .WithDisplayName("Send Message API")
+        .WithDescription(API_DESC.JoinToString("\n"))
         .Produces<ApiResponse<MessageDto>>();
     }
 }

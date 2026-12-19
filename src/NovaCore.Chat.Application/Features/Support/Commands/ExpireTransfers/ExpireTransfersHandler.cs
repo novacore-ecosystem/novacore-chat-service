@@ -10,7 +10,9 @@ public sealed class ExpireTransfersHandler(
         CancellationToken ct = default)
     {
         var startedAt = timeProvider.GetUtcNow().UtcDateTime;
-        var conversation = await conversationWriteService.ExpireTransfersAsync(request.Id, ct);
+        var conversation = await conversationWriteService.ExpireTransfersAsync(
+            request.Id,
+            ct);
 
         var expired = conversation.Transfers
             .Where(x => x.Status == TransferStatus.Expired && x.ResolvedAt >= startedAt)

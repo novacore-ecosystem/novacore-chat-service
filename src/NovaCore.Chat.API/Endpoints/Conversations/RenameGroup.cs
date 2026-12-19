@@ -9,6 +9,17 @@ public sealed record RenameGroupRequest(
 
 public sealed class RenameGroupEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Rename Group API",
+        "",
+        "## User story",
+        "As the group owner or a deputy, I change a group's title, description or avatar.",
+        "",
+        "## Notes",
+        "- Requires an authenticated caller.",
+        "- Route values: `id`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
         app.MapPut("/conversations/{id:guid}/group", async (
@@ -29,6 +40,7 @@ public sealed class RenameGroupEndpoint : ICarterModule
         .RequireAuthorization()
         .WithSummary("Chat_RenameGroup")
         .WithDisplayName("Rename Group API")
+        .WithDescription(API_DESC.JoinToString("\n"))
         .Produces<ApiResponse<bool>>();
     }
 }

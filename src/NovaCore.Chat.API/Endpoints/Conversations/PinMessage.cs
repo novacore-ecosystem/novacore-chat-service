@@ -4,6 +4,17 @@ namespace NovaCore.Chat.API.Endpoints.Conversations;
 
 public sealed class PinMessageEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Pin Message API",
+        "",
+        "## User story",
+        "As a member, I pin a message in the conversation.",
+        "",
+        "## Notes",
+        "- Requires an authenticated caller.",
+        "- Route values: `id`, `messageId`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
         app.MapPut("/conversations/{id:guid}/pins/{messageId:guid}", async (
@@ -20,6 +31,7 @@ public sealed class PinMessageEndpoint : ICarterModule
         .RequireAuthorization()
         .WithSummary("Chat_PinMessage")
         .WithDisplayName("Pin Message API")
+        .WithDescription(API_DESC.JoinToString("\n"))
         .Produces<ApiResponse<bool>>();
     }
 }

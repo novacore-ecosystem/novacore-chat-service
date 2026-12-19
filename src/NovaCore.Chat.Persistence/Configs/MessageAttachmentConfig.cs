@@ -8,21 +8,24 @@ public sealed class MessageAttachmentConfig : IEntityTypeConfiguration<MessageAt
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.Id)
+        builder
+            .Property(x => x.Id)
             .ValueGeneratedNever();
 
-        builder.Property(x => x.Type)
-            .HasConversion<string>()
-            .HasMaxLength(30)
+        builder
+            .Property(x => x.Type)
             .IsRequired();
 
-        builder.Property(x => x.FileName)
+        builder
+            .Property(x => x.FileName)
             .HasMaxLength(MessageAttachment.MaxFileNameLength);
 
-        builder.Property(x => x.ContentType)
+        builder
+            .Property(x => x.ContentType)
             .HasMaxLength(MessageAttachment.MaxContentTypeLength);
 
-        builder.Property(x => x.Url)
+        builder
+            .Property(x => x.Url)
             .HasMaxLength(MessageAttachment.MaxUrlLength);
 
         builder.HasIndex(x => x.MessageId);

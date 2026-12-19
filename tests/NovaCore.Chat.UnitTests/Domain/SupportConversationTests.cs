@@ -39,7 +39,10 @@ public class SupportConversationTests
         var conversation = CreateAccepted();
         var transfer = Request(conversation);
 
-        conversation.AcceptTransfer(transfer.Id, _second, _now);
+        conversation.AcceptTransfer(
+            transfer.Id,
+            _second,
+            _now);
 
         conversation.AssigneeId.ShouldBe(_second);
         conversation.FindActive(_first).ShouldBeNull();
@@ -65,11 +68,17 @@ public class SupportConversationTests
         var transfer = Request(conversation);
         var late = _now.Add(_lifetime);
 
-        Should.Throw<InvalidStatusException>(() => conversation.AcceptTransfer(transfer.Id, _second, late));
+        Should.Throw<InvalidStatusException>(() => conversation.AcceptTransfer(
+            transfer.Id,
+            _second,
+            late));
 
         conversation.ExpireTransfers(late).ShouldBe(1);
         transfer.Status.ShouldBe(TransferStatus.Expired);
-        conversation.Assignments.Last().Outcome.ShouldBe(AssignmentOutcome.Expired);
+        conversation.Assignments
+            .Last()
+            .Outcome
+            .ShouldBe(AssignmentOutcome.Expired);
     }
 
     [Fact]
@@ -78,7 +87,9 @@ public class SupportConversationTests
         var conversation = CreateAccepted();
         var transfer = Request(conversation);
 
-        Should.Throw<InvalidStateException>(() => conversation.Complete(_second, _now));
+        Should.Throw<InvalidStateException>(() => conversation.Complete(
+            _second,
+            _now));
         conversation.Complete(_first, _now);
 
         conversation.Status.ShouldBe(ConversationStatus.Closed);

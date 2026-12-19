@@ -3,7 +3,7 @@ namespace NovaCore.Chat.Application.Abstractions.Persistence.Conversations;
 public interface IConversationWriteService
 {
     /// <summary>
-    /// Saves a new conversation.
+    /// Saves a new conversation
     /// </summary>
     /// <param name="conversation">Conversation</param>
     Task AddAsync(
@@ -11,7 +11,7 @@ public interface IConversationWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Changes the labels of a group.
+    /// Changes the labels of a group
     /// </summary>
     /// <param name="id">Conversation id</param>
     /// <param name="title">Title</param>
@@ -26,7 +26,7 @@ public interface IConversationWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Brings users into a group.
+    /// Brings users into a group
     /// </summary>
     /// <param name="id">Conversation id</param>
     /// <param name="userIds">Users</param>
@@ -37,7 +37,7 @@ public interface IConversationWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Takes someone out of a group.
+    /// Takes someone out of a group
     /// </summary>
     /// <param name="id">Conversation id</param>
     /// <param name="userId">User</param>
@@ -48,7 +48,7 @@ public interface IConversationWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Lets someone walk out of a group.
+    /// Lets someone walk out of a group
     /// </summary>
     /// <param name="id">Conversation id</param>
     /// <param name="userId">User</param>
@@ -59,7 +59,7 @@ public interface IConversationWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Appoints or dismisses a deputy.
+    /// Appoints or dismisses a deputy
     /// </summary>
     /// <param name="id">Conversation id</param>
     /// <param name="userId">User</param>
@@ -72,7 +72,7 @@ public interface IConversationWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Hands a group to another member.
+    /// Hands a group to another member
     /// </summary>
     /// <param name="id">Conversation id</param>
     /// <param name="ownerId">Current owner</param>
@@ -85,7 +85,7 @@ public interface IConversationWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Closes a group.
+    /// Closes a group
     /// </summary>
     /// <param name="id">Conversation id</param>
     /// <returns>The conversation</returns>
@@ -94,7 +94,7 @@ public interface IConversationWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Gives a waiting conversation to a staff member; only one caller can win.
+    /// Gives a waiting conversation to a staff member; only one caller can win
     /// </summary>
     /// <param name="id">Conversation id</param>
     /// <param name="userId">Staff member</param>
@@ -105,7 +105,7 @@ public interface IConversationWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Invites a staff member to take over.
+    /// Invites a staff member to take over
     /// </summary>
     /// <param name="id">Conversation id</param>
     /// <param name="fromUserId">Assignee</param>
@@ -122,7 +122,7 @@ public interface IConversationWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Moves ownership to the invited user.
+    /// Moves ownership to the invited user
     /// </summary>
     /// <param name="id">Conversation id</param>
     /// <param name="transferId">Invitation id</param>
@@ -135,7 +135,7 @@ public interface IConversationWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Turns an invitation down.
+    /// Turns an invitation down
     /// </summary>
     /// <param name="id">Conversation id</param>
     /// <param name="transferId">Invitation id</param>
@@ -148,7 +148,7 @@ public interface IConversationWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Withdraws an invitation.
+    /// Withdraws an invitation
     /// </summary>
     /// <param name="id">Conversation id</param>
     /// <param name="transferId">Invitation id</param>
@@ -161,7 +161,7 @@ public interface IConversationWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Ends invitations that ran out of time.
+    /// Ends invitations that ran out of time
     /// </summary>
     /// <param name="id">Conversation id</param>
     /// <returns>The conversation</returns>
@@ -170,7 +170,7 @@ public interface IConversationWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Marks a support conversation done.
+    /// Marks a support conversation done
     /// </summary>
     /// <param name="id">Conversation id</param>
     /// <param name="userId">Assignee</param>
@@ -181,7 +181,7 @@ public interface IConversationWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Stores the opinion of the customer.
+    /// Stores the opinion of the customer
     /// </summary>
     /// <param name="id">Conversation id</param>
     /// <param name="stars">Stars</param>
@@ -193,7 +193,7 @@ public interface IConversationWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Adds a staff note.
+    /// Adds a staff note
     /// </summary>
     /// <param name="id">Conversation id</param>
     /// <param name="authorId">Author</param>
@@ -208,7 +208,7 @@ public interface IConversationWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Changes a staff note.
+    /// Changes a staff note
     /// </summary>
     /// <param name="id">Conversation id</param>
     /// <param name="noteId">Note id</param>
@@ -224,7 +224,7 @@ public interface IConversationWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Removes a staff note.
+    /// Removes a staff note
     /// </summary>
     /// <param name="id">Conversation id</param>
     /// <param name="noteId">Note id</param>
@@ -234,7 +234,7 @@ public interface IConversationWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Replaces the labels.
+    /// Replaces the labels
     /// </summary>
     /// <param name="id">Conversation id</param>
     /// <param name="tagIds">Tags</param>
@@ -244,7 +244,7 @@ public interface IConversationWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Pins a message.
+    /// Pins a message
     /// </summary>
     /// <param name="id">Conversation id</param>
     /// <param name="messageId">Message id</param>
@@ -257,7 +257,7 @@ public interface IConversationWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Takes a pinned message down.
+    /// Takes a pinned message down
     /// </summary>
     /// <param name="id">Conversation id</param>
     /// <param name="messageId">Message id</param>
@@ -268,7 +268,7 @@ public interface IConversationWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Moves the delivery mark of a participant, never past the newest message.
+    /// Moves the delivery mark of a participant, never past the newest message
     /// </summary>
     /// <param name="id">Conversation id</param>
     /// <param name="participantId">Participant</param>
@@ -281,7 +281,7 @@ public interface IConversationWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Moves the read mark of a participant, never past the newest message.
+    /// Moves the read mark of a participant, never past the newest message
     /// </summary>
     /// <param name="id">Conversation id</param>
     /// <param name="participantId">Participant</param>
@@ -294,7 +294,7 @@ public interface IConversationWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Chooses how a conversation notifies a participant.
+    /// Chooses how a conversation notifies a participant
     /// </summary>
     /// <param name="id">Conversation id</param>
     /// <param name="participantId">Participant</param>

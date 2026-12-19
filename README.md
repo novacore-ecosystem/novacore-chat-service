@@ -50,3 +50,6 @@ dotnet ef migrations add <Name> \
 ## Deploy
 
 See [deploy/k8s/README.md](deploy/k8s/README.md).
+
+## Tasks
+Open and done work is tracked in `Tasks/README.md`.

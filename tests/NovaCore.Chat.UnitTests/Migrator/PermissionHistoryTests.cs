@@ -10,7 +10,8 @@ public class PermissionHistoryTests
     [Fact]
     public void The_history_matches_the_keys_declared_in_code()
     {
-        var files = PermissionHistoryLoader.Load(PermissionHistoryLoader.SeedsFolder);
+        var files = PermissionHistoryLoader.Load(
+            PermissionHistoryLoader.SeedsFolder);
         var catalog = PermissionCatalogFolder.Fold(files);
         var declared = typeof(ChatPermissions)
             .GetNestedTypes()
@@ -18,6 +19,8 @@ public class PermissionHistoryTests
             .Where(x => x.IsLiteral)
             .Select(x => (string)x.GetRawConstantValue()!);
 
-        Should.NotThrow(() => PermissionCatalogVerifier.Verify(catalog, declared));
+        Should.NotThrow(() => PermissionCatalogVerifier.Verify(
+            catalog,
+            declared));
     }
 }

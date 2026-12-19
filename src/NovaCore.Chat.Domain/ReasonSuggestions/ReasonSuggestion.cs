@@ -4,13 +4,13 @@ namespace NovaCore.Chat.Domain.ReasonSuggestions;
 
 public sealed class ReasonSuggestion : AggregateRoot<Guid>, IAuditable
 {
-    /// <summary>Stable key callers use.</summary>
-    public Code Code { get; private set; } = null!;
-    /// <summary>Whether customers are offered it.</summary>
+    /// <summary>Stable key callers use</summary>
+    public ReasonCode Code { get; private set; } = null!;
+    /// <summary>Whether customers are offered it</summary>
     public bool IsActive { get; private set; }
-    /// <summary>Order in lists.</summary>
+    /// <summary>Order in lists</summary>
     public int SortOrder { get; private set; }
-    /// <summary>Text per language.</summary>
+    /// <summary>Text per language</summary>
     public ICollection<ReasonSuggestionText> Texts { get; private set; } = [];
 
     private ReasonSuggestion()
@@ -18,13 +18,13 @@ public sealed class ReasonSuggestion : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Creates an active suggestion.
+    /// Creates an active suggestion
     /// </summary>
     /// <param name="code">Code</param>
     /// <param name="sortOrder">Order in lists</param>
     /// <returns>The suggestion</returns>
     public static ReasonSuggestion Create(
-        Code code,
+        ReasonCode code,
         int sortOrder = 0)
         => new()
         {
@@ -35,7 +35,7 @@ public sealed class ReasonSuggestion : AggregateRoot<Guid>, IAuditable
         };
 
     /// <summary>
-    /// Changes order and availability.
+    /// Changes order and availability
     /// </summary>
     /// <param name="sortOrder">Order in lists</param>
     /// <param name="isActive">Is active</param>
@@ -48,7 +48,7 @@ public sealed class ReasonSuggestion : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Sets the texts, dropping languages that are not given.
+    /// Sets the texts, dropping languages that are not given
     /// </summary>
     /// <param name="texts">Text per language</param>
     public void SetTexts(IReadOnlyDictionary<string, string> texts)

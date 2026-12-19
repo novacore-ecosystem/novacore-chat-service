@@ -2,8 +2,6 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
-using NovaCore.BuildingBlock.Vault;
-using NovaCore.BuildingBlock.Vault.Configuration;
 using NovaCore.Chat.Application.Common.Queues;
 using NovaCore.Chat.Infrastructure.Messaging;
 using NovaCore.Chat.Infrastructure.Tenancy;
@@ -12,16 +10,16 @@ using NovaCore.Chat.Persistence;
 namespace NovaCore.Chat.DbMigrator.Hosting;
 
 /// <summary>
-/// Composes configuration and services of the migrator.
+/// Composes configuration and services of the migrator
 /// </summary>
 public static class ConfigurationEngine
 {
     /// <summary>
-    /// Loads settings files, environment variables and Vault.
+    /// Loads settings files and environment variables; the migrator never reads Vault
     /// </summary>
     /// <param name="environmentName">Environment name</param>
     /// <returns>The configuration</returns>
-    public static async Task<IConfiguration> BuildConfigurationAsync(string environmentName)
+    public static IConfiguration BuildConfiguration(string environmentName)
     {
         var builder = new ConfigurationBuilder()
             .SetBasePath(AppContext.BaseDirectory)
@@ -33,7 +31,8 @@ public static class ConfigurationEngine
                 $"appsettings.{environmentName}.json",
                 optional: true,
                 reloadOnChange: false)
-            // Personal settings win over the shared files
+            .AddEnvironmentVariables()
+            // Personal secret files come after environment variables, so they always win
             .AddJsonFile(
                 "appsettings.secret.json",
                 optional: true,
@@ -41,23 +40,21 @@ public static class ConfigurationEngine
             .AddJsonFile(
                 $"appsettings.{environmentName}.secret.json",
                 optional: true,
-                reloadOnChange: false)
-            .AddEnvironmentVariables();
-        var vault = builder.Build().GetSection("Vault").Get<VaultOptions>() ?? new();
-        await builder.AddVaultSecretsAsync(vault);
-
+                reloadOnChange: false);
         return builder.Build();
     }
 
     /// <summary>
-    /// Registers what migration and seeding need.
+    /// Registers what migration and seeding need
     /// </summary>
     /// <param name="configuration">Configuration</param>
     /// <returns>The collection</returns>
     public static IServiceCollection BuildServices(IConfiguration configuration)
     {
         var services = new ServiceCollection();
-        services.AddLogging(logging => logging.AddConsole().SetMinimumLevel(LogLevel.Information));
+        services.AddLogging(logging => logging
+            .AddConsole()
+            .SetMinimumLevel(LogLevel.Information));
         services.AddSingleton(configuration);
         services.AddTenancy(configuration);
         services.AddPersistence(configuration);

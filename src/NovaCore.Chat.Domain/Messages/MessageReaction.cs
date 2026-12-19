@@ -4,11 +4,11 @@ namespace NovaCore.Chat.Domain.Messages;
 
 public sealed class MessageReaction : BaseEntity
 {
-    /// <summary>Message reacted to.</summary>
+    /// <summary>Message reacted to</summary>
     public Guid MessageId { get; private set; }
-    /// <summary>Person who reacted.</summary>
+    /// <summary>Person who reacted</summary>
     public Guid ParticipantId { get; private set; }
-    /// <summary>Reaction.</summary>
+    /// <summary>Reaction</summary>
     public ReactionType Type { get; private set; }
 
     private MessageReaction()
@@ -16,7 +16,7 @@ public sealed class MessageReaction : BaseEntity
     }
 
     /// <summary>
-    /// Creates a reaction.
+    /// Creates a reaction
     /// </summary>
     /// <param name="messageId">Message id</param>
     /// <param name="participantId">Participant id</param>
@@ -34,7 +34,7 @@ public sealed class MessageReaction : BaseEntity
         };
 
     /// <summary>
-    /// Changes the reaction.
+    /// Changes the reaction
     /// </summary>
     /// <param name="type">Type</param>
     internal void Change(ReactionType type) => Type = type;

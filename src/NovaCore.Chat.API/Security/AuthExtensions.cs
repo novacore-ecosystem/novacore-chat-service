@@ -6,14 +6,13 @@ using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 
 using NovaCore.Chat.Application.Abstractions.Security;
-using NovaCore.Chat.Infrastructure.Realtime;
 
 namespace NovaCore.Chat.API.Security;
 
 internal static class AuthExtensions
 {
     /// <summary>
-    /// Validates user and guest tokens; endpoints admit users only unless they ask for participants.
+    /// Validates user and guest tokens; endpoints admit users only unless they ask for participants
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -22,17 +21,26 @@ internal static class AuthExtensions
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        services.AddOptions<JwtSettings>()
+        services
+            .AddOptions<JwtSettings>()
             .Bind(configuration.GetSection(JwtSettings.Section))
-            .Validate(HasSigningSettings, "Jwt needs SecretKey of at least 32 characters, Issuer and Audience.")
+            .Validate(
+                HasSigningSettings,
+                "Jwt needs SecretKey of at least 32 characters, Issuer and Audience.")
             .ValidateOnStart();
-        services.AddOptions<GuestTokenSettings>()
+        services
+            .AddOptions<GuestTokenSettings>()
             .Bind(configuration.GetSection(GuestTokenSettings.Section))
-            .Validate(HasSigningSettings, "GuestToken needs SecretKey of at least 32 characters, Issuer, Audience and a positive Lifetime.")
-            .Validate<IOptions<JwtSettings>>(IsApartFromUserTokens, "GuestToken needs its own SecretKey and Audience, different from Jwt.")
+            .Validate(
+                HasSigningSettings,
+                "GuestToken needs SecretKey of at least 32 characters, Issuer, Audience and a positive Lifetime.")
+            .Validate<IOptions<JwtSettings>>(
+                IsApartFromUserTokens,
+                "GuestToken needs its own SecretKey and Audience, different from Jwt.")
             .ValidateOnStart();
 
-        services.AddAuthentication(AuthSchemes.Any)
+        services
+            .AddAuthentication(AuthSchemes.Any)
             .AddPolicyScheme(
                 AuthSchemes.Any,
                 AuthSchemes.Any,
@@ -52,27 +60,31 @@ internal static class AuthExtensions
     }
 
     /// <summary>
-    /// Lets the token of a request pick the scheme that validates it.
+    /// Lets the token of a request pick the scheme that validates it
     /// </summary>
     /// <param name="services">Services</param>
     private static void AddSchemeSelection(this IServiceCollection services)
     {
-        services.AddOptions<Microsoft.AspNetCore.Authentication.PolicySchemeOptions>(AuthSchemes.Any)
+        services
+            .AddOptions<Microsoft.AspNetCore.Authentication.PolicySchemeOptions>(AuthSchemes.Any)
             .Configure<IOptions<GuestTokenSettings>>((scheme, guest) => scheme.ForwardDefaultSelector = context =>
             {
-                var token = TokenSelector.ReadToken(context.Request, ChatHub.Path);
+                var token = TokenSelector.ReadToken(
+                    context.Request,
+                    ChatHub.Path);
 
                 return TokenSelector.SelectScheme(token, guest.Value.Audience);
             });
     }
 
     /// <summary>
-    /// Sets what user tokens must carry.
+    /// Sets what user tokens must carry
     /// </summary>
     /// <param name="services">Services</param>
     private static void AddUserTokens(this IServiceCollection services)
     {
-        services.AddOptions<JwtBearerOptions>(AuthSchemes.User)
+        services
+            .AddOptions<JwtBearerOptions>(AuthSchemes.User)
             .Configure<IOptions<JwtSettings>>((bearer, jwt) =>
             {
                 var settings = jwt.Value;
@@ -84,12 +96,13 @@ internal static class AuthExtensions
     }
 
     /// <summary>
-    /// Sets what guest tokens must carry.
+    /// Sets what guest tokens must carry
     /// </summary>
     /// <param name="services">Services</param>
     private static void AddGuestTokens(this IServiceCollection services)
     {
-        services.AddOptions<JwtBearerOptions>(AuthSchemes.Guest)
+        services
+            .AddOptions<JwtBearerOptions>(AuthSchemes.Guest)
             .Configure<IOptions<GuestTokenSettings>>((bearer, guest) =>
             {
                 var settings = guest.Value;
@@ -101,7 +114,7 @@ internal static class AuthExtensions
     }
 
     /// <summary>
-    /// Sets what a scheme accepts.
+    /// Sets what a scheme accepts
     /// </summary>
     /// <param name="bearer">Scheme options</param>
     /// <param name="secretKey">Signing key</param>
@@ -113,16 +126,20 @@ internal static class AuthExtensions
         string issuer,
         string audience)
     {
-        bearer.TokenValidationParameters.IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secretKey));
+        bearer.TokenValidationParameters.IssuerSigningKey = new SymmetricSecurityKey(
+            Encoding.UTF8.GetBytes(secretKey));
         bearer.TokenValidationParameters.ValidIssuer = issuer;
         bearer.TokenValidationParameters.ValidAudience = audience;
         bearer.TokenValidationParameters.ValidateIssuerSigningKey = true;
         bearer.TokenValidationParameters.ClockSkew = TimeSpan.Zero;
-        bearer.Events = new JwtBearerEvents { OnMessageReceived = ReadHubToken };
+        bearer.Events = new JwtBearerEvents
+        {
+            OnMessageReceived = ReadHubToken,
+        };
     }
 
     /// <summary>
-    /// Takes the token from the header or the live connection query.
+    /// Takes the token from the header or the live connection query
     /// </summary>
     /// <param name="context">Context</param>
     /// <returns>A completed task</returns>
@@ -134,7 +151,7 @@ internal static class AuthExtensions
     }
 
     /// <summary>
-    /// Keeps guests out of everything that does not name the participant policy.
+    /// Keeps guests out of everything that does not name the participant policy
     /// </summary>
     /// <param name="services">Service collection</param>
     private static void AddParticipantPolicies(this IServiceCollection services)
@@ -144,13 +161,16 @@ internal static class AuthExtensions
             .RequireAssertion(context => !context.User.HasClaim(x => x.Type == AuthSchemes.GuestClaim))
             .Build();
 
-        services.AddAuthorizationBuilder()
+        services
+            .AddAuthorizationBuilder()
             .SetDefaultPolicy(usersOnly)
-            .AddPolicy(ChatHub.PolicyName, policy => policy.RequireAuthenticatedUser());
+            .AddPolicy(
+                ChatHub.PolicyName,
+                policy => policy.RequireAuthenticatedUser());
     }
 
     /// <summary>
-    /// Whether the signing settings are complete.
+    /// Whether the signing settings are complete
     /// </summary>
     /// <param name="settings">Settings</param>
     /// <returns>True when complete</returns>
@@ -158,9 +178,8 @@ internal static class AuthExtensions
         => settings.SecretKey.Length >= 32
             && !string.IsNullOrWhiteSpace(settings.Issuer)
             && !string.IsNullOrWhiteSpace(settings.Audience);
-
     /// <summary>
-    /// Whether the signing settings are complete.
+    /// Whether the signing settings are complete
     /// </summary>
     /// <param name="settings">Settings</param>
     /// <returns>True when complete</returns>
@@ -171,7 +190,7 @@ internal static class AuthExtensions
             && settings.Lifetime > TimeSpan.Zero;
 
     /// <summary>
-    /// Whether guest tokens cannot be mistaken for user tokens.
+    /// Whether guest tokens cannot be mistaken for user tokens
     /// </summary>
     /// <param name="guest">Guest</param>
     /// <param name="user">User</param>

@@ -35,7 +35,6 @@ public sealed record ConversationSummaryDto(
             LastMessage = lastMessage,
         };
     }
-
     public static ConversationSummaryDto From(Conversation conversation)
         => new(
             conversation.Id,

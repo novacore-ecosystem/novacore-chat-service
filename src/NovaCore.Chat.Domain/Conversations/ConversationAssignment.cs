@@ -4,21 +4,21 @@ namespace NovaCore.Chat.Domain.Conversations;
 
 public sealed class ConversationAssignment : BaseEntity<Guid>
 {
-    /// <summary>Conversation concerned.</summary>
+    /// <summary>Conversation concerned</summary>
     public Guid ConversationId { get; private set; }
-    /// <summary>What was done.</summary>
+    /// <summary>What was done</summary>
     public AssignmentAction Action { get; private set; }
-    /// <summary>How it ended.</summary>
+    /// <summary>How it ended</summary>
     public AssignmentOutcome Outcome { get; private set; }
-    /// <summary>Who did it; empty when the system did.</summary>
+    /// <summary>Who did it; empty when the system did</summary>
     public Guid? ActorId { get; private set; }
-    /// <summary>Assignee before.</summary>
+    /// <summary>Assignee before</summary>
     public Guid? PreviousAssigneeId { get; private set; }
-    /// <summary>Assignee after, or the invited user.</summary>
+    /// <summary>Assignee after, or the invited user</summary>
     public Guid? NewAssigneeId { get; private set; }
-    /// <summary>Why.</summary>
+    /// <summary>Why</summary>
     public string Reason { get; private set; } = string.Empty;
-    /// <summary>When it happened.</summary>
+    /// <summary>When it happened</summary>
     public DateTime OccurredAt { get; private set; }
 
     private ConversationAssignment()
@@ -26,7 +26,7 @@ public sealed class ConversationAssignment : BaseEntity<Guid>
     }
 
     /// <summary>
-    /// Creates a history line.
+    /// Creates a history line
     /// </summary>
     /// <param name="conversationId">Conversation id</param>
     /// <param name="action">Action</param>

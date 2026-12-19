@@ -12,7 +12,7 @@ using NovaCore.Chat.Application.Abstractions.Tenancy;
 namespace NovaCore.Chat.API.Security;
 
 /// <summary>
-/// Signs guest tokens with a key and audience that only chat accepts.
+/// Signs guest tokens with a key and audience that only chat accepts
 /// </summary>
 public sealed class GuestTokenIssuer(
     IOptions<GuestTokenSettings> options,
@@ -24,14 +24,17 @@ public sealed class GuestTokenIssuer(
     {
         var settings = options.Value;
         var expiresAt = DateTime.UtcNow.Add(settings.Lifetime);
-        var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(settings.SecretKey));
+        var key = new SymmetricSecurityKey(
+            Encoding.UTF8.GetBytes(settings.SecretKey));
         var descriptor = new SecurityTokenDescriptor
         {
             Issuer = settings.Issuer,
             Audience = settings.Audience,
             Expires = expiresAt,
             Subject = new ClaimsIdentity(Claims(contactId, displayName)),
-            SigningCredentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256),
+            SigningCredentials = new SigningCredentials(
+                key,
+                SecurityAlgorithms.HmacSha256),
         };
         var token = new JsonWebTokenHandler().CreateToken(descriptor);
 
@@ -39,7 +42,7 @@ public sealed class GuestTokenIssuer(
     }
 
     /// <summary>
-    /// Lists what a guest token says about its holder.
+    /// Lists what a guest token says about its holder
     /// </summary>
     /// <param name="contactId">Contact id</param>
     /// <param name="displayName">Display name</param>
@@ -48,7 +51,9 @@ public sealed class GuestTokenIssuer(
         Guid contactId,
         string displayName)
     {
-        yield return new Claim(JwtRegisteredClaimNames.Sub, contactId.ToString());
+        yield return new Claim(
+            JwtRegisteredClaimNames.Sub,
+            contactId.ToString());
         yield return new Claim(JwtRegisteredClaimNames.Name, displayName);
         yield return new Claim(AuthSchemes.GuestClaim, "true");
         if (tenantContext.TenantId is { } tenantId)

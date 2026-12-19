@@ -9,7 +9,7 @@ namespace NovaCore.Chat.Infrastructure;
 public static class DependencyInjection
 {
     /// <summary>
-    /// Registers live connections, events and scheduled work.
+    /// Registers live connections, events and scheduled work
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -29,7 +29,7 @@ public static class DependencyInjection
     }
 
     /// <summary>
-    /// Reads the limits of the chat rules.
+    /// Reads the limits of the chat rules
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -38,7 +38,9 @@ public static class DependencyInjection
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        var policy = configuration.GetSection("Chat").Get<ChatPolicy>() ?? new();
+        var policy = configuration
+            .GetSection("Chat")
+            .Get<ChatPolicy>() ?? new();
         if (policy.RecallWindow <= TimeSpan.Zero || policy.TransferLifetime <= TimeSpan.Zero)
             throw new InvalidOperationException("Chat:RecallWindow and Chat:TransferLifetime must be positive.");
 

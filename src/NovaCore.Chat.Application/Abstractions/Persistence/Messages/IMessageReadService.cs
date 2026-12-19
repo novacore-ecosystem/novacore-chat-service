@@ -3,7 +3,7 @@ namespace NovaCore.Chat.Application.Abstractions.Persistence.Messages;
 public interface IMessageReadService
 {
     /// <summary>
-    /// Reads a message with its files, mentions and reactions.
+    /// Reads a message with its files, mentions and reactions
     /// </summary>
     /// <param name="id">Message id</param>
     /// <returns>The message, or null</returns>
@@ -12,7 +12,7 @@ public interface IMessageReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Lists messages of a conversation around a position, oldest first, without those the reader hid.
+    /// Lists messages of a conversation around a position, oldest first, without those the reader hid
     /// </summary>
     /// <param name="conversationId">Conversation id</param>
     /// <param name="readerId">Reader</param>
@@ -29,7 +29,7 @@ public interface IMessageReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Lists messages written or changed after a time, across the conversations of a participant.
+    /// Lists messages written or changed after a time, across the conversations of a participant
     /// </summary>
     /// <param name="participantId">Participant</param>
     /// <param name="since">Time</param>

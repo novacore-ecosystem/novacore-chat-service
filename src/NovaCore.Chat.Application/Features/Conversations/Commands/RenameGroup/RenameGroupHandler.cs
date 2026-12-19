@@ -10,7 +10,9 @@ public sealed class RenameGroupHandler(
         RenameGroupCommand request,
         CancellationToken ct = default)
     {
-        var conversation = await conversationReadService.FindAsync(request.Id, ct)
+        var conversation = await conversationReadService.FindAsync(
+            request.Id,
+            ct)
             ?? throw new NotFoundException(nameof(Conversation), request.Id);
         ConversationAccess.EnsureAllowed(
             conversation,

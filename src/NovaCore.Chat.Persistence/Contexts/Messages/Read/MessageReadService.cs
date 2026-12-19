@@ -1,5 +1,4 @@
 using NovaCore.Chat.Application.Abstractions.Persistence.Messages;
-using NovaCore.Chat.Persistence.Engine;
 
 namespace NovaCore.Chat.Persistence.Contexts.Messages.Read;
 
@@ -58,9 +57,11 @@ public sealed class MessageReadService(ChatDbContext context)
     {
         return await WithDetails(context.Messages)
             .Where(x => x.UpdatedAt > since)
-            .Where(x => context.Set<ConversationParticipant>().Any(p => p.ConversationId == x.ConversationId
-                && p.ParticipantId == participantId
-                && p.Status == ParticipantStatus.Active))
+            .Where(x => context
+                .Set<ConversationParticipant>()
+                .Any(p => p.ConversationId == x.ConversationId
+                    && p.ParticipantId == participantId
+                    && p.Status == ParticipantStatus.Active))
             .Where(x => !context.HiddenMessages.Any(h => h.MessageId == x.Id && h.ParticipantId == participantId))
             .OrderBy(x => x.UpdatedAt)
             .ThenBy(x => x.Id)
@@ -72,7 +73,7 @@ public sealed class MessageReadService(ChatDbContext context)
     }
 
     /// <summary>
-    /// Loads what a message is shown with.
+    /// Loads what a message is shown with
     /// </summary>
     /// <param name="query">Query of messages</param>
     /// <returns>The query</returns>

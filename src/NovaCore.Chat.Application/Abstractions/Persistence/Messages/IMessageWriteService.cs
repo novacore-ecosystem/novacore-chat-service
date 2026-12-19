@@ -3,7 +3,7 @@ namespace NovaCore.Chat.Application.Abstractions.Persistence.Messages;
 public interface IMessageWriteService
 {
     /// <summary>
-    /// Saves a message at the next position; a repeated client id returns the first one.
+    /// Saves a message at the next position; a repeated client id returns the first one
     /// </summary>
     /// <param name="conversationId">Conversation id</param>
     /// <param name="senderId">Sender</param>
@@ -18,7 +18,7 @@ public interface IMessageWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Saves a notice of the service at the next position.
+    /// Saves a notice of the service at the next position
     /// </summary>
     /// <param name="conversationId">Conversation id</param>
     /// <param name="actorId">Who caused it</param>
@@ -31,7 +31,7 @@ public interface IMessageWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Takes a message back.
+    /// Takes a message back
     /// </summary>
     /// <param name="id">Message id</param>
     /// <param name="senderId">Who asks</param>
@@ -43,7 +43,7 @@ public interface IMessageWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Sets the reaction of a person.
+    /// Sets the reaction of a person
     /// </summary>
     /// <param name="id">Message id</param>
     /// <param name="participantId">Person</param>
@@ -55,7 +55,7 @@ public interface IMessageWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Removes the reaction of a person.
+    /// Removes the reaction of a person
     /// </summary>
     /// <param name="id">Message id</param>
     /// <param name="participantId">Person</param>
@@ -65,7 +65,7 @@ public interface IMessageWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Hides a message from one person.
+    /// Hides a message from one person
     /// </summary>
     /// <param name="id">Message id</param>
     /// <param name="participantId">Person</param>

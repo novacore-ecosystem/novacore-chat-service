@@ -1,9 +1,7 @@
-using NovaCore.Chat.Application.Abstractions.Persistence.Configuration;
-
 namespace NovaCore.Chat.Application.Common.Queues;
 
 /// <summary>
-/// Creates the first support queue in the current database.
+/// Creates the first support queue in the current database
 /// </summary>
 /// <remarks>
 /// Any existing queue means the setup is in the hands of the staff.
@@ -19,7 +17,7 @@ public sealed class SupportQueueProvisioner(
         var queues = await setupReadService.ListQueuesAsync(ct);
         if (queues.Count > 0) return;
 
-        var code = Code.Create(_code);
+        var code = QueueCode.Create(_code);
         var queue = SupportQueue.Create(
             code,
             "General",

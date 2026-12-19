@@ -4,6 +4,17 @@ namespace NovaCore.Chat.API.Endpoints.Conversations;
 
 public sealed class AppointGroupDeputyEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Appoint Group Deputy API",
+        "",
+        "## User story",
+        "As the group owner, I make a member a deputy who helps manage the group.",
+        "",
+        "## Notes",
+        "- Requires an authenticated caller.",
+        "- Route values: `id`, `userId`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
         app.MapPut("/conversations/{id:guid}/deputies/{userId:guid}", async (
@@ -23,6 +34,7 @@ public sealed class AppointGroupDeputyEndpoint : ICarterModule
         .RequireAuthorization()
         .WithSummary("Chat_AppointGroupDeputy")
         .WithDisplayName("Appoint Group Deputy API")
+        .WithDescription(API_DESC.JoinToString("\n"))
         .Produces<ApiResponse<bool>>();
     }
 }

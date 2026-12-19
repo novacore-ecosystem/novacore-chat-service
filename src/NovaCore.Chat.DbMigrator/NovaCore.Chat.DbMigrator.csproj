@@ -23,7 +23,6 @@
 
   <ItemGroup>
     <PackageReference Include="NovaCore.BuildingBlock.Migration" />
-    <PackageReference Include="NovaCore.BuildingBlock.Vault" />
   </ItemGroup>
 
 </Project>

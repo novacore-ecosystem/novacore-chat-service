@@ -2,12 +2,12 @@ namespace NovaCore.Chat.Domain.Messages.Enums;
 
 public enum AttachmentType : byte
 {
-    /// <summary>Picture.</summary>
+    /// <summary>Picture</summary>
     Image = 1,
-    /// <summary>Any file.</summary>
+    /// <summary>Any file</summary>
     File = 2,
-    /// <summary>Video.</summary>
+    /// <summary>Video</summary>
     Video = 3,
-    /// <summary>Sound.</summary>
+    /// <summary>Sound</summary>
     Audio = 4,
 }

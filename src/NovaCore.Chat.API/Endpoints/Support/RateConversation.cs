@@ -1,5 +1,4 @@
 using NovaCore.Chat.Application.Features.Support.Commands.RateConversation;
-using NovaCore.Chat.Infrastructure.Realtime;
 
 namespace NovaCore.Chat.API.Endpoints.Support;
 
@@ -9,6 +8,18 @@ public sealed record RateConversationRequest(
 
 public sealed class RateConversationEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Rate Conversation API",
+        "",
+        "## User story",
+        "As a customer, I rate a finished support conversation.",
+        "",
+        "## Notes",
+        "- Requires an authenticated caller.",
+        "- Route values: `id`.",
+        "- `stars` is 1 to 5. Only the customer can rate (403 otherwise).",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
         app.MapPut("/support/conversations/{id:guid}/rating", async (
@@ -28,6 +39,7 @@ public sealed class RateConversationEndpoint : ICarterModule
         .RequireAuthorization(ChatHub.PolicyName)
         .WithSummary("Chat_RateConversation")
         .WithDisplayName("Rate Conversation API")
+        .WithDescription(API_DESC.JoinToString("\n"))
         .Produces<ApiResponse<bool>>();
     }
 }

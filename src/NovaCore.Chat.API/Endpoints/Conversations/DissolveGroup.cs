@@ -4,6 +4,17 @@ namespace NovaCore.Chat.API.Endpoints.Conversations;
 
 public sealed class DissolveGroupEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Dissolve Group API",
+        "",
+        "## User story",
+        "As the group owner, I dissolve a group.",
+        "",
+        "## Notes",
+        "- Requires an authenticated caller.",
+        "- Route values: `id`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
         app.MapDelete("/conversations/{id:guid}", async (
@@ -19,6 +30,7 @@ public sealed class DissolveGroupEndpoint : ICarterModule
         .RequireAuthorization()
         .WithSummary("Chat_DissolveGroup")
         .WithDisplayName("Dissolve Group API")
+        .WithDescription(API_DESC.JoinToString("\n"))
         .Produces<ApiResponse<bool>>();
     }
 }

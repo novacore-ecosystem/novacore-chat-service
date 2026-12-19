@@ -8,7 +8,8 @@ public sealed class HiddenMessageConfig : IEntityTypeConfiguration<HiddenMessage
 
         builder.HasKey(x => new { x.MessageId, x.ParticipantId });
 
-        builder.HasOne<Message>()
+        builder
+            .HasOne<Message>()
             .WithMany()
             .HasForeignKey(x => x.MessageId)
             .OnDelete(DeleteBehavior.Cascade);

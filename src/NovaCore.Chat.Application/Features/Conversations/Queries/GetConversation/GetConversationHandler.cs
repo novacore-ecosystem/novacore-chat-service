@@ -8,7 +8,9 @@ public sealed class GetConversationHandler(
         GetConversationQuery request,
         CancellationToken ct = default)
     {
-        var conversation = await conversationReadService.FindAsync(request.Id, ct)
+        var conversation = await conversationReadService.FindAsync(
+            request.Id,
+            ct)
             ?? throw new NotFoundException(nameof(Conversation), request.Id);
         ConversationAccess.EnsureCanRead(conversation, actor);
 

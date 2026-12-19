@@ -14,12 +14,15 @@ public sealed class SendMessageHandler(
         SendMessageCommand request,
         CancellationToken ct = default)
     {
-        var conversation = await conversationReadService.FindAsync(request.ConversationId, ct)
+        var conversation = await conversationReadService.FindAsync(
+            request.ConversationId,
+            ct)
             ?? throw new NotFoundException(nameof(Conversation), request.ConversationId);
         ConversationAccess.EnsureMember(conversation, actor);
 
         var draft = request.Draft;
-        var namesOutsider = draft.Mentions?.Any(x => x.ParticipantId is not null && conversation.FindActive(x.ParticipantId.Value) is null);
+        var namesOutsider = draft.Mentions?.Any(x => x.ParticipantId is not null && conversation.FindActive(
+            x.ParticipantId.Value) is null);
         if (namesOutsider == true)
             throw new BadRequestException("Only members of the conversation can be mentioned.");
 
@@ -29,7 +32,9 @@ public sealed class SendMessageHandler(
                 draft,
                 ct);
 
-        var senderType = actor.Kind == ParticipantKind.Guest ? SenderType.Guest : SenderType.User;
+        var senderType = actor.Kind == ParticipantKind.Guest
+            ? SenderType.Guest
+            : SenderType.User;
         var sent = await messageWriteService.SendAsync(
             request.ConversationId,
             actor.Id,
@@ -66,7 +71,7 @@ public sealed class SendMessageHandler(
     }
 
     /// <summary>
-    /// Stops answers to other conversations and copies of messages the sender cannot read.
+    /// Stops answers to other conversations and copies of messages the sender cannot read
     /// </summary>
     /// <param name="conversationId">Conversation written to</param>
     /// <param name="draft">What is sent</param>
@@ -78,10 +83,15 @@ public sealed class SendMessageHandler(
         var referencedId = draft.ReferenceMessageId!.Value;
         var referenced = await messageReadService.FindAsync(referencedId, ct)
             ?? throw new NotFoundException(nameof(Message), referencedId);
-        var source = await conversationReadService.FindAsync(referenced.ConversationId, ct);
+        var source = await conversationReadService.FindAsync(
+            referenced.ConversationId,
+            ct);
         var isReadable = source?.FindActive(actor.Id) is not null;
         var isStray = draft.ReferenceType == ReferenceType.Reply && referenced.ConversationId != conversationId;
-        if (!isReadable || isStray || referenced.Status != MessageStatus.Active)
+        var isInvalidReference = !isReadable
+            || isStray
+            || referenced.Status != MessageStatus.Active;
+        if (isInvalidReference)
             throw new NotFoundException(nameof(Message), referencedId);
     }
 }

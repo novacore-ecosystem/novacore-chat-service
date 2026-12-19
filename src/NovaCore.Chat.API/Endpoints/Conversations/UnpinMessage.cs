@@ -4,6 +4,17 @@ namespace NovaCore.Chat.API.Endpoints.Conversations;
 
 public sealed class UnpinMessageEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Unpin Message API",
+        "",
+        "## User story",
+        "As a member, I unpin a message.",
+        "",
+        "## Notes",
+        "- Requires an authenticated caller.",
+        "- Route values: `id`, `messageId`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
         app.MapDelete("/conversations/{id:guid}/pins/{messageId:guid}", async (
@@ -20,6 +31,7 @@ public sealed class UnpinMessageEndpoint : ICarterModule
         .RequireAuthorization()
         .WithSummary("Chat_UnpinMessage")
         .WithDisplayName("Unpin Message API")
+        .WithDescription(API_DESC.JoinToString("\n"))
         .Produces<ApiResponse<bool>>();
     }
 }

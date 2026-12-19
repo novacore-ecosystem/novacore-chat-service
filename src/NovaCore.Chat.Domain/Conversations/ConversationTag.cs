@@ -2,9 +2,9 @@ namespace NovaCore.Chat.Domain.Conversations;
 
 public sealed class ConversationTag : BaseEntity
 {
-    /// <summary>Labelled conversation.</summary>
+    /// <summary>Labelled conversation</summary>
     public Guid ConversationId { get; private set; }
-    /// <summary>Label.</summary>
+    /// <summary>Label</summary>
     public Guid TagId { get; private set; }
 
     private ConversationTag()
@@ -12,7 +12,7 @@ public sealed class ConversationTag : BaseEntity
     }
 
     /// <summary>
-    /// Puts a label on a conversation.
+    /// Puts a label on a conversation
     /// </summary>
     /// <param name="conversationId">Conversation id</param>
     /// <param name="tagId">Tag id</param>

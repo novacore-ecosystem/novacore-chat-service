@@ -8,8 +8,8 @@ using NovaCore.Chat.DbMigrator.Hosting;
 using NovaCore.Chat.Infrastructure.Tenancy;
 using NovaCore.Chat.Persistence.Engine;
 
-var environmentName = Environment.GetEnvironmentVariable("DOTNET_ENVIRONMENT") ?? "Production";
-var configuration = await ConfigurationEngine.BuildConfigurationAsync(environmentName);
+var environmentName = Environment.GetEnvironmentVariable("DOTNET_ENVIRONMENT") ?? "Development";
+var configuration = ConfigurationEngine.BuildConfiguration(environmentName);
 var services = ConfigurationEngine.BuildServices(configuration);
 services.AddMigration(
     new ConfigurationMigrationSettings(configuration),
@@ -24,7 +24,10 @@ services.AddMigration(
                 tenantId,
                 async (scope, token) =>
                 {
-                    await scope.GetRequiredService<ChatDbContext>().Database.MigrateAsync(token);
+                    await scope
+                        .GetRequiredService<ChatDbContext>()
+                        .Database
+                        .MigrateAsync(token);
 
                     var queueProvisioner = scope.GetRequiredService<ISupportQueueProvisioner>();
                     await queueProvisioner.EnsureDefaultAsync(token);
@@ -36,7 +39,8 @@ services.AddMigration(
 
 await using var provider = services.BuildServiceProvider();
 var logger = provider.GetRequiredService<ILogger<Program>>();
-logger.LogInformation("Chat.DbMigrator starting (environment: {Environment})", environmentName);
+logger.LogInformation("Chat.DbMigrator starting (environment: {Environment})",
+    environmentName);
 
 if (!await provider.RunMigrationsAsync())
 {

@@ -3,7 +3,7 @@ using NovaCore.Chat.Application.Abstractions.Persistence.Configuration;
 using NovaCore.Chat.Application.Common.Queues;
 using NovaCore.Chat.Application.Features.Setup.Commands.CreateQueue;
 using NovaCore.Chat.Domain.Queues;
-using NovaCore.Chat.Domain.ValueObjects;
+using NovaCore.Chat.Domain.Queues.ValueObjects;
 
 namespace NovaCore.Chat.UnitTests.Application;
 
@@ -25,7 +25,11 @@ public class SupportSetupTests
 
         await Should.ThrowAsync<ConflictException>(() => handler.Handle(command));
 
-        await _writes.DidNotReceive().AddQueueAsync(Arg.Any<SupportQueue>(), Arg.Any<CancellationToken>());
+        await _writes
+            .DidNotReceive()
+            .AddQueueAsync(
+                Arg.Any<SupportQueue>(),
+                Arg.Any<CancellationToken>());
     }
 
     [Fact]
@@ -36,8 +40,16 @@ public class SupportSetupTests
 
         await provisioner.EnsureDefaultAsync();
 
-        await _writes.Received(1).AddQueueAsync(Arg.Any<SupportQueue>(), Arg.Any<CancellationToken>());
-        await _writes.Received(1).MakeDefaultQueueAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>());
+        await _writes
+            .Received(1)
+            .AddQueueAsync(
+                Arg.Any<SupportQueue>(),
+                Arg.Any<CancellationToken>());
+        await _writes
+            .Received(1)
+            .MakeDefaultQueueAsync(
+                Arg.Any<Guid>(),
+                Arg.Any<CancellationToken>());
     }
 
     [Fact]
@@ -48,7 +60,11 @@ public class SupportSetupTests
 
         await provisioner.EnsureDefaultAsync();
 
-        await _writes.DidNotReceive().AddQueueAsync(Arg.Any<SupportQueue>(), Arg.Any<CancellationToken>());
+        await _writes
+            .DidNotReceive()
+            .AddQueueAsync(
+                Arg.Any<SupportQueue>(),
+                Arg.Any<CancellationToken>());
     }
 
     private void GivenQueues(params SupportQueue[] queues)
@@ -56,7 +72,7 @@ public class SupportSetupTests
 
     private static SupportQueue CreateQueue(string code)
         => SupportQueue.Create(
-            Code.Create(code),
+            QueueCode.Create(code),
             code,
             description: null);
 }

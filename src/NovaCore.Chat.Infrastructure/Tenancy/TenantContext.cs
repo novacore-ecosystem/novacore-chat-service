@@ -6,7 +6,7 @@ using NovaCore.Chat.Application.Abstractions.Tenancy;
 namespace NovaCore.Chat.Infrastructure.Tenancy;
 
 /// <summary>
-/// Exposes the current tenant to the use cases.
+/// Exposes the current tenant to the use cases
 /// </summary>
 public sealed class TenantContext(
     ICurrentTenant currentTenant,

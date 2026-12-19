@@ -6,6 +6,17 @@ public sealed record TransferGroupOwnershipRequest(Guid UserId);
 
 public sealed class TransferGroupOwnershipEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Transfer Group Ownership API",
+        "",
+        "## User story",
+        "As the group owner, I hand ownership to another member.",
+        "",
+        "## Notes",
+        "- Requires an authenticated caller.",
+        "- Route values: `id`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
         app.MapPut("/conversations/{id:guid}/owner", async (
@@ -14,7 +25,9 @@ public sealed class TransferGroupOwnershipEndpoint : ICarterModule
             [FromServices] ISender sender,
             CancellationToken ct = default) =>
         {
-            var command = new TransferGroupOwnershipCommand(id, request.UserId);
+            var command = new TransferGroupOwnershipCommand(
+                id,
+                request.UserId);
             await sender.Send(command, ct);
             return ApiResponse<bool>.Ok(true);
         })
@@ -22,6 +35,7 @@ public sealed class TransferGroupOwnershipEndpoint : ICarterModule
         .RequireAuthorization()
         .WithSummary("Chat_TransferGroupOwnership")
         .WithDisplayName("Transfer Group Ownership API")
+        .WithDescription(API_DESC.JoinToString("\n"))
         .Produces<ApiResponse<bool>>();
     }
 }

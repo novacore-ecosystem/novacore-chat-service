@@ -4,29 +4,29 @@ namespace NovaCore.Chat.Domain.Conversations;
 
 public sealed class ConversationParticipant : BaseEntity, IAuditable
 {
-    /// <summary>Conversation the person is in.</summary>
+    /// <summary>Conversation the person is in</summary>
     public Guid ConversationId { get; private set; }
-    /// <summary>User id, or the contact id of a guest.</summary>
+    /// <summary>User id, or the contact id of a guest</summary>
     public Guid ParticipantId { get; private set; }
-    /// <summary>Whether the person is a user or a guest.</summary>
+    /// <summary>Whether the person is a user or a guest</summary>
     public ParticipantKind Kind { get; private set; }
-    /// <summary>Role in the conversation.</summary>
+    /// <summary>Role in the conversation</summary>
     public ParticipantRole Role { get; private set; }
-    /// <summary>Whether the person is still there.</summary>
+    /// <summary>Whether the person is still there</summary>
     public ParticipantStatus Status { get; private set; }
-    /// <summary>When the person joined.</summary>
+    /// <summary>When the person joined</summary>
     public DateTime JoinedAt { get; private set; }
-    /// <summary>When the person left.</summary>
+    /// <summary>When the person left</summary>
     public DateTime? LeftAt { get; private set; }
-    /// <summary>Newest message that reached a device of the person.</summary>
+    /// <summary>Newest message that reached a device of the person</summary>
     public long LastDeliveredSequence { get; private set; }
-    /// <summary>Newest message the person read.</summary>
+    /// <summary>Newest message the person read</summary>
     public long LastReadSequence { get; private set; }
-    /// <summary>Which messages notify the person.</summary>
+    /// <summary>Which messages notify the person</summary>
     public NotificationMode NotificationMode { get; private set; }
-    /// <summary>Silent until this time.</summary>
+    /// <summary>Silent until this time</summary>
     public DateTime? MutedUntil { get; private set; }
-    /// <summary>Whether the person is in the conversation now.</summary>
+    /// <summary>Whether the person is in the conversation now</summary>
     public bool IsActive => Status == ParticipantStatus.Active;
 
     private ConversationParticipant()
@@ -34,7 +34,7 @@ public sealed class ConversationParticipant : BaseEntity, IAuditable
     }
 
     /// <summary>
-    /// Moves the delivery mark forward.
+    /// Moves the delivery mark forward
     /// </summary>
     /// <param name="sequence">Message number</param>
     /// <returns>True when the mark moved</returns>
@@ -49,7 +49,7 @@ public sealed class ConversationParticipant : BaseEntity, IAuditable
     }
 
     /// <summary>
-    /// Moves the read mark forward; what is read was also delivered.
+    /// Moves the read mark forward; what is read was also delivered
     /// </summary>
     /// <param name="sequence">Message number</param>
     /// <returns>True when the mark moved</returns>
@@ -65,7 +65,7 @@ public sealed class ConversationParticipant : BaseEntity, IAuditable
     }
 
     /// <summary>
-    /// Chooses how the conversation notifies the person.
+    /// Chooses how the conversation notifies the person
     /// </summary>
     /// <param name="mode">Mode</param>
     /// <param name="mutedUntil">Silent until</param>
@@ -78,7 +78,7 @@ public sealed class ConversationParticipant : BaseEntity, IAuditable
     }
 
     /// <summary>
-    /// Creates an active membership.
+    /// Creates an active membership
     /// </summary>
     /// <param name="conversationId">Conversation id</param>
     /// <param name="participantId">Participant id</param>
@@ -102,7 +102,7 @@ public sealed class ConversationParticipant : BaseEntity, IAuditable
         };
 
     /// <summary>
-    /// Brings a former participant back.
+    /// Brings a former participant back
     /// </summary>
     internal void Rejoin()
     {
@@ -115,13 +115,13 @@ public sealed class ConversationParticipant : BaseEntity, IAuditable
     }
 
     /// <summary>
-    /// Changes the role.
+    /// Changes the role
     /// </summary>
     /// <param name="role">Role</param>
     internal void ChangeRole(ParticipantRole role) => Role = role;
 
     /// <summary>
-    /// Ends the membership.
+    /// Ends the membership
     /// </summary>
     /// <param name="status">Status</param>
     internal void End(ParticipantStatus status)

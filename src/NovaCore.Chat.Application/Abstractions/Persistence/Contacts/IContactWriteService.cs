@@ -5,7 +5,7 @@ namespace NovaCore.Chat.Application.Abstractions.Persistence.Contacts;
 public interface IContactWriteService
 {
     /// <summary>
-    /// Saves a new contact.
+    /// Saves a new contact
     /// </summary>
     /// <param name="contact">Contact</param>
     Task AddAsync(
@@ -13,7 +13,7 @@ public interface IContactWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Changes how a contact is called and reached.
+    /// Changes how a contact is called and reached
     /// </summary>
     /// <param name="id">Contact id</param>
     /// <param name="displayName">Name</param>

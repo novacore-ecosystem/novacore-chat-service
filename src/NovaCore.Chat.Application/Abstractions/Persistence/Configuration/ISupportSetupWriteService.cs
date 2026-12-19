@@ -3,7 +3,7 @@ namespace NovaCore.Chat.Application.Abstractions.Persistence.Configuration;
 public interface ISupportSetupWriteService
 {
     /// <summary>
-    /// Saves a new queue.
+    /// Saves a new queue
     /// </summary>
     /// <param name="queue">Queue</param>
     Task AddQueueAsync(
@@ -11,7 +11,7 @@ public interface ISupportSetupWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Changes a queue.
+    /// Changes a queue
     /// </summary>
     /// <param name="id">Queue id</param>
     /// <param name="name">Name</param>
@@ -27,7 +27,7 @@ public interface ISupportSetupWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Moves the default mark to a queue.
+    /// Moves the default mark to a queue
     /// </summary>
     /// <param name="id">Queue id</param>
     Task MakeDefaultQueueAsync(
@@ -35,7 +35,7 @@ public interface ISupportSetupWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Saves a new label.
+    /// Saves a new label
     /// </summary>
     /// <param name="tag">Label</param>
     Task AddTagAsync(
@@ -43,7 +43,7 @@ public interface ISupportSetupWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Changes a label.
+    /// Changes a label
     /// </summary>
     /// <param name="id">Label id</param>
     /// <param name="name">Name</param>
@@ -59,7 +59,7 @@ public interface ISupportSetupWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Saves a new reason suggestion.
+    /// Saves a new reason suggestion
     /// </summary>
     /// <param name="suggestion">Suggestion</param>
     Task AddReasonSuggestionAsync(
@@ -67,7 +67,7 @@ public interface ISupportSetupWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Changes a reason suggestion.
+    /// Changes a reason suggestion
     /// </summary>
     /// <param name="id">Suggestion id</param>
     /// <param name="sortOrder">Order in lists</param>

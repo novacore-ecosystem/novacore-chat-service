@@ -1,5 +1,4 @@
 using NovaCore.Chat.Application.Features.Conversations.Commands.MarkRead;
-using NovaCore.Chat.Infrastructure.Realtime;
 
 namespace NovaCore.Chat.API.Endpoints.Conversations;
 
@@ -7,6 +6,18 @@ public sealed record MarkReadRequest(long Sequence);
 
 public sealed class MarkReadEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Mark Read API",
+        "",
+        "## User story",
+        "As a member, I mark messages as read up to a sequence.",
+        "",
+        "## Notes",
+        "- Requires an authenticated caller.",
+        "- Route values: `id`.",
+        "- `sequence` is the highest message sequence read.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
         app.MapPut("/conversations/{id:guid}/read", async (
@@ -23,6 +34,7 @@ public sealed class MarkReadEndpoint : ICarterModule
         .RequireAuthorization(ChatHub.PolicyName)
         .WithSummary("Chat_MarkRead")
         .WithDisplayName("Mark Read API")
+        .WithDescription(API_DESC.JoinToString("\n"))
         .Produces<ApiResponse<bool>>();
     }
 }

@@ -4,6 +4,17 @@ namespace NovaCore.Chat.API.Endpoints.Conversations;
 
 public sealed class LeaveGroupEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Leave Group API",
+        "",
+        "## User story",
+        "As a member, I leave a group.",
+        "",
+        "## Notes",
+        "- Requires an authenticated caller.",
+        "- Route values: `id`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
         app.MapPost("/conversations/{id:guid}/leave", async (
@@ -19,6 +30,7 @@ public sealed class LeaveGroupEndpoint : ICarterModule
         .RequireAuthorization()
         .WithSummary("Chat_LeaveGroup")
         .WithDisplayName("Leave Group API")
+        .WithDescription(API_DESC.JoinToString("\n"))
         .Produces<ApiResponse<bool>>();
     }
 }
