@@ -16,7 +16,7 @@ public sealed class CreateReasonSuggestionEndpoint : ICarterModule
         "As a support administrator, I add a suggested reason customers can pick when asking for help.",
         "",
         "## Notes",
-        "- Requires permission `chat-setup:manage`.",
+        "- Requires permission `chat-service:setups:manage`.",
         "- `texts` is keyed by language code. `code` is unique (409 when used).",
     ];
 

@@ -12,7 +12,7 @@ public sealed class SearchSupportConversationsEndpoint : ICarterModule
         "As a support agent or supervisor, I search support conversations.",
         "",
         "## Notes",
-        "- Requires permission `chat-support:view` or `chat-support:serve`.",
+        "- Requires permission `chat-service:supports:view` or `chat-service:supports:serve`.",
         "- Filter by `text`, `status`, `queueId`, `assigneeId`, `contactId` and `tagId`. `page` starts at 1.",
         "",
         "## Values",

@@ -25,7 +25,7 @@ Multi-tenancy is off by default: everything lives in the host database.
 |---|---|---|
 | User | Access token of the identity service | Direct and group chat; support as a customer, or as staff with permissions |
 | Guest | From `POST /guest-sessions`, valid 7 days, accepted by this service only | Own support conversations |
-| Service | Access token with `chat-system-message:send` | Notices into conversations |
+| Service | Access token with `chat-service:system-messages:send` | Notices into conversations |
 
 ## Routes
 

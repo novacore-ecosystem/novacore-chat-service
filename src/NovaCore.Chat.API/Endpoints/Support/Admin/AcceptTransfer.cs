@@ -11,7 +11,7 @@ public sealed class AcceptTransferEndpoint : ICarterModule
         "As a support agent, I accept a conversation another agent transferred to me.",
         "",
         "## Notes",
-        "- Requires permission `chat-support:serve`.",
+        "- Requires permission `chat-service:supports:serve`.",
         "- Route values: `id`, `transferId`.",
     ];
 

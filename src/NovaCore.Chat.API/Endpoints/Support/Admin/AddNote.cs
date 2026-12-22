@@ -15,7 +15,7 @@ public sealed class AddNoteEndpoint : ICarterModule
         "As a support agent, I add an internal note to a conversation.",
         "",
         "## Notes",
-        "- Requires permission `chat-support:serve`.",
+        "- Requires permission `chat-service:supports:serve`.",
         "- Route values: `id`.",
         "- Notes are visible to agents only. `isPinned` keeps the note on top.",
     ];

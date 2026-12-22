@@ -17,7 +17,7 @@ public sealed class CreateTagEndpoint : ICarterModule
         "As a support administrator, I create a label for support conversations.",
         "",
         "## Notes",
-        "- Requires permission `chat-setup:manage`.",
+        "- Requires permission `chat-service:setups:manage`.",
         "- `code` is unique (409 when used). `color` is a display color.",
     ];
 

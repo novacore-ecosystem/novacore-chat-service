@@ -16,7 +16,7 @@ public sealed class UpdateContactEndpoint : ICarterModule
         "As a support agent, I correct a contact's name, email or phone.",
         "",
         "## Notes",
-        "- Requires permission `chat-contact:manage`.",
+        "- Requires permission `chat-service:contacts:manage`.",
         "- Route values: `id`.",
     ];
 

@@ -11,7 +11,7 @@ public sealed class GetContactEndpoint : ICarterModule
         "As a support agent, I read a customer contact.",
         "",
         "## Notes",
-        "- Requires permission `chat-contact:view`.",
+        "- Requires permission `chat-service:contacts:view`.",
         "- Route values: `id`.",
     ];
 

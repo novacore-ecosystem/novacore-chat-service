@@ -11,7 +11,7 @@ public sealed class ListTagsEndpoint : ICarterModule
         "As a support administrator or agent, I list the labels.",
         "",
         "## Notes",
-        "- Requires permission `chat-setup:view` or `chat-support:serve`.",
+        "- Requires permission `chat-service:setups:view` or `chat-service:supports:serve`.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

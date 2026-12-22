@@ -15,7 +15,7 @@ public sealed class UpdateNoteEndpoint : ICarterModule
         "As a support agent, I edit an internal note.",
         "",
         "## Notes",
-        "- Requires permission `chat-support:serve`.",
+        "- Requires permission `chat-service:supports:serve`.",
         "- Route values: `id`, `noteId`.",
     ];
 

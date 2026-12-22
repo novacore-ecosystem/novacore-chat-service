@@ -11,7 +11,7 @@ public sealed class RemoveNoteEndpoint : ICarterModule
         "As a support agent, I delete an internal note.",
         "",
         "## Notes",
-        "- Requires permission `chat-support:serve`.",
+        "- Requires permission `chat-service:supports:serve`.",
         "- Route values: `id`, `noteId`.",
     ];
 
