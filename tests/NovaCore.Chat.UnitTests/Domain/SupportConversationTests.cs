@@ -24,6 +24,22 @@ public class SupportConversationTests
     }
 
     [Fact]
+    public void A_bot_note_keeps_its_label_and_has_no_author_id()
+    {
+        var conversation = CreateAccepted();
+
+        var note = conversation.AddNote(
+            null,
+            "CHATBOT",
+            "[2026/12/24 10:00] CHATBOT: stock is 15",
+            false);
+
+        note.AuthorId.ShouldBeNull();
+        note.AuthorName.ShouldBe("CHATBOT");
+        conversation.Type.ShouldBe(ConversationType.Support);
+    }
+
+    [Fact]
     public void An_invitation_does_not_move_ownership()
     {
         var conversation = CreateAccepted();
