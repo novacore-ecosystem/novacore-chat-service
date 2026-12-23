@@ -15,9 +15,14 @@ public sealed class AddNoteHandler(
         if (conversation?.Type != ConversationType.Support)
             throw new NotFoundException(nameof(Conversation), request.Id);
 
+        var authorName = string.IsNullOrWhiteSpace(request.AuthorName)
+            ? actor.Name
+            : request.AuthorName.Trim();
+
         var noteId = await conversationWriteService.AddNoteAsync(
             request.Id,
             actor.Id,
+            authorName,
             request.Content,
             request.IsPinned,
             ct);

@@ -16,6 +16,11 @@ public sealed class ConversationNoteConfig : IEntityTypeConfiguration<Conversati
             .Property(x => x.Content)
             .HasMaxLength(ConversationNote.MaxContentLength);
 
+        builder
+            .Property(x => x.AuthorName)
+            .HasMaxLength(ConversationNote.MaxAuthorNameLength)
+            .HasDefaultValue(string.Empty);
+
         builder.HasIndex(x => x.ConversationId);
 
         builder.ConfigureCommonFields();

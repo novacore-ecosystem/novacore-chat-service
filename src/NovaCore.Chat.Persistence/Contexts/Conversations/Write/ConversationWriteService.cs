@@ -231,7 +231,8 @@ public sealed class ConversationWriteService(
 
     public async Task<Guid> AddNoteAsync(
         Guid id,
-        Guid authorId,
+        Guid? authorId,
+        string authorName,
         string content,
         bool isPinned,
         CancellationToken ct = default)
@@ -242,6 +243,7 @@ public sealed class ConversationWriteService(
             IncludeNotes,
             x => noteId = x.AddNote(
                 authorId,
+                authorName,
                 content,
                 isPinned).Id,
             ct);

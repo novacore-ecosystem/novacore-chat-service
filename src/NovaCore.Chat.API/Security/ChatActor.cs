@@ -22,6 +22,10 @@ public sealed class ChatActor(
         ? ParticipantKind.Guest
         : ParticipantKind.User;
 
+    public string Name => User?.FindFirst(ClaimTypes.Name)?.Value
+        ?? User?.FindFirst("name")?.Value
+        ?? "Staff";
+
     private ClaimsPrincipal? User => httpContextAccessor.HttpContext?.User;
 
     public bool Has(

@@ -551,18 +551,21 @@ public sealed class Conversation : AggregateRoot<Guid>, IAuditable
     /// <summary>
     /// Adds a note
     /// </summary>
-    /// <param name="authorId">Author</param>
+    /// <param name="authorId">Author; none for a bot</param>
+    /// <param name="authorName">Author name</param>
     /// <param name="content">Text</param>
     /// <param name="isPinned">Is pinned</param>
     /// <returns>The note</returns>
     public ConversationNote AddNote(
-        Guid authorId,
+        Guid? authorId,
+        string authorName,
         string content,
         bool isPinned)
     {
         var note = ConversationNote.Create(
             Id,
             authorId,
+            authorName,
             content,
             isPinned);
         Notes.Add(note);

@@ -196,13 +196,15 @@ public interface IConversationWriteService
     /// Adds a staff note
     /// </summary>
     /// <param name="id">Conversation id</param>
-    /// <param name="authorId">Author</param>
+    /// <param name="authorId">Author; none for a bot</param>
+    /// <param name="authorName">Author name</param>
     /// <param name="content">Text</param>
     /// <param name="isPinned">Is pinned</param>
     /// <returns>Id of the note</returns>
     Task<Guid> AddNoteAsync(
         Guid id,
-        Guid authorId,
+        Guid? authorId,
+        string authorName,
         string content,
         bool isPinned,
         CancellationToken ct = default);

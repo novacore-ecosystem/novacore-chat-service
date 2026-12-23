@@ -2,7 +2,8 @@ namespace NovaCore.Chat.Application.Common.Dtos;
 
 public sealed record NoteDto(
     Guid Id,
-    Guid AuthorId,
+    Guid? AuthorId,
+    string AuthorName,
     Guid? EditorId,
     string Content,
     bool IsPinned,
@@ -13,6 +14,7 @@ public sealed record NoteDto(
         => new(
             note.Id,
             note.AuthorId,
+            note.AuthorName,
             note.EditorId,
             note.Content,
             note.IsPinned,
