@@ -1,5 +1,7 @@
 using Microsoft.Extensions.Logging;
 
+using NovaCore.Chat.Infrastructure.ExternalApis.Zalo.Utilities;
+
 namespace NovaCore.Chat.Infrastructure.ExternalApis.Zalo.Interceptors;
 
 /// <summary>
@@ -17,6 +19,7 @@ public sealed class ZaloRawLogHandler(ILogger<ZaloRawLogHandler> logger) : Deleg
         var body = request.Content is null
             ? string.Empty
             : await request.Content.ReadAsStringAsync(ct);
+        body = ZaloLogRedactor.Redact(body);
         logger.LogInformation("Zalo request {Method} {Url}. Body: {Body}",
             request.Method,
             request.RequestUri,
@@ -24,6 +27,7 @@ public sealed class ZaloRawLogHandler(ILogger<ZaloRawLogHandler> logger) : Deleg
 
         var response = await base.SendAsync(request, ct);
         var answer = await response.Content.ReadAsStringAsync(ct);
+        answer = ZaloLogRedactor.Redact(answer);
         logger.LogInformation("Zalo answer to {Url}. Status: {Status}. Body: {Body}",
             request.RequestUri,
             (int)response.StatusCode,

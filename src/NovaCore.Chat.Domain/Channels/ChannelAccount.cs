@@ -158,21 +158,5 @@ public sealed class ChannelAccount : AggregateRoot<Guid>, IAuditable
     /// Marks the tokens as unusable until the tenant authorizes the app again
     /// </summary>
     public void RequireReauthorization() => NeedsReauthorization = true;
-
-    /// <summary>
-    /// Tells whether the access token should be renewed now
-    /// </summary>
-    /// <param name="now">Current time</param>
-    /// <param name="margin">How long before expiry to renew</param>
-    /// <returns>True when a refresh token exists and the access token is expired or about to expire</returns>
-    public bool IsDueForRenewal(
-        DateTimeOffset now,
-        TimeSpan margin)
-    {
-        var canRenew = RefreshToken.Length > 0 && !NeedsReauthorization;
-        var isExpiring = AccessTokenExpiresAt is null || AccessTokenExpiresAt - now <= margin;
-
-        return canRenew && isExpiring;
-    }
     #endregion
 }

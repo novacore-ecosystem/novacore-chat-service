@@ -1,11 +1,12 @@
-using System.Net;
 using System.Text.Json;
 
+using NovaCore.BuildingBlock.Application.Abstractions.Security;
 using NovaCore.Chat.Application.Abstractions.Channels;
 using NovaCore.Chat.Domain.Channels;
 using NovaCore.Chat.Domain.Contacts;
 using NovaCore.Chat.Infrastructure.ExternalApis.Zalo.Apis;
 using NovaCore.Chat.Infrastructure.ExternalApis.Zalo.Models;
+using NovaCore.Chat.Infrastructure.ExternalApis.Zalo.Tokens;
 using NovaCore.Chat.Infrastructure.ExternalApis.Zalo.Utilities;
 
 using Refit;
@@ -17,9 +18,13 @@ namespace NovaCore.Chat.Infrastructure.ExternalApis.Zalo;
 /// </summary>
 /// <remarks>
 /// Each method picks the API version it calls; a new API version changes the call inside the method.
-/// Zalo answers 200 even when it refuses a call; the refusal is in the error field of the body
+/// Zalo answers 200 even when it refuses a call; the refusal is in the error field of the body.
+/// A call refused for its token is repeated once with a renewed token
 /// </remarks>
-public sealed class ZaloService(IZaloOaApiV3 api) : IZaloService
+public sealed class ZaloService(
+    IZaloOaApiV3 api,
+    ZaloTokenProvider tokens,
+    ISecretProtector protector) : IZaloService
 {
     public ContactChannel Channel => ContactChannel.Zalo;
 
@@ -35,10 +40,13 @@ public sealed class ZaloService(IZaloOaApiV3 api) : IZaloService
         var request = new ZaloSendRequest(
             new ZaloRecipient(externalUserId),
             new ZaloTextMessage(text));
-        var answer = await CallAsync(() => api.SendCustomerServiceAsync(
-            account.AccessToken,
-            request,
-            ct));
+        var answer = await CallWithTokenAsync(
+            account,
+            token => api.SendCustomerServiceAsync(
+                token,
+                request,
+                ct),
+            ct);
 
         EnsureSuccess(answer);
     }
@@ -51,7 +59,7 @@ public sealed class ZaloService(IZaloOaApiV3 api) : IZaloService
     {
         return ZaloSignature.IsValid(
             account.AppId,
-            account.SecretKey,
+            protector.Unprotect(account.SecretKey),
             body,
             timestamp,
             signature);
@@ -63,10 +71,13 @@ public sealed class ZaloService(IZaloOaApiV3 api) : IZaloService
         CancellationToken ct = default)
     {
         var data = JsonSerializer.Serialize(new { user_id = externalUserId });
-        var answer = await CallAsync(() => api.GetUserDetailAsync(
-            account.AccessToken,
-            data,
-            ct));
+        var answer = await CallWithTokenAsync(
+            account,
+            token => api.GetUserDetailAsync(
+                token,
+                data,
+                ct),
+            ct);
 
         EnsureSuccess(answer);
         var detail = answer.Data;
@@ -76,6 +87,25 @@ public sealed class ZaloService(IZaloOaApiV3 api) : IZaloService
             detail.UserId ?? externalUserId,
             detail.DisplayName,
             detail.Avatar);
+    }
+
+    private async Task<T> CallWithTokenAsync<T>(
+        ChannelAccount account,
+        Func<string, Task<T>> call,
+        CancellationToken ct) where T : ZaloAnswer
+    {
+        var token = await tokens.GetAccessTokenAsync(account, ct);
+        var answer = await CallAsync(() => call(token));
+
+        var isTokenRefused = answer.Error is ZaloErrorCodes.TokenInvalid or ZaloErrorCodes.TokenExpired;
+        if (!isTokenRefused) return answer;
+
+        token = await tokens.RenewAsync(
+            account.Id,
+            token,
+            ct);
+
+        return await CallAsync(() => call(token));
     }
 
     private static async Task<T> CallAsync<T>(Func<Task<T>> call)
