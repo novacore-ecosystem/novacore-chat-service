@@ -14,6 +14,8 @@ public sealed class ChannelAccount : AggregateRoot<Guid>, IAuditable
     public const int MaxNameLength = 200;
     /// <summary>Longest identifier or secret</summary>
     public const int MaxValueLength = 500;
+    /// <summary>Longest stored secret or token; protected values are longer than the text they hide</summary>
+    public const int MaxSecretLength = 1500;
 
     /// <summary>Messaging platform</summary>
     public ContactChannel Channel { get; private set; }
@@ -74,7 +76,7 @@ public sealed class ChannelAccount : AggregateRoot<Guid>, IAuditable
                 "Account id"),
             AccessToken = Guard.Required(
                 accessToken,
-                MaxValueLength,
+                MaxSecretLength,
                 "Access token"),
             IsActive = true,
         };
@@ -111,7 +113,7 @@ public sealed class ChannelAccount : AggregateRoot<Guid>, IAuditable
         if (!string.IsNullOrWhiteSpace(secretKey) || SecretKey.Length == 0)
             SecretKey = Guard.Required(
                 secretKey,
-                MaxValueLength,
+                MaxSecretLength,
                 "Secret key");
 
         QueueId = queueId;
@@ -141,9 +143,12 @@ public sealed class ChannelAccount : AggregateRoot<Guid>, IAuditable
     {
         AccessToken = Guard.Required(
             accessToken,
-            MaxValueLength,
+            MaxSecretLength,
             "Access token");
-        RefreshToken = refreshToken?.Trim() ?? string.Empty;
+        RefreshToken = Guard.Optional(
+            refreshToken,
+            MaxSecretLength,
+            "Refresh token");
         AccessTokenExpiresAt = expiresAt;
         TokensUpdatedAt = now;
         NeedsReauthorization = false;

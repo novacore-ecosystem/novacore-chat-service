@@ -28,15 +28,15 @@ public sealed class ChannelAccountConfig : IEntityTypeConfiguration<ChannelAccou
 
         builder
             .Property(x => x.SecretKey)
-            .HasMaxLength(ChannelAccount.MaxValueLength);
+            .HasMaxLength(ChannelAccount.MaxSecretLength);
 
         builder
             .Property(x => x.AccessToken)
-            .HasMaxLength(ChannelAccount.MaxValueLength);
+            .HasMaxLength(ChannelAccount.MaxSecretLength);
 
         builder
             .Property(x => x.RefreshToken)
-            .HasMaxLength(ChannelAccount.MaxValueLength);
+            .HasMaxLength(ChannelAccount.MaxSecretLength);
 
         builder
             .HasIndex(x => new { x.Channel, x.ExternalId })

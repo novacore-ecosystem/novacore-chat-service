@@ -5,6 +5,7 @@ using NovaCore.Chat.Infrastructure.ExternalApis.Zalo;
 using NovaCore.Chat.Infrastructure.Jobs;
 using NovaCore.Chat.Infrastructure.Messaging;
 using NovaCore.Chat.Infrastructure.Realtime;
+using NovaCore.Chat.Infrastructure.Security;
 
 namespace NovaCore.Chat.Infrastructure;
 
@@ -23,6 +24,7 @@ public static class DependencyInjection
         services
             .AddAppLogger()
             .AddChatPolicy(configuration)
+            .AddSecretProtection(configuration)
             .AddChannels()
             .AddRealtime(configuration)
             .AddMessaging(configuration)
