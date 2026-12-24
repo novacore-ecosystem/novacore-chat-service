@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace NovaCore.Chat.Persistence.Migrations
 {
     [DbContext(typeof(ChatDbContext))]
-    [Migration("20261223170014_NoteAuthorName")]
-    partial class NoteAuthorName
+    [Migration("20261224024321_InitialSchema")]
+    partial class InitialSchema
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
