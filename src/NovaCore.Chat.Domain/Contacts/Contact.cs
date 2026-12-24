@@ -6,6 +6,8 @@ public sealed class Contact : AggregateRoot<Guid>, IAuditable
 {
     /// <summary>Longest name</summary>
     public const int MaxNameLength = 200;
+    /// <summary>Longest id on a messaging platform</summary>
+    public const int MaxExternalIdLength = 500;
 
     /// <summary>Name of the customer</summary>
     public string DisplayName { get; private set; } = string.Empty;
@@ -15,6 +17,10 @@ public sealed class Contact : AggregateRoot<Guid>, IAuditable
     public PhoneNumber? Phone { get; private set; }
     /// <summary>Account of the customer; empty for a guest</summary>
     public Guid? UserId { get; private set; }
+    /// <summary>Messaging platform the customer wrote from; empty for the web</summary>
+    public ContactChannel? ExternalChannel { get; private set; }
+    /// <summary>Id of the customer on that platform</summary>
+    public string? ExternalId { get; private set; }
     /// <summary>Whether the customer has no account</summary>
     public bool IsGuest => UserId is null;
 
@@ -45,6 +51,28 @@ public sealed class Contact : AggregateRoot<Guid>, IAuditable
             displayName,
             email,
             phone);
+
+        return contact;
+    }
+
+    /// <summary>
+    /// Creates a customer who writes from a messaging platform
+    /// </summary>
+    /// <param name="channel">Messaging platform</param>
+    /// <param name="externalId">Id of the customer on the platform</param>
+    /// <param name="displayName">Name</param>
+    /// <returns>The contact</returns>
+    public static Contact CreateExternal(
+        ContactChannel channel,
+        string externalId,
+        string displayName)
+    {
+        var contact = Create(displayName);
+        contact.ExternalChannel = channel;
+        contact.ExternalId = Guard.Required(
+            externalId,
+            MaxExternalIdLength,
+            "External id");
 
         return contact;
     }

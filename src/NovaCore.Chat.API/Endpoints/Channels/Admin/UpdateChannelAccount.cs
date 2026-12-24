@@ -1,0 +1,52 @@
+using NovaCore.Chat.Application.Features.Channels.Commands.UpdateChannelAccount;
+
+namespace NovaCore.Chat.API.Endpoints.Channels.Admin;
+
+public sealed record UpdateChannelAccountRequest(
+    string Name,
+    string AppId,
+    string SecretKey,
+    string AccessToken,
+    Guid? QueueId,
+    bool IsActive);
+
+public sealed class UpdateChannelAccountEndpoint : ICarterModule
+{
+    private readonly string[] API_DESC = [
+        "# Update Channel Account API",
+        "",
+        "## User story",
+        "As an admin, I rotate the credentials of a connected account or switch it off.",
+        "",
+        "## Notes",
+        "- Requires permission `chat-service:setups:manage`.",
+        "- Route values: `id`. Secrets are write-only; send the current value to keep it.",
+    ];
+
+    public void AddRoutes(IEndpointRouteBuilder app)
+    {
+        app.MapPut("/admin/channels/{id:guid}", async (
+            [FromRoute] Guid id,
+            [FromBody] UpdateChannelAccountRequest request,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new UpdateChannelAccountCommand(
+                id,
+                request.Name,
+                request.AppId,
+                request.SecretKey,
+                request.AccessToken,
+                request.QueueId,
+                request.IsActive);
+            await sender.Send(command, ct);
+            return ApiResponse<bool>.Ok(true);
+        })
+        .WithTags("Channels (Admin)")
+        .RequirePermissions(ChatPermissions.Setup.Manage)
+        .WithSummary("Chat_UpdateChannelAccount")
+        .WithDisplayName("Update Channel Account API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<bool>>();
+    }
+}

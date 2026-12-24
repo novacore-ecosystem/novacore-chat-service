@@ -1,5 +1,7 @@
 using NovaCore.BuildingBlock.Infrastructure.Extensions;
+using NovaCore.Chat.Application.Abstractions.Channels;
 using NovaCore.Chat.Application.Common;
+using NovaCore.Chat.Infrastructure.Channels;
 using NovaCore.Chat.Infrastructure.Jobs;
 using NovaCore.Chat.Infrastructure.Messaging;
 using NovaCore.Chat.Infrastructure.Realtime;
@@ -21,9 +23,22 @@ public static class DependencyInjection
         services
             .AddAppLogger()
             .AddChatPolicy(configuration)
+            .AddChannels()
             .AddRealtime(configuration)
             .AddMessaging(configuration)
             .AddChatJobs(configuration);
+
+        return services;
+    }
+
+    /// <summary>
+    /// Registers the checks of events from messaging platforms
+    /// </summary>
+    /// <param name="services">Service collection</param>
+    /// <returns>The same collection</returns>
+    private static IServiceCollection AddChannels(this IServiceCollection services)
+    {
+        services.AddSingleton<IChannelSignatureVerifier, ChannelSignatureVerifier>();
 
         return services;
     }
