@@ -16,7 +16,7 @@ namespace NovaCore.Chat.Application.Webhooks.Zalo.ReceiveZaloWebhook;
 public sealed class ReceiveZaloWebhookHandler(
     WebhookEventRegistry registry,
     IChannelAccountReadService accountReadService,
-    IChannelSignatureVerifier verifier,
+    IZaloService zalo,
     IPublisher publisher,
     ILogger<ReceiveZaloWebhookHandler> logger) : ICommandHandler<ReceiveZaloWebhookCommand, bool>
 {
@@ -60,7 +60,7 @@ public sealed class ReceiveZaloWebhookHandler(
             webhookEvent.AccountId,
             ct);
         var isTrusted = account is not null
-            && verifier.IsValid(
+            && zalo.IsValidSignature(
                 account,
                 request.Body,
                 webhookEvent.Timestamp,

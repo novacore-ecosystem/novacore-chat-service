@@ -18,7 +18,7 @@ public class ChannelRelayTests
 {
     private readonly IContactReadService _contacts = Substitute.For<IContactReadService>();
     private readonly IChannelAccountReadService _accounts = Substitute.For<IChannelAccountReadService>();
-    private readonly IChannelMessageSender _sender = Substitute.For<IChannelMessageSender>();
+    private readonly IChannelMessageService _sender = Substitute.For<IChannelMessageService>();
     private readonly IMessageWriteService _messages = Substitute.For<IMessageWriteService>();
     private readonly IChatNotifier _notifier = Substitute.For<IChatNotifier>();
     private readonly Contact _contact = Contact.CreateExternal(ContactChannel.Zalo, "u-1", "Lan");

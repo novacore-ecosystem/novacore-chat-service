@@ -27,7 +27,7 @@ public class ReceiveZaloWebhookHandlerTests
         """;
 
     private readonly IChannelAccountReadService _accounts = Substitute.For<IChannelAccountReadService>();
-    private readonly IChannelSignatureVerifier _verifier = Substitute.For<IChannelSignatureVerifier>();
+    private readonly IZaloService _verifier = Substitute.For<IZaloService>();
     private readonly IPublisher _publisher = Substitute.For<IPublisher>();
     private readonly ChannelAccount _account = ChannelAccount.Create(
         ContactChannel.Zalo,
@@ -43,7 +43,7 @@ public class ReceiveZaloWebhookHandlerTests
     {
         _accounts.FindActiveAsync(ContactChannel.Zalo, "oa-1", Arg.Any<CancellationToken>())
             .Returns(_account);
-        _verifier.IsValid(_account, _textBody, "1700000000000", "sig")
+        _verifier.IsValidSignature(_account, _textBody, "1700000000000", "sig")
             .Returns(true);
 
         var registry = WebhookEventRegistry.FromAssembly(typeof(OnZaloUserSentTextEvent).Assembly);

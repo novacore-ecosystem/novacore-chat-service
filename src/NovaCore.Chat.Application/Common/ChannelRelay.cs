@@ -12,7 +12,7 @@ namespace NovaCore.Chat.Application.Common;
 public sealed class ChannelRelay(
     IContactReadService contactReadService,
     IChannelAccountReadService accountReadService,
-    IChannelMessageSender sender,
+    IChannelMessageService sender,
     NoticePublisher noticePublisher)
 {
     /// <summary>Notice code written when the platform did not take the message</summary>

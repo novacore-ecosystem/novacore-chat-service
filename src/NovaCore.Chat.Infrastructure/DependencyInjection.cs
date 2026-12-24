@@ -1,7 +1,5 @@
 using NovaCore.BuildingBlock.Infrastructure.Extensions;
-using NovaCore.Chat.Application.Abstractions.Channels;
 using NovaCore.Chat.Application.Common;
-using NovaCore.Chat.Infrastructure.Channels;
 using NovaCore.Chat.Infrastructure.ExternalApis.Channels;
 using NovaCore.Chat.Infrastructure.ExternalApis.Zalo;
 using NovaCore.Chat.Infrastructure.Jobs;
@@ -40,9 +38,6 @@ public static class DependencyInjection
     /// <returns>The same collection</returns>
     private static IServiceCollection AddChannels(this IServiceCollection services)
     {
-        services.AddSingleton<IChannelSignatureVerifier, ChannelSignatureVerifier>();
-        services.AddHttpClient(ChannelMessageSender.ClientName, client => client.Timeout = TimeSpan.FromSeconds(10));
-        services.AddScoped<IChannelMessageSender, ChannelMessageSender>();
         services.AddZalo(new ZaloOptions());
         services.AddChannelMessaging();
 
