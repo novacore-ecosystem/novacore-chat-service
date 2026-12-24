@@ -2,6 +2,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
 using NovaCore.BuildingBlock.Application;
+using NovaCore.Chat.Application.Webhooks;
 
 namespace NovaCore.Chat.Application;
 
@@ -20,6 +21,7 @@ public static class DependencyInjection
         services.AddValidatorsFromAssembly(assembly);
         services.AddScoped<NoticePublisher>();
         services.AddScoped<ChannelRelay>();
+        services.AddSingleton(WebhookEventRegistry.FromAssembly(assembly));
         services.AddApplicationBehaviors();
         services.TryAddSingleton(TimeProvider.System);
 
