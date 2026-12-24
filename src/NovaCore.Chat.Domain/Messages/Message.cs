@@ -9,6 +9,8 @@ public sealed class Message : AggregateRoot<Guid>
     public const int MaxContentLength = 10000;
     /// <summary>Longest client message id</summary>
     public const int MaxClientMessageIdLength = 100;
+    /// <summary>Longest id a channel gives a message</summary>
+    public const int MaxExternalMessageIdLength = 100;
     /// <summary>Most attachments of one message</summary>
     public const int MaxAttachments = 20;
     /// <summary>Most mentions of one message</summary>
@@ -26,6 +28,8 @@ public sealed class Message : AggregateRoot<Guid>
     public Guid? ActorId { get; private set; }
     /// <summary>Id the client chose, so a retry does not repeat the message</summary>
     public string ClientMessageId { get; private set; } = string.Empty;
+    /// <summary>Id the messaging channel gave the message when it was delivered there; empty for messages that never left NovaCore</summary>
+    public string? ExternalMessageId { get; private set; }
     /// <summary>Kind of message</summary>
     public MessageType Type { get; private set; }
     /// <summary>Text; kept after a recall</summary>
@@ -171,6 +175,18 @@ public sealed class Message : AggregateRoot<Guid>
 
         Status = MessageStatus.Recalled;
         RecalledAt = now;
+    }
+
+    /// <summary>
+    /// Records the id the messaging channel gave the delivered message
+    /// </summary>
+    /// <param name="externalMessageId">Id on the channel</param>
+    public void LinkExternalMessage(string externalMessageId)
+    {
+        ExternalMessageId = Guard.Required(
+            externalMessageId,
+            MaxExternalMessageIdLength,
+            "External message id");
     }
 
     #endregion

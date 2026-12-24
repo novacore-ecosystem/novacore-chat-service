@@ -184,4 +184,16 @@ public sealed class MessageWriteService(
     private static IQueryable<Message> IncludeReactions(
         IQueryable<Message> query)
         => query.Include(x => x.Reactions);
+
+    public async Task LinkExternalMessageAsync(
+        Guid id,
+        string externalMessageId,
+        CancellationToken ct = default)
+    {
+        await messageRepository.UpdateAsync(
+            id,
+            x => x.LinkExternalMessage(externalMessageId),
+            ct);
+        await unitOfWork.SaveChangesAsync(ct);
+    }
 }

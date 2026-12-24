@@ -36,6 +36,10 @@ public sealed class MessageConfig : IEntityTypeConfiguration<Message>
             .HasMaxLength(Message.MaxClientMessageIdLength);
 
         builder
+            .Property(x => x.ExternalMessageId)
+            .HasMaxLength(Message.MaxExternalMessageIdLength);
+
+        builder
             .Property(x => x.Content)
             .HasMaxLength(Message.MaxContentLength);
 
@@ -75,6 +79,7 @@ public sealed class MessageConfig : IEntityTypeConfiguration<Message>
             })
             .IsUnique();
         builder.HasIndex(x => new { x.ConversationId, x.UpdatedAt });
+        builder.HasIndex(x => x.ExternalMessageId);
 
         builder.ConfigureCommonFields();
     }

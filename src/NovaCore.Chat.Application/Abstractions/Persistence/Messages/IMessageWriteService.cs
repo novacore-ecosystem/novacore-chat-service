@@ -73,4 +73,14 @@ public interface IMessageWriteService
         Guid id,
         Guid participantId,
         CancellationToken ct = default);
+
+    /// <summary>
+    /// Records the id a messaging channel gave a delivered message
+    /// </summary>
+    /// <param name="id">Message id</param>
+    /// <param name="externalMessageId">Id on the channel</param>
+    Task LinkExternalMessageAsync(
+        Guid id,
+        string externalMessageId,
+        CancellationToken ct = default);
 }

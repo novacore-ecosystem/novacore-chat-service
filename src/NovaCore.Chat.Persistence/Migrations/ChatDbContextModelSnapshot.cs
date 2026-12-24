@@ -756,6 +756,11 @@ namespace NovaCore.Chat.Persistence.Migrations
                         .HasColumnName("created_at")
                         .HasDefaultValueSql("now()");
 
+                    b.Property<string>("ExternalMessageId")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("external_message_id");
+
                     b.Property<byte>("Format")
                         .HasColumnType("smallint")
                         .HasColumnName("format");
@@ -806,6 +811,9 @@ namespace NovaCore.Chat.Persistence.Migrations
 
                     b.HasKey("Id")
                         .HasName("pk_messages");
+
+                    b.HasIndex("ExternalMessageId")
+                        .HasDatabaseName("ix_messages_external_message_id");
 
                     b.HasIndex("ConversationId", "Sequence")
                         .IsUnique()
