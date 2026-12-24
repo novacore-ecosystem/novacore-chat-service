@@ -1,8 +1,4 @@
-using NovaCore.Chat.Application.Abstractions.Channels;
-using NovaCore.Chat.Application.Abstractions.Persistence.Channels;
-using NovaCore.Chat.Application.Features.Channels.Commands.ReceiveChannelMessage;
-using NovaCore.Chat.Application.Webhooks.Zalo;
-using NovaCore.Chat.Domain.Contacts;
+using NovaCore.Chat.Application.Webhooks.Zalo.ReceiveZaloWebhook;
 
 namespace NovaCore.Chat.API.Webhooks.Zalo;
 
@@ -26,40 +22,17 @@ public sealed class ReceiveZaloWebhookEndpoint : ICarterModule
         app.MapPost("/webhooks/zalo/{tenant}", async (
             [FromRoute] string tenant,
             HttpRequest httpRequest,
-            [FromServices] IChannelAccountReadService accountReadService,
-            [FromServices] IChannelSignatureVerifier verifier,
             [FromServices] ISender sender,
             CancellationToken ct = default) =>
         {
             using var reader = new StreamReader(httpRequest.Body);
             var body = await reader.ReadToEndAsync(ct);
-
-            var zaloEvent = ZaloTextEvent.Parse(body);
-            if (zaloEvent is null) return Results.Ok();
-
-            var account = await accountReadService.FindActiveAsync(
-                ContactChannel.Zalo,
-                zaloEvent.AccountId,
-                ct);
             var signature = httpRequest.Headers["X-ZEvent-Signature"].ToString();
-            var isTrusted = account is not null
-                && verifier.IsValid(
-                    account,
-                    body,
-                    zaloEvent.Timestamp,
-                    signature);
-            if (!isTrusted) return Results.Unauthorized();
 
-            var command = new ReceiveChannelMessageCommand(
-                ContactChannel.Zalo,
-                zaloEvent.AccountId,
-                zaloEvent.SenderId,
-                zaloEvent.SenderName,
-                zaloEvent.MessageId,
-                zaloEvent.Text);
-            await sender.Send(command, ct);
+            var command = new ReceiveZaloWebhookCommand(body, signature);
+            var isAccepted = await sender.Send(command, ct);
 
-            return Results.Ok();
+            return isAccepted ? Results.Ok() : Results.Unauthorized();
         })
         .WithTags("Webhooks (Zalo)")
         .AllowAnonymous()
