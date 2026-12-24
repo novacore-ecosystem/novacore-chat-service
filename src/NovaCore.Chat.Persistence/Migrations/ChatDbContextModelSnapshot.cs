@@ -30,9 +30,13 @@ namespace NovaCore.Chat.Persistence.Migrations
 
                     b.Property<string>("AccessToken")
                         .IsRequired()
-                        .HasMaxLength(500)
-                        .HasColumnType("character varying(500)")
+                        .HasMaxLength(1500)
+                        .HasColumnType("character varying(1500)")
                         .HasColumnName("access_token");
+
+                    b.Property<DateTimeOffset?>("AccessTokenExpiresAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("access_token_expires_at");
 
                     b.Property<string>("AppId")
                         .IsRequired()
@@ -66,15 +70,29 @@ namespace NovaCore.Chat.Persistence.Migrations
                         .HasColumnType("character varying(200)")
                         .HasColumnName("name");
 
+                    b.Property<bool>("NeedsReauthorization")
+                        .HasColumnType("boolean")
+                        .HasColumnName("needs_reauthorization");
+
                     b.Property<Guid?>("QueueId")
                         .HasColumnType("uuid")
                         .HasColumnName("queue_id");
 
+                    b.Property<string>("RefreshToken")
+                        .IsRequired()
+                        .HasMaxLength(1500)
+                        .HasColumnType("character varying(1500)")
+                        .HasColumnName("refresh_token");
+
                     b.Property<string>("SecretKey")
                         .IsRequired()
-                        .HasMaxLength(500)
-                        .HasColumnType("character varying(500)")
+                        .HasMaxLength(1500)
+                        .HasColumnType("character varying(1500)")
                         .HasColumnName("secret_key");
+
+                    b.Property<DateTimeOffset?>("TokensUpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("tokens_updated_at");
 
                     b.Property<DateTime>("UpdatedAt")
                         .ValueGeneratedOnAdd()
