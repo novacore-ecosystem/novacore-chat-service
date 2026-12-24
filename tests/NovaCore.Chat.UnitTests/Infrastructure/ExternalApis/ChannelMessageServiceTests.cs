@@ -40,6 +40,18 @@ public class ChannelMessageServiceTests
         await Should.ThrowAsync<NotSupportedException>(act);
     }
 
+    [Fact]
+    public async Task A_profile_is_read_through_the_adapter_of_the_account_channel()
+    {
+        var account = CreateAccount(ContactChannel.Zalo);
+        var profile = new ChannelUserProfile("u-1", "Lan", null);
+        _zalo.GetUserProfileAsync(account, "u-1", Arg.Any<CancellationToken>()).Returns(profile);
+
+        var result = await _service.GetUserProfileAsync(account, "u-1");
+
+        result.ShouldBe(profile);
+    }
+
     private static ChannelAccount CreateAccount(ContactChannel channel) => ChannelAccount.Create(
         channel,
         "page-1",

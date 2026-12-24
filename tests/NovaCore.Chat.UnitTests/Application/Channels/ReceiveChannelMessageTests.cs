@@ -1,3 +1,6 @@
+using Microsoft.Extensions.Logging.Abstractions;
+
+using NovaCore.Chat.Application.Abstractions.Channels;
 using NovaCore.BuildingBlock.Messaging.Outbox.Publishing;
 using NovaCore.Chat.Application.Abstractions.Persistence.Channels;
 using NovaCore.Chat.Application.Abstractions.Persistence.Configuration;
@@ -29,6 +32,7 @@ public class ReceiveChannelMessageTests
     private readonly IMessageWriteService _messages = Substitute.For<IMessageWriteService>();
     private readonly IChatNotifier _notifier = Substitute.For<IChatNotifier>();
     private readonly IEventOutbox _outbox = Substitute.For<IEventOutbox>();
+    private readonly IChannelMessageService _channels = Substitute.For<IChannelMessageService>();
     private readonly ChannelAccount _account = ChannelAccount.Create(
         ContactChannel.Zalo,
         "oa-1",
@@ -89,7 +93,9 @@ public class ReceiveChannelMessageTests
             _conversationWriter,
             _messages,
             _notifier,
-            _outbox);
+            _outbox,
+            _channels,
+            NullLogger<ReceiveChannelMessageHandler>.Instance);
 
     [Fact]
     public async Task A_first_message_creates_the_contact_and_a_queued_conversation()
@@ -149,5 +155,40 @@ public class ReceiveChannelMessageTests
             default,
             default!,
             default);
+    }
+
+    [Fact]
+    public async Task A_new_customer_without_a_name_takes_the_name_from_the_channel_profile()
+    {
+        _channels.GetUserProfileAsync(_account, "u-1", Arg.Any<CancellationToken>())
+            .Returns(new ChannelUserProfile("u-1", "Lan Nguyen", null));
+
+        await Handler().Handle(_command with { SenderName = "" });
+
+        await _contactWriter.Received(1).AddAsync(
+            Arg.Is<Contact>(x => x!.DisplayName == "Lan Nguyen"),
+            Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    public async Task A_failing_profile_lookup_does_not_stop_the_message_and_the_id_is_the_name()
+    {
+        _channels.GetUserProfileAsync(_account, "u-1", Arg.Any<CancellationToken>())
+            .Returns<Task<ChannelUserProfile?>>(_ => throw new InvalidOperationException("Zalo down"));
+
+        var result = await Handler().Handle(_command with { SenderName = "" });
+
+        result.ShouldBeTrue();
+        await _contactWriter.Received(1).AddAsync(
+            Arg.Is<Contact>(x => x!.DisplayName == "u-1"),
+            Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    public async Task A_name_sent_with_the_message_needs_no_lookup()
+    {
+        await Handler().Handle(_command);
+
+        await _channels.DidNotReceiveWithAnyArgs().GetUserProfileAsync(default!, default!, default);
     }
 }
