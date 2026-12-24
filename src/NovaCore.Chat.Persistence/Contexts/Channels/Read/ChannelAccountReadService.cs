@@ -20,6 +20,17 @@ public sealed class ChannelAccountReadService(ChatDbContext context)
                 ct);
     }
 
+    public async Task<ChannelAccount?> FindActiveByChannelAsync(
+        ContactChannel channel,
+        CancellationToken ct = default)
+    {
+        return await context.ChannelAccounts
+            .AsNoTracking()
+            .Where(x => x.Channel == channel && x.IsActive)
+            .OrderBy(x => x.CreatedAt)
+            .FirstOrDefaultAsync(ct);
+    }
+
     public async Task<IReadOnlyList<ChannelAccount>> ListAsync(CancellationToken ct = default)
     {
         return await context.ChannelAccounts

@@ -19,6 +19,7 @@ public static class DependencyInjection
         services.AddMediatR(config => config.RegisterServicesFromAssembly(assembly));
         services.AddValidatorsFromAssembly(assembly);
         services.AddScoped<NoticePublisher>();
+        services.AddScoped<ChannelRelay>();
         services.AddApplicationBehaviors();
         services.TryAddSingleton(TimeProvider.System);
 

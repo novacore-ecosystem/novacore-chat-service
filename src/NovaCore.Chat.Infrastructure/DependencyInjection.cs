@@ -39,6 +39,8 @@ public static class DependencyInjection
     private static IServiceCollection AddChannels(this IServiceCollection services)
     {
         services.AddSingleton<IChannelSignatureVerifier, ChannelSignatureVerifier>();
+        services.AddHttpClient(ChannelMessageSender.ClientName, client => client.Timeout = TimeSpan.FromSeconds(10));
+        services.AddScoped<IChannelMessageSender, ChannelMessageSender>();
 
         return services;
     }

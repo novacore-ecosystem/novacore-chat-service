@@ -16,6 +16,15 @@ public interface IChannelAccountReadService
         CancellationToken ct = default);
 
     /// <summary>
+    /// Reads the active account of a platform
+    /// </summary>
+    /// <param name="channel">Messaging platform</param>
+    /// <returns>The account, or null</returns>
+    Task<ChannelAccount?> FindActiveByChannelAsync(
+        ContactChannel channel,
+        CancellationToken ct = default);
+
+    /// <summary>
     /// Lists all accounts
     /// </summary>
     /// <returns>A collection of accounts</returns>
