@@ -1,4 +1,4 @@
-using NovaCore.Chat.Application.Features.Webhooks.Zalo;
+using NovaCore.Chat.Application.Webhooks.Zalo;
 
 namespace NovaCore.Chat.UnitTests.Application.Webhooks;
 
