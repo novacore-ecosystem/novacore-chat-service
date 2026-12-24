@@ -1,7 +1,7 @@
 using NovaCore.Chat.Application.Abstractions.Channels;
 using NovaCore.Chat.Application.Abstractions.Persistence.Channels;
 using NovaCore.Chat.Application.Features.Channels.Commands.ReceiveChannelMessage;
-using NovaCore.Chat.Application.Features.Webhooks.Zalo;
+using NovaCore.Chat.Application.Webhooks.Zalo;
 using NovaCore.Chat.Domain.Contacts;
 
 namespace NovaCore.Chat.API.Webhooks.Zalo;
