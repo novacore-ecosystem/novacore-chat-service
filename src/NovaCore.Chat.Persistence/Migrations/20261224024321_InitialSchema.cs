@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace NovaCore.Chat.Persistence.Migrations
 {
     /// <inheritdoc />
-    public partial class InitSchema : Migration
+    public partial class InitialSchema : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -34,8 +34,8 @@ namespace NovaCore.Chat.Persistence.Migrations
                 columns: table => new
                 {
                     id = table.Column<Guid>(type: "uuid", nullable: false),
-                    type = table.Column<string>(type: "character varying(30)", maxLength: 30, nullable: false),
-                    status = table.Column<string>(type: "character varying(30)", maxLength: 30, nullable: false),
+                    type = table.Column<byte>(type: "smallint", nullable: false),
+                    status = table.Column<byte>(type: "smallint", nullable: false),
                     title = table.Column<string>(type: "character varying(200)", maxLength: 200, nullable: false),
                     description = table.Column<string>(type: "character varying(1000)", maxLength: 1000, nullable: false),
                     avatar_url = table.Column<string>(type: "character varying(1000)", maxLength: 1000, nullable: false),
@@ -43,7 +43,7 @@ namespace NovaCore.Chat.Persistence.Migrations
                     contact_id = table.Column<Guid>(type: "uuid", nullable: true),
                     queue_id = table.Column<Guid>(type: "uuid", nullable: true),
                     assignee_id = table.Column<Guid>(type: "uuid", nullable: true),
-                    priority = table.Column<string>(type: "character varying(30)", maxLength: 30, nullable: false),
+                    priority = table.Column<byte>(type: "smallint", nullable: false),
                     reason = table.Column<string>(type: "character varying(500)", maxLength: 500, nullable: false),
                     last_message_sequence = table.Column<long>(type: "bigint", nullable: false),
                     last_activity_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
@@ -119,8 +119,8 @@ namespace NovaCore.Chat.Persistence.Migrations
                 {
                     id = table.Column<Guid>(type: "uuid", nullable: false),
                     conversation_id = table.Column<Guid>(type: "uuid", nullable: false),
-                    action = table.Column<string>(type: "character varying(30)", maxLength: 30, nullable: false),
-                    outcome = table.Column<string>(type: "character varying(30)", maxLength: 30, nullable: false),
+                    action = table.Column<byte>(type: "smallint", nullable: false),
+                    outcome = table.Column<byte>(type: "smallint", nullable: false),
                     actor_id = table.Column<Guid>(type: "uuid", nullable: true),
                     previous_assignee_id = table.Column<Guid>(type: "uuid", nullable: true),
                     new_assignee_id = table.Column<Guid>(type: "uuid", nullable: true),
@@ -147,7 +147,8 @@ namespace NovaCore.Chat.Persistence.Migrations
                 {
                     id = table.Column<Guid>(type: "uuid", nullable: false),
                     conversation_id = table.Column<Guid>(type: "uuid", nullable: false),
-                    author_id = table.Column<Guid>(type: "uuid", nullable: false),
+                    author_id = table.Column<Guid>(type: "uuid", nullable: true),
+                    author_name = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false, defaultValue: ""),
                     editor_id = table.Column<Guid>(type: "uuid", nullable: true),
                     content = table.Column<string>(type: "character varying(4000)", maxLength: 4000, nullable: false),
                     is_pinned = table.Column<bool>(type: "boolean", nullable: false),
@@ -172,14 +173,14 @@ namespace NovaCore.Chat.Persistence.Migrations
                 {
                     conversation_id = table.Column<Guid>(type: "uuid", nullable: false),
                     participant_id = table.Column<Guid>(type: "uuid", nullable: false),
-                    kind = table.Column<string>(type: "character varying(30)", maxLength: 30, nullable: false),
-                    role = table.Column<string>(type: "character varying(30)", maxLength: 30, nullable: false),
-                    status = table.Column<string>(type: "character varying(30)", maxLength: 30, nullable: false),
+                    kind = table.Column<byte>(type: "smallint", nullable: false),
+                    role = table.Column<byte>(type: "smallint", nullable: false),
+                    status = table.Column<byte>(type: "smallint", nullable: false),
                     joined_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     left_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
                     last_delivered_sequence = table.Column<long>(type: "bigint", nullable: false),
                     last_read_sequence = table.Column<long>(type: "bigint", nullable: false),
-                    notification_mode = table.Column<string>(type: "character varying(30)", maxLength: 30, nullable: false),
+                    notification_mode = table.Column<byte>(type: "smallint", nullable: false),
                     muted_until = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
                     xmin = table.Column<uint>(type: "xid", rowVersion: true, nullable: false),
                     created_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: false, defaultValueSql: "now()"),
@@ -226,7 +227,7 @@ namespace NovaCore.Chat.Persistence.Migrations
                     conversation_id = table.Column<Guid>(type: "uuid", nullable: false),
                     from_user_id = table.Column<Guid>(type: "uuid", nullable: false),
                     to_user_id = table.Column<Guid>(type: "uuid", nullable: false),
-                    status = table.Column<string>(type: "character varying(30)", maxLength: 30, nullable: false),
+                    status = table.Column<byte>(type: "smallint", nullable: false),
                     reason = table.Column<string>(type: "character varying(500)", maxLength: 500, nullable: false),
                     requested_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     expires_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
@@ -254,15 +255,15 @@ namespace NovaCore.Chat.Persistence.Migrations
                     conversation_id = table.Column<Guid>(type: "uuid", nullable: false),
                     sequence = table.Column<long>(type: "bigint", nullable: false),
                     sender_id = table.Column<Guid>(type: "uuid", nullable: true),
-                    sender_type = table.Column<string>(type: "character varying(30)", maxLength: 30, nullable: false),
+                    sender_type = table.Column<byte>(type: "smallint", nullable: false),
                     actor_id = table.Column<Guid>(type: "uuid", nullable: true),
                     client_message_id = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
-                    type = table.Column<string>(type: "character varying(30)", maxLength: 30, nullable: false),
+                    type = table.Column<byte>(type: "smallint", nullable: false),
                     content = table.Column<string>(type: "character varying(10000)", maxLength: 10000, nullable: false),
-                    format = table.Column<string>(type: "character varying(30)", maxLength: 30, nullable: false),
-                    status = table.Column<string>(type: "character varying(30)", maxLength: 30, nullable: false),
+                    format = table.Column<byte>(type: "smallint", nullable: false),
+                    status = table.Column<byte>(type: "smallint", nullable: false),
                     recalled_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
-                    reference_type = table.Column<string>(type: "character varying(30)", maxLength: 30, nullable: true),
+                    reference_type = table.Column<byte>(type: "smallint", nullable: true),
                     reference_message_id = table.Column<Guid>(type: "uuid", nullable: true),
                     xmin = table.Column<uint>(type: "xid", rowVersion: true, nullable: false),
                     created_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: false, defaultValueSql: "now()"),
@@ -355,7 +356,7 @@ namespace NovaCore.Chat.Persistence.Migrations
                 {
                     id = table.Column<Guid>(type: "uuid", nullable: false),
                     message_id = table.Column<Guid>(type: "uuid", nullable: false),
-                    type = table.Column<string>(type: "character varying(30)", maxLength: 30, nullable: false),
+                    type = table.Column<byte>(type: "smallint", nullable: false),
                     file_name = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: false),
                     content_type = table.Column<string>(type: "character varying(150)", maxLength: 150, nullable: false),
                     size = table.Column<long>(type: "bigint", nullable: false),
@@ -408,7 +409,7 @@ namespace NovaCore.Chat.Persistence.Migrations
                 {
                     message_id = table.Column<Guid>(type: "uuid", nullable: false),
                     participant_id = table.Column<Guid>(type: "uuid", nullable: false),
-                    type = table.Column<string>(type: "character varying(30)", maxLength: 30, nullable: false),
+                    type = table.Column<byte>(type: "smallint", nullable: false),
                     xmin = table.Column<uint>(type: "xid", rowVersion: true, nullable: false),
                     created_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: false, defaultValueSql: "now()"),
                     updated_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: false, defaultValueSql: "now()")
@@ -483,7 +484,7 @@ namespace NovaCore.Chat.Persistence.Migrations
                 table: "conversation_transfers",
                 column: "conversation_id",
                 unique: true,
-                filter: "status = 'Pending'");
+                filter: "status = 1");
 
             migrationBuilder.CreateIndex(
                 name: "ix_conversation_transfers_status_expires_at",
