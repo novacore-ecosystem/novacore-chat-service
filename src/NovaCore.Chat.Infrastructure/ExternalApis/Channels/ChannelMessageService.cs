@@ -5,7 +5,7 @@ namespace NovaCore.Chat.Infrastructure.ExternalApis.Channels;
 
 public sealed class ChannelMessageService(ChannelMessengerResolver resolver) : IChannelMessageService
 {
-    public async Task SendTextAsync(
+    public async Task<string?> SendTextAsync(
         ChannelAccount account,
         string externalUserId,
         string text,
@@ -13,7 +13,7 @@ public sealed class ChannelMessageService(ChannelMessengerResolver resolver) : I
     {
         var messenger = resolver.Resolve(account.Channel);
 
-        await messenger.SendTextAsync(
+        return await messenger.SendTextAsync(
             account,
             externalUserId,
             text,

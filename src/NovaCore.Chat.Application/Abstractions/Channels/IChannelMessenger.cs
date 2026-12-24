@@ -19,10 +19,11 @@ public interface IChannelMessenger
     /// <param name="account">Account to send from</param>
     /// <param name="externalUserId">Id of the customer on the channel</param>
     /// <param name="text">Message text</param>
+    /// <returns>Id the channel gave the message, or null when it gave none</returns>
     /// <remarks>
-    /// Throws when the channel refuses the message
+    /// Throws a delivery exception when the channel refuses the message
     /// </remarks>
-    Task SendTextAsync(
+    Task<string?> SendTextAsync(
         ChannelAccount account,
         string externalUserId,
         string text,

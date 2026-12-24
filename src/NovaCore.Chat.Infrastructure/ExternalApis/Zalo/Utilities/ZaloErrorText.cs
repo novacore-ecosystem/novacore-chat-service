@@ -12,7 +12,7 @@ internal static class ZaloErrorText
         int code,
         string? message)
     {
-        var known = ZaloErrorCodes.Descriptions.GetValueOrDefault(code);
+        var known = ZaloErrorMap.Descriptions.GetValueOrDefault(code);
         var text = string.IsNullOrWhiteSpace(message) ? known : message;
 
         return $"Zalo error {code}: {text ?? "unknown"}";

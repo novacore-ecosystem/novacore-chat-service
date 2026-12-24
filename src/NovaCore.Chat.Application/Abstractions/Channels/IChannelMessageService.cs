@@ -16,7 +16,8 @@ public interface IChannelMessageService
     /// <param name="account">Account to send from</param>
     /// <param name="externalUserId">Id of the customer on the channel</param>
     /// <param name="text">Message text</param>
-    Task SendTextAsync(
+    /// <returns>Id the channel gave the message, or null when it gave none</returns>
+    Task<string?> SendTextAsync(
         ChannelAccount account,
         string externalUserId,
         string text,

@@ -28,14 +28,16 @@ public sealed class ZaloService(
 {
     public ContactChannel Channel => ContactChannel.Zalo;
 
-    public async Task SendTextAsync(
+    public async Task<string?> SendTextAsync(
         ChannelAccount account,
         string externalUserId,
         string text,
         CancellationToken ct = default)
     {
         if (text.Length > ZaloConstants.MaxTextLength)
-            throw new InvalidOperationException($"A Zalo message is limited to {ZaloConstants.MaxTextLength} characters.");
+            throw new ZaloApiException(
+                ZaloErrorCodes.ParameterOverLimit,
+                $"A Zalo message is limited to {ZaloConstants.MaxTextLength} characters.");
 
         var request = new ZaloSendRequest(
             new ZaloRecipient(externalUserId),
@@ -49,6 +51,8 @@ public sealed class ZaloService(
             ct);
 
         EnsureSuccess(answer);
+
+        return answer.Data?.MessageId;
     }
 
     public bool IsValidSignature(
