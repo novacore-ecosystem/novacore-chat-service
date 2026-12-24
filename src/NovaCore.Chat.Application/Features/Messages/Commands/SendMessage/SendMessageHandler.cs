@@ -8,6 +8,7 @@ public sealed class SendMessageHandler(
     IMessageWriteService messageWriteService,
     IChatActor actor,
     IChatNotifier notifier,
+    ChannelRelay channelRelay,
     IEventOutbox eventOutbox) : ICommandHandler<SendMessageCommand, MessageDto>
 {
     public async Task<MessageDto> Handle(
@@ -66,6 +67,10 @@ public sealed class SendMessageHandler(
             [.. recipients.Where(x => x != actor.Id)],
             mentioned);
         await eventOutbox.EnqueueAsync(integrationEvent, ct);
+        await channelRelay.RelayAsync(
+            sent.Conversation,
+            sent.Message,
+            ct);
 
         return message;
     }
