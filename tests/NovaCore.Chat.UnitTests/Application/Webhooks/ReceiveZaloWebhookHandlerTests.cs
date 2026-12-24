@@ -1,3 +1,6 @@
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
+
 using MediatR;
 
 using NovaCore.Chat.Application.Abstractions.Channels;
@@ -7,6 +10,7 @@ using NovaCore.Chat.Application.Webhooks.Zalo.Events.UserSentText;
 using NovaCore.Chat.Application.Webhooks.Zalo.ReceiveZaloWebhook;
 using NovaCore.Chat.Domain.Channels;
 using NovaCore.Chat.Domain.Contacts;
+using NovaCore.Chat.UnitTests.Support;
 
 namespace NovaCore.Chat.UnitTests.Application.Webhooks;
 
@@ -47,7 +51,8 @@ public class ReceiveZaloWebhookHandlerTests
             registry,
             _accounts,
             _verifier,
-            _publisher);
+            _publisher,
+            NullLogger<ReceiveZaloWebhookHandler>.Instance);
     }
 
     [Fact]
@@ -94,5 +99,27 @@ public class ReceiveZaloWebhookHandlerTests
         accepted.ShouldBeTrue();
         await _accounts.DidNotReceiveWithAnyArgs().FindActiveAsync(default, default!, default);
         await _publisher.DidNotReceiveWithAnyArgs().Publish(default(IWebhookEvent)!, default);
+    }
+
+    [Theory]
+    [InlineData(_textBody, "sig")]
+    [InlineData("""{"event_name":"follow","recipient":{"id":"oa-1"}}""", "sig")]
+    [InlineData("not json", "sig")]
+    [InlineData(_textBody, "forged")]
+    public async Task The_raw_body_is_logged_whatever_the_outcome(string body, string signature)
+    {
+        var logger = new ListLogger<ReceiveZaloWebhookHandler>();
+        var handler = new ReceiveZaloWebhookHandler(
+            WebhookEventRegistry.FromAssembly(typeof(OnZaloUserSentTextEvent).Assembly),
+            _accounts,
+            _verifier,
+            _publisher,
+            logger);
+
+        await handler.Handle(new ReceiveZaloWebhookCommand(body, signature));
+
+        logger.Entries.ShouldContain(e => e.Level == LogLevel.Information
+            && e.Message.Contains(body)
+            && e.Message.Contains(signature));
     }
 }
