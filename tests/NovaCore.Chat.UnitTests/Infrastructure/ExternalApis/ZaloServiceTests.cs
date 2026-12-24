@@ -1,3 +1,4 @@
+using NovaCore.Chat.Application.Abstractions.Channels;
 using System.Security.Cryptography;
 using System.Text;
 
@@ -144,6 +145,37 @@ public class ZaloServiceTests
         var logs = string.Join("\n", kit.ApiLogger.Entries.Select(e => e.Message));
         logs.ShouldNotContain("leaked-value");
         logs.ShouldContain("\"access_token\":\"***\"");
+    }
+
+    [Fact]
+    public async Task The_id_zalo_gives_the_message_is_returned()
+    {
+        var kit = new ZaloTestKit(new FakeHttpHandler(_ok));
+
+        var id = await kit.Service.SendTextAsync(kit.Account, "u-1", "Xin chao");
+
+        id.ShouldBe("m-9");
+    }
+
+    [Theory]
+    [InlineData(-230, ChannelFailureReason.OutsideMessagingWindow)]
+    [InlineData(-232, ChannelFailureReason.OutsideMessagingWindow)]
+    [InlineData(-213, ChannelFailureReason.CustomerUnreachable)]
+    [InlineData(-32, ChannelFailureReason.RateLimited)]
+    [InlineData(-210, ChannelFailureReason.InvalidMessage)]
+    [InlineData(-321, ChannelFailureReason.QuotaOrBilling)]
+    [InlineData(-999, ChannelFailureReason.Unknown)]
+    public async Task A_refusal_carries_the_reason_of_its_code(
+        int code,
+        ChannelFailureReason reason)
+    {
+        var kit = new ZaloTestKit(new FakeHttpHandler($"{{\"error\":{code},\"message\":\"x\"}}"));
+
+        var act = () => kit.Service.SendTextAsync(kit.Account, "u-1", "Xin chao");
+
+        var exception = await Should.ThrowAsync<ChannelDeliveryException>(act);
+        exception.Reason.ShouldBe(reason);
+        exception.Code.ShouldBe(code);
     }
 
     private static string Sign(string text)

@@ -1,3 +1,5 @@
+using Microsoft.Extensions.Logging.Abstractions;
+
 using NovaCore.Chat.Application.Abstractions.Channels;
 using NovaCore.Chat.Application.Abstractions.Persistence.Channels;
 using NovaCore.Chat.Application.Abstractions.Persistence.Contacts;
@@ -65,7 +67,9 @@ public class ChannelRelayTests
             _contacts,
             _accounts,
             _sender,
-            new NoticePublisher(_messages, _notifier));
+            _messages,
+            new NoticePublisher(_messages, _notifier),
+            NullLogger<ChannelRelay>.Instance);
 
     [Fact]
     public async Task A_staff_reply_to_a_zalo_customer_is_sent_through_the_account()
@@ -128,7 +132,7 @@ public class ChannelRelayTests
                 Arg.Any<string>(),
                 Arg.Any<string>(),
                 Arg.Any<CancellationToken>())
-            .Returns(Task.FromException(new InvalidOperationException("refused")));
+            .Returns<Task<string?>>(_ => throw new InvalidOperationException("refused"));
 
         await Relay().RelayAsync(_conversation, _reply);
 
@@ -152,5 +156,69 @@ public class ChannelRelayTests
             null,
             "channel.delivery-failed:Zalo",
             Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    public async Task A_refusal_with_a_known_reason_posts_a_notice_that_names_it()
+    {
+        _sender.SendTextAsync(
+                Arg.Any<ChannelAccount>(),
+                Arg.Any<string>(),
+                Arg.Any<string>(),
+                Arg.Any<CancellationToken>())
+            .Returns<Task<string?>>(_ => throw new ChannelDeliveryException(
+                ChannelFailureReason.OutsideMessagingWindow,
+                -230,
+                "no interaction"));
+
+        await Relay().RelayAsync(_conversation, _reply);
+
+        await _messages.Received(1).AddNoticeAsync(
+            _conversation.Id,
+            null,
+            "channel.delivery-failed.outside-window:Zalo",
+            Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    public async Task The_id_the_channel_gave_the_message_is_saved()
+    {
+        _sender.SendTextAsync(
+                Arg.Any<ChannelAccount>(),
+                Arg.Any<string>(),
+                Arg.Any<string>(),
+                Arg.Any<CancellationToken>())
+            .Returns("zalo-m-1");
+
+        await Relay().RelayAsync(_conversation, _reply);
+
+        await _messages.Received(1).LinkExternalMessageAsync(
+            _reply.Id,
+            "zalo-m-1",
+            Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    public async Task A_failure_to_save_the_id_does_not_look_like_a_failed_delivery()
+    {
+        _sender.SendTextAsync(
+                Arg.Any<ChannelAccount>(),
+                Arg.Any<string>(),
+                Arg.Any<string>(),
+                Arg.Any<CancellationToken>())
+            .Returns("zalo-m-1");
+        _messages.LinkExternalMessageAsync(
+                Arg.Any<Guid>(),
+                Arg.Any<string>(),
+                Arg.Any<CancellationToken>())
+            .Returns<Task>(_ => throw new InvalidOperationException("db down"));
+
+        await Relay().RelayAsync(_conversation, _reply);
+
+        await _messages.DidNotReceiveWithAnyArgs().AddNoticeAsync(
+            default,
+            default,
+            default!,
+            default);
     }
 }
