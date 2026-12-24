@@ -19,4 +19,17 @@ public sealed class ChannelMessageService(ChannelMessengerResolver resolver) : I
             text,
             ct);
     }
+
+    public async Task<ChannelUserProfile?> GetUserProfileAsync(
+        ChannelAccount account,
+        string externalUserId,
+        CancellationToken ct = default)
+    {
+        var messenger = resolver.Resolve(account.Channel);
+
+        return await messenger.GetUserProfileAsync(
+            account,
+            externalUserId,
+            ct);
+    }
 }

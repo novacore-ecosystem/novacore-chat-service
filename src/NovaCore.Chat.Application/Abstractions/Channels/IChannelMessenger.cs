@@ -27,4 +27,15 @@ public interface IChannelMessenger
         string externalUserId,
         string text,
         CancellationToken ct = default);
+
+    /// <summary>
+    /// Reads the profile of a customer known to the account
+    /// </summary>
+    /// <param name="account">Account the customer wrote to</param>
+    /// <param name="externalUserId">Id of the customer on the channel</param>
+    /// <returns>The profile, or null when the channel does not know the customer</returns>
+    Task<ChannelUserProfile?> GetUserProfileAsync(
+        ChannelAccount account,
+        string externalUserId,
+        CancellationToken ct = default);
 }

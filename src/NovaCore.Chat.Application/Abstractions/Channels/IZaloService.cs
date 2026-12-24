@@ -20,15 +20,4 @@ public interface IZaloService : IChannelMessenger
         string body,
         string timestamp,
         string signature);
-
-    /// <summary>
-    /// Reads the profile of a customer known to the account
-    /// </summary>
-    /// <param name="account">Account the customer wrote to</param>
-    /// <param name="externalUserId">Id of the customer on Zalo</param>
-    /// <returns>The profile, or null when Zalo does not know the customer</returns>
-    Task<ChannelUserProfile?> GetUserProfileAsync(
-        ChannelAccount account,
-        string externalUserId,
-        CancellationToken ct = default);
 }
