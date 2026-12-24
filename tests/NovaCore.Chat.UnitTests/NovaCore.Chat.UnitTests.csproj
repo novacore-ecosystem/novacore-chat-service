@@ -5,6 +5,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\src\NovaCore.Chat.API\NovaCore.Chat.API.csproj" />
     <ProjectReference Include="..\..\src\NovaCore.Chat.Application\NovaCore.Chat.Application.csproj" />
     <ProjectReference Include="..\..\src\NovaCore.Chat.Domain\NovaCore.Chat.Domain.csproj" />
     <ProjectReference Include="..\..\src\NovaCore.Chat.DbMigrator\NovaCore.Chat.DbMigrator.csproj" />
