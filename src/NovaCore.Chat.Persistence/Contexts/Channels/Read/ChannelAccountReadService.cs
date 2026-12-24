@@ -31,6 +31,15 @@ public sealed class ChannelAccountReadService(ChatDbContext context)
             .FirstOrDefaultAsync(ct);
     }
 
+    public async Task<ChannelAccount?> FindAsync(
+        Guid id,
+        CancellationToken ct = default)
+    {
+        return await context.ChannelAccounts
+            .AsNoTracking()
+            .FirstOrDefaultAsync(x => x.Id == id, ct);
+    }
+
     public async Task<IReadOnlyList<ChannelAccount>> ListAsync(CancellationToken ct = default)
     {
         return await context.ChannelAccounts

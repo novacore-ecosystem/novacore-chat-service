@@ -35,6 +35,10 @@ public sealed class ChannelAccountConfig : IEntityTypeConfiguration<ChannelAccou
             .HasMaxLength(ChannelAccount.MaxValueLength);
 
         builder
+            .Property(x => x.RefreshToken)
+            .HasMaxLength(ChannelAccount.MaxValueLength);
+
+        builder
             .HasIndex(x => new { x.Channel, x.ExternalId })
             .IsUnique();
 

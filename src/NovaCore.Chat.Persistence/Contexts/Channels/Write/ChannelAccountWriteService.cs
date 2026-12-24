@@ -20,8 +20,7 @@ public sealed class ChannelAccountWriteService(
         Guid id,
         string name,
         string appId,
-        string secretKey,
-        string accessToken,
+        string? secretKey,
         Guid? queueId,
         bool isActive,
         CancellationToken ct = default)
@@ -34,10 +33,39 @@ public sealed class ChannelAccountWriteService(
                     name,
                     appId,
                     secretKey,
-                    accessToken,
                     queueId);
                 account.SetActive(isActive);
             },
+            ct);
+        await unitOfWork.SaveChangesAsync(ct);
+    }
+
+    public async Task SetTokensAsync(
+        Guid id,
+        string accessToken,
+        string? refreshToken,
+        DateTimeOffset? expiresAt,
+        DateTimeOffset now,
+        CancellationToken ct = default)
+    {
+        await repository.UpdateAsync(
+            id,
+            account => account.SetTokens(
+                accessToken,
+                refreshToken,
+                expiresAt,
+                now),
+            ct);
+        await unitOfWork.SaveChangesAsync(ct);
+    }
+
+    public async Task RequireReauthorizationAsync(
+        Guid id,
+        CancellationToken ct = default)
+    {
+        await repository.UpdateAsync(
+            id,
+            account => account.RequireReauthorization(),
             ct);
         await unitOfWork.SaveChangesAsync(ct);
     }

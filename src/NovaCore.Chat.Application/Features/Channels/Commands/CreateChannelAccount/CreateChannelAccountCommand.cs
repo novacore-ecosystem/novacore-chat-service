@@ -7,4 +7,5 @@ public sealed record CreateChannelAccountCommand(
     string AppId,
     string SecretKey,
     string AccessToken,
+    string? RefreshToken,
     Guid? QueueId) : ICommand<Guid>;

@@ -5,7 +5,8 @@ namespace NovaCore.Chat.Application.Features.Channels.Commands.CreateChannelAcco
 
 public sealed class CreateChannelAccountHandler(
     IChannelAccountReadService readService,
-    IChannelAccountWriteService writeService) : ICommandHandler<CreateChannelAccountCommand, Guid>
+    IChannelAccountWriteService writeService,
+    TimeProvider timeProvider) : ICommandHandler<CreateChannelAccountCommand, Guid>
 {
     public async Task<Guid> Handle(
         CreateChannelAccountCommand request,
@@ -26,6 +27,13 @@ public sealed class CreateChannelAccountHandler(
             request.SecretKey,
             request.AccessToken,
             request.QueueId);
+
+        var now = timeProvider.GetUtcNow();
+        account.SetTokens(
+            request.AccessToken,
+            request.RefreshToken,
+            now + ChannelAccountDefaults.TypedTokenLifetime,
+            now);
         await writeService.AddAsync(account, ct);
 
         return account.Id;

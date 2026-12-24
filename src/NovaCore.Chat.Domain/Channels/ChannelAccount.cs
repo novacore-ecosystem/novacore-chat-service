@@ -27,6 +27,14 @@ public sealed class ChannelAccount : AggregateRoot<Guid>, IAuditable
     public string SecretKey { get; private set; } = string.Empty;
     /// <summary>Token used to send messages</summary>
     public string AccessToken { get; private set; } = string.Empty;
+    /// <summary>Token that gets a new access token; empty when the platform has none</summary>
+    public string RefreshToken { get; private set; } = string.Empty;
+    /// <summary>When the access token stops working; empty when unknown</summary>
+    public DateTimeOffset? AccessTokenExpiresAt { get; private set; }
+    /// <summary>When the tokens were last set or renewed</summary>
+    public DateTimeOffset? TokensUpdatedAt { get; private set; }
+    /// <summary>Whether the tokens cannot be renewed and the tenant must authorize the app again</summary>
+    public bool NeedsReauthorization { get; private set; }
     /// <summary>Queue that receives new conversations; empty for the default queue</summary>
     public Guid? QueueId { get; private set; }
     /// <summary>Whether incoming events are accepted</summary>
@@ -64,31 +72,32 @@ public sealed class ChannelAccount : AggregateRoot<Guid>, IAuditable
                 externalId,
                 MaxValueLength,
                 "Account id"),
+            AccessToken = Guard.Required(
+                accessToken,
+                MaxValueLength,
+                "Access token"),
             IsActive = true,
         };
         account.Update(
             name,
             appId,
             secretKey,
-            accessToken,
             queueId);
 
         return account;
     }
 
     /// <summary>
-    /// Changes the labels, credentials and routing
+    /// Changes the labels, the signing secret and the routing
     /// </summary>
     /// <param name="name">Name</param>
     /// <param name="appId">Application id</param>
-    /// <param name="secretKey">Secret that signs events</param>
-    /// <param name="accessToken">Token to send messages</param>
+    /// <param name="secretKey">Secret that signs events; blank keeps the current one</param>
     /// <param name="queueId">Queue for new conversations</param>
     public void Update(
         string name,
         string appId,
-        string secretKey,
-        string accessToken,
+        string? secretKey,
         Guid? queueId)
     {
         Name = Guard.Required(
@@ -99,14 +108,12 @@ public sealed class ChannelAccount : AggregateRoot<Guid>, IAuditable
             appId,
             MaxValueLength,
             "App id");
-        SecretKey = Guard.Required(
-            secretKey,
-            MaxValueLength,
-            "Secret key");
-        AccessToken = Guard.Required(
-            accessToken,
-            MaxValueLength,
-            "Access token");
+        if (!string.IsNullOrWhiteSpace(secretKey) || SecretKey.Length == 0)
+            SecretKey = Guard.Required(
+                secretKey,
+                MaxValueLength,
+                "Secret key");
+
         QueueId = queueId;
     }
 
@@ -115,4 +122,52 @@ public sealed class ChannelAccount : AggregateRoot<Guid>, IAuditable
     /// </summary>
     /// <param name="isActive">Is active</param>
     public void SetActive(bool isActive) => IsActive = isActive;
+
+    #region Tokens
+    // Tokens the platform issues to send messages, with their expiry and renewal state
+
+    /// <summary>
+    /// Replaces the tokens and clears the need to authorize again
+    /// </summary>
+    /// <param name="accessToken">Token to send messages</param>
+    /// <param name="refreshToken">Token that renews the access token; blank when the platform has none</param>
+    /// <param name="expiresAt">When the access token stops working</param>
+    /// <param name="now">Current time</param>
+    public void SetTokens(
+        string accessToken,
+        string? refreshToken,
+        DateTimeOffset? expiresAt,
+        DateTimeOffset now)
+    {
+        AccessToken = Guard.Required(
+            accessToken,
+            MaxValueLength,
+            "Access token");
+        RefreshToken = refreshToken?.Trim() ?? string.Empty;
+        AccessTokenExpiresAt = expiresAt;
+        TokensUpdatedAt = now;
+        NeedsReauthorization = false;
+    }
+
+    /// <summary>
+    /// Marks the tokens as unusable until the tenant authorizes the app again
+    /// </summary>
+    public void RequireReauthorization() => NeedsReauthorization = true;
+
+    /// <summary>
+    /// Tells whether the access token should be renewed now
+    /// </summary>
+    /// <param name="now">Current time</param>
+    /// <param name="margin">How long before expiry to renew</param>
+    /// <returns>True when a refresh token exists and the access token is expired or about to expire</returns>
+    public bool IsDueForRenewal(
+        DateTimeOffset now,
+        TimeSpan margin)
+    {
+        var canRenew = RefreshToken.Length > 0 && !NeedsReauthorization;
+        var isExpiring = AccessTokenExpiresAt is null || AccessTokenExpiresAt - now <= margin;
+
+        return canRenew && isExpiring;
+    }
+    #endregion
 }

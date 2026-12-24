@@ -10,6 +10,7 @@ public sealed record CreateChannelAccountRequest(
     string AppId,
     string SecretKey,
     string AccessToken,
+    string? RefreshToken,
     Guid? QueueId);
 
 public sealed class CreateChannelAccountEndpoint : ICarterModule
@@ -22,7 +23,7 @@ public sealed class CreateChannelAccountEndpoint : ICarterModule
         "",
         "## Notes",
         "- Requires permission `chat-service:setups:manage`.",
-        "- `externalId` is the Official Account id; `appId` and `secretKey` verify incoming events; `accessToken` sends replies.",
+        "- `externalId` is the Official Account id; `appId` and `secretKey` verify incoming events; `accessToken` sends replies and `refreshToken` renews it automatically (access token lasts about 25 hours on Zalo).",
         "- `queueId` is optional; empty uses the default queue. The same account cannot be connected twice (409).",
         "",
         "## Values",
@@ -43,6 +44,7 @@ public sealed class CreateChannelAccountEndpoint : ICarterModule
                 request.AppId,
                 request.SecretKey,
                 request.AccessToken,
+                request.RefreshToken,
                 request.QueueId);
             var id = await sender.Send(command, ct);
             return ApiResponse<Guid>.Ok(id);

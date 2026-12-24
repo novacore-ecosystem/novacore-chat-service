@@ -25,6 +25,15 @@ public interface IChannelAccountReadService
         CancellationToken ct = default);
 
     /// <summary>
+    /// Reads an account by its id
+    /// </summary>
+    /// <param name="id">Account id</param>
+    /// <returns>The account, or null</returns>
+    Task<ChannelAccount?> FindAsync(
+        Guid id,
+        CancellationToken ct = default);
+
+    /// <summary>
     /// Lists all accounts
     /// </summary>
     /// <returns>A collection of accounts</returns>

@@ -5,8 +5,9 @@ namespace NovaCore.Chat.API.Endpoints.Channels.Admin;
 public sealed record UpdateChannelAccountRequest(
     string Name,
     string AppId,
-    string SecretKey,
-    string AccessToken,
+    string? SecretKey,
+    string? AccessToken,
+    string? RefreshToken,
     Guid? QueueId,
     bool IsActive);
 
@@ -20,7 +21,7 @@ public sealed class UpdateChannelAccountEndpoint : ICarterModule
         "",
         "## Notes",
         "- Requires permission `chat-service:setups:manage`.",
-        "- Route values: `id`. Secrets are write-only; send the current value to keep it.",
+        "- Route values: `id`. Secrets are write-only; leave `secretKey`, `accessToken` and `refreshToken` blank to keep the current ones. New tokens clear the `needsReauthorization` state.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)
@@ -37,6 +38,7 @@ public sealed class UpdateChannelAccountEndpoint : ICarterModule
                 request.AppId,
                 request.SecretKey,
                 request.AccessToken,
+                request.RefreshToken,
                 request.QueueId,
                 request.IsActive);
             await sender.Send(command, ct);

@@ -9,7 +9,11 @@ public sealed record ChannelAccountDto(
     string Name,
     string AppId,
     Guid? QueueId,
-    bool IsActive)
+    bool IsActive,
+    bool HasRefreshToken,
+    DateTimeOffset? AccessTokenExpiresAt,
+    DateTimeOffset? TokensUpdatedAt,
+    bool NeedsReauthorization)
 {
     public static ChannelAccountDto From(ChannelAccount account) => new(
         account.Id,
@@ -18,5 +22,9 @@ public sealed record ChannelAccountDto(
         account.Name,
         account.AppId,
         account.QueueId,
-        account.IsActive);
+        account.IsActive,
+        account.RefreshToken.Length > 0,
+        account.AccessTokenExpiresAt,
+        account.TokensUpdatedAt,
+        account.NeedsReauthorization);
 }
