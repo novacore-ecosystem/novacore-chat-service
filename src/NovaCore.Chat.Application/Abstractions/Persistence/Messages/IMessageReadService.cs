@@ -40,4 +40,13 @@ public interface IMessageReadService
         DateTime since,
         int limit,
         CancellationToken ct = default);
+
+    /// <summary>
+    /// Reads the messages that a messaging channel knows by the given ids
+    /// </summary>
+    /// <param name="externalMessageIds">Ids given by the channel</param>
+    /// <returns>A collection of messages</returns>
+    Task<IReadOnlyList<Message>> ListByExternalIdsAsync(
+        IReadOnlyCollection<string> externalMessageIds,
+        CancellationToken ct = default);
 }

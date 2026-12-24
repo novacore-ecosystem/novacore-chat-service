@@ -66,4 +66,24 @@ internal static class ZaloPayload
             _ => "",
         };
     }
+
+    /// <summary>
+    /// Reads an array of strings or numbers as texts
+    /// </summary>
+    /// <param name="parent">Element that holds the property</param>
+    /// <param name="name">Property name</param>
+    /// <returns>The values, empty when the property is missing or not an array</returns>
+    public static string[] ReadList(
+        JsonElement parent,
+        string name)
+    {
+        var child = Child(parent, name);
+        if (child.ValueKind != JsonValueKind.Array) return [];
+
+        return child
+            .EnumerateArray()
+            .Select(x => x.ValueKind == JsonValueKind.String ? x.GetString() ?? "" : x.GetRawText())
+            .Where(x => x != "")
+            .ToArray();
+    }
 }

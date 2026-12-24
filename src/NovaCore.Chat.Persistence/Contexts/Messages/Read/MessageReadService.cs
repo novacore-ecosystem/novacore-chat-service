@@ -77,6 +77,16 @@ public sealed class MessageReadService(ChatDbContext context)
     /// </summary>
     /// <param name="query">Query of messages</param>
     /// <returns>The query</returns>
+    public async Task<IReadOnlyList<Message>> ListByExternalIdsAsync(
+        IReadOnlyCollection<string> externalMessageIds,
+        CancellationToken ct = default)
+    {
+        return await context.Messages
+            .AsNoTracking()
+            .Where(x => x.ExternalMessageId != null && externalMessageIds.Contains(x.ExternalMessageId))
+            .ToArrayAsync(ct);
+    }
+
     private static IQueryable<Message> WithDetails(IQueryable<Message> query)
         => query
             .AsNoTracking()
