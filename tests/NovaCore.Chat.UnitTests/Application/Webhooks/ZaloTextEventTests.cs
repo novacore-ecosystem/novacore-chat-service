@@ -1,6 +1,6 @@
-using NovaCore.Chat.Application.Features.Channels.Zalo;
+using NovaCore.Chat.Application.Features.Webhooks.Zalo;
 
-namespace NovaCore.Chat.UnitTests.Application.Channels;
+namespace NovaCore.Chat.UnitTests.Application.Webhooks;
 
 public class ZaloTextEventTests
 {

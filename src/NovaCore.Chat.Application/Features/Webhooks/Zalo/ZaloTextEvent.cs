@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace NovaCore.Chat.Application.Features.Channels.Zalo;
+namespace NovaCore.Chat.Application.Features.Webhooks.Zalo;
 
 /// <summary>
 /// Text message a customer sent to a Zalo Official Account
