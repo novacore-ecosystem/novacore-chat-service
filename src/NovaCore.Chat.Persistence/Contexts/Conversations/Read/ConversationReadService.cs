@@ -34,6 +34,19 @@ public sealed class ConversationReadService(ChatDbContext context)
             .FirstOrDefaultAsync(x => x.Id == id, ct);
     }
 
+    public async Task<Guid?> FindOpenSupportIdAsync(
+        Guid contactId,
+        CancellationToken ct = default)
+    {
+        return await context.Conversations
+            .Where(x => x.Type == ConversationType.Support
+                && x.ContactId == contactId
+                && x.Status != ConversationStatus.Closed)
+            .OrderByDescending(x => x.CreatedAt)
+            .Select(x => (Guid?)x.Id)
+            .FirstOrDefaultAsync(ct);
+    }
+
     public async Task<Guid?> FindDirectIdAsync(
         string directKey,
         CancellationToken ct = default)

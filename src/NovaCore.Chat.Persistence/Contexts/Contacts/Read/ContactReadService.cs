@@ -24,6 +24,19 @@ public sealed class ContactReadService(ChatDbContext context)
             .FirstOrDefaultAsync(x => x.UserId == userId, ct);
     }
 
+    public async Task<Contact?> FindByExternalAsync(
+        ContactChannel channel,
+        string externalId,
+        CancellationToken ct = default)
+    {
+        return await context.Contacts
+            .AsNoTracking()
+            .FirstOrDefaultAsync(
+                x => x.ExternalChannel == channel
+                    && x.ExternalId == externalId,
+                ct);
+    }
+
     public async Task<PaginatedResult<Contact>> SearchAsync(
         string? text,
         int page,

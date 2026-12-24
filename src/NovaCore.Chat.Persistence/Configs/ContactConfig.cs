@@ -36,6 +36,14 @@ public sealed class ContactConfig : IEntityTypeConfiguration<Contact>
             .HasIndex(x => x.UserId)
             .IsUnique();
 
+        builder
+            .Property(x => x.ExternalId)
+            .HasMaxLength(Contact.MaxExternalIdLength);
+
+        builder
+            .HasIndex(x => new { x.ExternalChannel, x.ExternalId })
+            .IsUnique();
+
         builder.ConfigureCommonFields();
     }
 }

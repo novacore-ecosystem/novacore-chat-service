@@ -21,6 +21,15 @@ public interface IConversationReadService
         CancellationToken ct = default);
 
     /// <summary>
+    /// Finds the support conversation of a customer that is not closed
+    /// </summary>
+    /// <param name="contactId">Contact id</param>
+    /// <returns>Its id, or null</returns>
+    Task<Guid?> FindOpenSupportIdAsync(
+        Guid contactId,
+        CancellationToken ct = default);
+
+    /// <summary>
     /// Finds the direct conversation of a pair of users
     /// </summary>
     /// <param name="directKey">Key of the pair</param>

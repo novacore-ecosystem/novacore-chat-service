@@ -21,6 +21,17 @@ public interface IContactReadService
         CancellationToken ct = default);
 
     /// <summary>
+    /// Reads a customer of a messaging platform
+    /// </summary>
+    /// <param name="channel">Messaging platform</param>
+    /// <param name="externalId">Id on the platform</param>
+    /// <returns>The contact, or null</returns>
+    Task<Contact?> FindByExternalAsync(
+        ContactChannel channel,
+        string externalId,
+        CancellationToken ct = default);
+
+    /// <summary>
     /// Searches contacts by name, email or phone
     /// </summary>
     /// <param name="text">Text</param>
