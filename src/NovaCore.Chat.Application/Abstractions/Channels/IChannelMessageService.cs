@@ -1,0 +1,24 @@
+using NovaCore.Chat.Domain.Channels;
+
+namespace NovaCore.Chat.Application.Abstractions.Channels;
+
+/// <summary>
+/// Messaging entry for flows that serve many channels
+/// </summary>
+/// <remarks>
+/// Picks the adapter of the account's channel, so callers never branch on the channel
+/// </remarks>
+public interface IChannelMessageService
+{
+    /// <summary>
+    /// Sends a text message to a customer through the channel of the account
+    /// </summary>
+    /// <param name="account">Account to send from</param>
+    /// <param name="externalUserId">Id of the customer on the channel</param>
+    /// <param name="text">Message text</param>
+    Task SendTextAsync(
+        ChannelAccount account,
+        string externalUserId,
+        string text,
+        CancellationToken ct = default);
+}
