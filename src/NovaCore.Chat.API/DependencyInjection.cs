@@ -1,6 +1,7 @@
 using System.Text.Json.Serialization;
 
 using NovaCore.BuildingBlock.MultiTenancy.Web;
+using NovaCore.BuildingBlock.MultiTenancy.Web.Contributors;
 using NovaCore.BuildingBlock.Web.Audit;
 using NovaCore.BuildingBlock.Web.Cors;
 using NovaCore.BuildingBlock.Web.CurrentUser;
@@ -11,6 +12,7 @@ using NovaCore.BuildingBlock.Web.HealthChecks;
 using NovaCore.BuildingBlock.Web.Swagger;
 using NovaCore.BuildingBlock.Web.Swagger.Configuration;
 using NovaCore.Chat.API.Security;
+using NovaCore.Chat.API.Tenancy;
 using NovaCore.Chat.Infrastructure;
 
 namespace NovaCore.Chat.API;
@@ -47,6 +49,7 @@ public static class DependencyInjection
             .AddTokenAuthentication(configuration)
             .AddRateLimits(configuration)
             .AddTenantResolution()
+            .AddTenantContributors()
             .AddSwaggerDocumentation(SwaggerOptions)
             .AddHttpAuditMetadataProvider(ServiceNames.Self)
             .AddCors(configuration)
@@ -70,6 +73,18 @@ public static class DependencyInjection
         => configuration
             .GetSection("Cors:AllowedOrigins")
             .Get<string[]>() ?? [];
+
+    /// <summary>
+    /// Adds the ways this service finds the tenant besides the shared ones
+    /// </summary>
+    /// <param name="services">Service collection</param>
+    /// <returns>The same collection</returns>
+    private static IServiceCollection AddTenantContributors(this IServiceCollection services)
+    {
+        services.AddSingleton<ITenantResolveContributor, WebhookTenantContributor>();
+
+        return services;
+    }
 
     /// <summary>
     /// Allows the configured browser origins; none means no cross-origin access

@@ -16,14 +16,15 @@ public sealed class ReceiveZaloWebhookEndpoint : ICarterModule
         "",
         "## Notes",
         "- Called by Zalo, not by browsers. Anonymous, but every event must carry a valid signature (`X-ZEvent-Signature`).",
-        "- The tenant is resolved from the host of the webhook URL (subdomain), because Zalo cannot send headers.",
+        "- The tenant is the last segment of the URL (`/webhooks/zalo/{tenant}`, an id or key), because Zalo cannot send headers. Register this URL in the Zalo app.",
         "- Only text messages of customers are handled; other events answer 200 and are ignored.",
         "- An unknown account or a bad signature answers 401.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPost("/webhooks/zalo", async (
+        app.MapPost("/webhooks/zalo/{tenant}", async (
+            [FromRoute] string tenant,
             HttpRequest httpRequest,
             [FromServices] IChannelAccountReadService accountReadService,
             [FromServices] IChannelSignatureVerifier verifier,
