@@ -4,7 +4,7 @@ using NovaCore.Chat.Application.Features.Channels.Commands.ReceiveChannelMessage
 using NovaCore.Chat.Application.Features.Channels.Zalo;
 using NovaCore.Chat.Domain.Contacts;
 
-namespace NovaCore.Chat.API.Endpoints.Channels;
+namespace NovaCore.Chat.API.Endpoints.Webhooks.Zalo;
 
 public sealed class ReceiveZaloWebhookEndpoint : ICarterModule
 {
@@ -60,7 +60,7 @@ public sealed class ReceiveZaloWebhookEndpoint : ICarterModule
 
             return Results.Ok();
         })
-        .WithTags("Channels")
+        .WithTags("Webhooks (Zalo)")
         .AllowAnonymous()
         .WithSummary("Chat_ReceiveZaloWebhook")
         .WithDisplayName("Receive Zalo Webhook API")
