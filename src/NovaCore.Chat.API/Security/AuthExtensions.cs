@@ -55,6 +55,7 @@ internal static class AuthExtensions
 
         services.AddScoped<IChatActor, ChatActor>();
         services.AddScoped<IGuestTokenIssuer, GuestTokenIssuer>();
+        services.AddScoped<IGuestTokenReader, GuestTokenReader>();
 
         return services;
     }

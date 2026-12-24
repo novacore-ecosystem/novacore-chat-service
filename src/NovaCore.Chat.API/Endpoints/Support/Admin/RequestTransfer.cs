@@ -15,7 +15,7 @@ public sealed class RequestTransferEndpoint : ICarterModule
         "As a support agent, I ask another agent to take over a conversation.",
         "",
         "## Notes",
-        "- Requires permission `chat-support:serve`.",
+        "- Requires permission `chat-service:supports:serve`.",
         "- Route values: `id`.",
         "- `toUserId` is required; `reason` is optional. A pending transfer expires if it is not answered.",
     ];

@@ -16,7 +16,7 @@ public sealed class UpdateReasonSuggestionEndpoint : ICarterModule
         "As a support administrator, I change a reason suggestion's texts, order or active state.",
         "",
         "## Notes",
-        "- Requires permission `chat-setup:manage`.",
+        "- Requires permission `chat-service:setups:manage`.",
         "- Route values: `id`.",
     ];
 

@@ -11,7 +11,7 @@ public sealed class SearchContactsEndpoint : ICarterModule
         "As a support agent, I find customer contacts.",
         "",
         "## Notes",
-        "- Requires permission `chat-contact:view`.",
+        "- Requires permission `chat-service:contacts:view`.",
         "- `page` starts at 1.",
     ];
 

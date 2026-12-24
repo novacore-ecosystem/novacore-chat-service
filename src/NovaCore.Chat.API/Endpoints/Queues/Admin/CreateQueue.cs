@@ -17,7 +17,7 @@ public sealed class CreateQueueEndpoint : ICarterModule
         "As a support administrator, I create a support queue.",
         "",
         "## Notes",
-        "- Requires permission `chat-setup:manage`.",
+        "- Requires permission `chat-service:setups:manage`.",
         "- `code` is unique (409 when used).",
     ];
 

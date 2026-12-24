@@ -13,7 +13,7 @@ public sealed class SendSystemMessageEndpoint : ICarterModule
         "As a backend service or administrator, I post a system message into a conversation.",
         "",
         "## Notes",
-        "- Requires permission `chat-system-message:send`.",
+        "- Requires permission `chat-service:system-messages:send`.",
         "- Route values: `id`.",
     ];
 

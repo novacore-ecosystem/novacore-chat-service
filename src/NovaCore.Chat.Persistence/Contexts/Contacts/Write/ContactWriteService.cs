@@ -32,4 +32,16 @@ public sealed class ContactWriteService(
             ct);
         await unitOfWork.SaveChangesAsync(ct);
     }
+
+    public async Task LinkUserAsync(
+        Guid id,
+        Guid userId,
+        CancellationToken ct = default)
+    {
+        await repository.UpdateAsync(
+            id,
+            contact => contact.LinkUser(userId),
+            ct);
+        await unitOfWork.SaveChangesAsync(ct);
+    }
 }

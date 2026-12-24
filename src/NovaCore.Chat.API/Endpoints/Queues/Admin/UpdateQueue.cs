@@ -17,7 +17,7 @@ public sealed class UpdateQueueEndpoint : ICarterModule
         "As a support administrator, I rename, reorder or deactivate a queue.",
         "",
         "## Notes",
-        "- Requires permission `chat-setup:manage`.",
+        "- Requires permission `chat-service:setups:manage`.",
         "- Route values: `id`.",
     ];
 

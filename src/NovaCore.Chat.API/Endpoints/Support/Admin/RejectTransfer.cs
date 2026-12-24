@@ -11,7 +11,7 @@ public sealed class RejectTransferEndpoint : ICarterModule
         "As a support agent, I reject a transfer sent to me.",
         "",
         "## Notes",
-        "- Requires permission `chat-support:serve`.",
+        "- Requires permission `chat-service:supports:serve`.",
         "- Route values: `id`, `transferId`.",
     ];
 

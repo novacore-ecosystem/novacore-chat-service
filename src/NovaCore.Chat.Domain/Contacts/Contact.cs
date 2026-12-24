@@ -50,6 +50,20 @@ public sealed class Contact : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
+    /// Ties a guest contact to the account of the customer, keeping its history
+    /// </summary>
+    /// <param name="userId">Account</param>
+    public void LinkUser(Guid userId)
+    {
+        if (UserId == userId) return;
+
+        if (UserId is not null)
+            throw new InvalidStatusException("The contact already belongs to another account.");
+
+        UserId = userId;
+    }
+
+    /// <summary>
     /// Changes how the customer is called and reached
     /// </summary>
     /// <param name="displayName">Name</param>

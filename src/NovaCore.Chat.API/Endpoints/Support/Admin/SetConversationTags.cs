@@ -13,7 +13,7 @@ public sealed class SetConversationTagsEndpoint : ICarterModule
         "As a support agent, I label a conversation with tags.",
         "",
         "## Notes",
-        "- Requires permission `chat-support:serve`.",
+        "- Requires permission `chat-service:supports:serve`.",
         "- Route values: `id`.",
         "- Send the full list of tag ids. A tag that does not exist or is inactive returns 400.",
     ];

@@ -11,7 +11,7 @@ public sealed class CompleteConversationEndpoint : ICarterModule
         "As a support agent, I close a conversation I handled.",
         "",
         "## Notes",
-        "- Requires permission `chat-support:serve`.",
+        "- Requires permission `chat-service:supports:serve`.",
         "- Route values: `id`.",
     ];
 

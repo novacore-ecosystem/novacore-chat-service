@@ -2,6 +2,11 @@
 
 Real-time messaging of NovaCore: direct and group chat between users, and customer support with guests, queues, ownership transfer and history.
 
+## Place in NovaCore
+**Serves:** `nova-cs` (customer support agents: queue, ownership, transfer, history), the visitor chat widget (`nova-landing` and customer sites), and staff chat inside apps.
+**Does not own:** support email, notification delivery (notification service), AI answers (AI service), user accounts (account service).
+**Used by:** `nova-cs`, `nova-landing`, `nova-wcm` during the transition.
+
 ## Run locally
 
 Needs the .NET 10 SDK, PostgreSQL, MongoDB and Kafka, and access to the `github-nova` package feed.
@@ -20,7 +25,7 @@ Multi-tenancy is off by default: everything lives in the host database.
 |---|---|---|
 | User | Access token of the identity service | Direct and group chat; support as a customer, or as staff with permissions |
 | Guest | From `POST /guest-sessions`, valid 7 days, accepted by this service only | Own support conversations |
-| Service | Access token with `chat-system-message:send` | Notices into conversations |
+| Service | Access token with `chat-service:system-messages:send` | Notices into conversations |
 
 ## Routes
 

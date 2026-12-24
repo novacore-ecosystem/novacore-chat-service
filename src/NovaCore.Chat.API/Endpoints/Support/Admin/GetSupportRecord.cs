@@ -11,7 +11,7 @@ public sealed class GetSupportRecordEndpoint : ICarterModule
         "As a support agent or supervisor, I read the support record of a conversation: assignments, transfers, notes, tags and rating.",
         "",
         "## Notes",
-        "- Requires permission `chat-support:view` or `chat-support:serve`.",
+        "- Requires permission `chat-service:supports:view` or `chat-service:supports:serve`.",
         "- Route values: `id`.",
     ];
 

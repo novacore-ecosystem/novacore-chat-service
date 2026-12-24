@@ -25,4 +25,14 @@ public interface IContactWriteService
         Email? email,
         PhoneNumber? phone,
         CancellationToken ct = default);
+
+    /// <summary>
+    /// Ties a guest contact to an account
+    /// </summary>
+    /// <param name="id">Contact id</param>
+    /// <param name="userId">User id</param>
+    Task LinkUserAsync(
+        Guid id,
+        Guid userId,
+        CancellationToken ct = default);
 }

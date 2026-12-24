@@ -11,7 +11,7 @@ public sealed class ListReasonSuggestionsEndpoint : ICarterModule
         "As a support administrator, I list all reason suggestions.",
         "",
         "## Notes",
-        "- Requires permission `chat-setup:view`.",
+        "- Requires permission `chat-service:setups:view`.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

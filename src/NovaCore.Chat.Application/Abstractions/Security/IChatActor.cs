@@ -6,6 +6,8 @@ public interface IChatActor
     Guid Id { get; }
     /// <summary>Whether the caller is a user or a guest</summary>
     ParticipantKind Kind { get; }
+    /// <summary>Display name from the token, or a generic label</summary>
+    string Name { get; }
 
     /// <summary>
     /// Whether the caller holds a permission

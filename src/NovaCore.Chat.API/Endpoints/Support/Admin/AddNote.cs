@@ -4,7 +4,8 @@ namespace NovaCore.Chat.API.Endpoints.Support.Admin;
 
 public sealed record AddNoteRequest(
     string Content,
-    bool IsPinned);
+    bool IsPinned,
+    string? AuthorName = null);
 
 public sealed class AddNoteEndpoint : ICarterModule
 {
@@ -15,7 +16,8 @@ public sealed class AddNoteEndpoint : ICarterModule
         "As a support agent, I add an internal note to a conversation.",
         "",
         "## Notes",
-        "- Requires permission `chat-support:serve`.",
+        "- `authorName` is optional: staff leave it out (the token name is used); a bot sends its own label.",
+        "- Requires permission `chat-service:supports:serve`.",
         "- Route values: `id`.",
         "- Notes are visible to agents only. `isPinned` keeps the note on top.",
     ];
@@ -31,7 +33,8 @@ public sealed class AddNoteEndpoint : ICarterModule
             var command = new AddNoteCommand(
                 id,
                 request.Content,
-                request.IsPinned);
+                request.IsPinned,
+                request.AuthorName);
             var noteId = await sender.Send(command, ct);
             return ApiResponse<Guid>.Ok(noteId);
         })

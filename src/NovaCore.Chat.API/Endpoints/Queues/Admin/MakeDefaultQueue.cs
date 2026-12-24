@@ -11,7 +11,7 @@ public sealed class MakeDefaultQueueEndpoint : ICarterModule
         "As a support administrator, I choose the queue that receives conversations when none is named.",
         "",
         "## Notes",
-        "- Requires permission `chat-setup:manage`.",
+        "- Requires permission `chat-service:setups:manage`.",
         "- Route values: `id`.",
     ];
 

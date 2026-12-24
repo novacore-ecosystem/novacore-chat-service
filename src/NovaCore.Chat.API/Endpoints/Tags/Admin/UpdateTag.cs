@@ -17,7 +17,7 @@ public sealed class UpdateTagEndpoint : ICarterModule
         "As a support administrator, I rename, recolor, reorder or deactivate a label.",
         "",
         "## Notes",
-        "- Requires permission `chat-setup:manage`.",
+        "- Requires permission `chat-service:setups:manage`.",
         "- Route values: `id`.",
     ];
 
