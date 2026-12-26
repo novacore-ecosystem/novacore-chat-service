@@ -1,3 +1,4 @@
+using NovaCore.BuildingBlock.SharedKernel.Security;
 using NovaCore.Chat.Application.Features.Channels.Commands.UpdateChannelAccount;
 
 namespace NovaCore.Chat.API.Endpoints.Channels.Admin;
@@ -5,9 +6,9 @@ namespace NovaCore.Chat.API.Endpoints.Channels.Admin;
 public sealed record UpdateChannelAccountRequest(
     string Name,
     string AppId,
-    string? SecretKey,
-    string? AccessToken,
-    string? RefreshToken,
+    [Sensitive] string? SecretKey,
+    [Sensitive(visibleTail: 4)] string? AccessToken,
+    [Sensitive(visibleTail: 4)] string? RefreshToken,
     Guid? QueueId,
     bool IsActive);
 

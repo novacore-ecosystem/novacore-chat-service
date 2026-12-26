@@ -1,8 +1,9 @@
+using NovaCore.BuildingBlock.SharedKernel.Security;
 using NovaCore.Chat.Application.Features.Support.Commands.LinkGuestContact;
 
 namespace NovaCore.Chat.API.Endpoints.Support;
 
-public sealed record LinkGuestContactRequest(string GuestToken);
+public sealed record LinkGuestContactRequest([Sensitive(visibleTail: 4)] string GuestToken);
 
 public sealed class LinkGuestContactEndpoint : ICarterModule
 {

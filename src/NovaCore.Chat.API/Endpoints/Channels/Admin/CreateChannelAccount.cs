@@ -1,3 +1,4 @@
+using NovaCore.BuildingBlock.SharedKernel.Security;
 using NovaCore.Chat.Application.Features.Channels.Commands.CreateChannelAccount;
 using NovaCore.Chat.Domain.Contacts;
 
@@ -8,9 +9,9 @@ public sealed record CreateChannelAccountRequest(
     string ExternalId,
     string Name,
     string AppId,
-    string SecretKey,
-    string AccessToken,
-    string? RefreshToken,
+    [Sensitive] string SecretKey,
+    [Sensitive(visibleTail: 4)] string AccessToken,
+    [Sensitive(visibleTail: 4)] string? RefreshToken,
     Guid? QueueId);
 
 public sealed class CreateChannelAccountEndpoint : ICarterModule
