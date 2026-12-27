@@ -21,7 +21,7 @@ public sealed class UpdateChannelAccountEndpoint : ICarterModule
         "As an admin, I rotate the credentials of a connected account or switch it off.",
         "",
         "## Notes",
-        "- Requires permission `chat-service:setups:manage`.",
+        "- Requires permission `chat-service:setups:update`.",
         "- Route values: `id`. Secrets are write-only; leave `secretKey`, `accessToken` and `refreshToken` blank to keep the current ones. New tokens clear the `needsReauthorization` state.",
     ];
 
@@ -46,7 +46,7 @@ public sealed class UpdateChannelAccountEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Channels (Admin)")
-        .RequirePermissions(ChatPermissions.Setup.Manage)
+        .RequirePermissions(ChatPermissions.Setup.Update)
         .WithSummary("Chat_UpdateChannelAccount")
         .WithDisplayName("Update Channel Account API")
         .WithDescription(API_DESC.JoinToString("\n"))

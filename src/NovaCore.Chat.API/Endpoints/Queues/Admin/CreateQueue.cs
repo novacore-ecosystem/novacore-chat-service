@@ -17,7 +17,7 @@ public sealed class CreateQueueEndpoint : ICarterModule
         "As a support administrator, I create a support queue.",
         "",
         "## Notes",
-        "- Requires permission `chat-service:setups:manage`.",
+        "- Requires permission `chat-service:setups:create`.",
         "- `code` is unique (409 when used).",
     ];
 
@@ -37,7 +37,7 @@ public sealed class CreateQueueEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Queues (Admin)")
-        .RequirePermissions(ChatPermissions.Setup.Manage)
+        .RequirePermissions(ChatPermissions.Setup.Create)
         .WithSummary("Chat_CreateQueue")
         .WithDisplayName("Create Queue API")
         .WithDescription(API_DESC.JoinToString("\n"))

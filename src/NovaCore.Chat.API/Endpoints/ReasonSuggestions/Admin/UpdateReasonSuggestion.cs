@@ -16,7 +16,7 @@ public sealed class UpdateReasonSuggestionEndpoint : ICarterModule
         "As a support administrator, I change a reason suggestion's texts, order or active state.",
         "",
         "## Notes",
-        "- Requires permission `chat-service:setups:manage`.",
+        "- Requires permission `chat-service:setups:update`.",
         "- Route values: `id`.",
     ];
 
@@ -37,7 +37,7 @@ public sealed class UpdateReasonSuggestionEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("ReasonSuggestions (Admin)")
-        .RequirePermissions(ChatPermissions.Setup.Manage)
+        .RequirePermissions(ChatPermissions.Setup.Update)
         .WithSummary("Chat_UpdateReasonSuggestion")
         .WithDisplayName("Update Reason Suggestion API")
         .WithDescription(API_DESC.JoinToString("\n"))

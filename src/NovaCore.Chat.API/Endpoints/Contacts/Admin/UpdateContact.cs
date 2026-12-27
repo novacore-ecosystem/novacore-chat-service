@@ -16,7 +16,7 @@ public sealed class UpdateContactEndpoint : ICarterModule
         "As a support agent, I correct a contact's name, email or phone.",
         "",
         "## Notes",
-        "- Requires permission `chat-service:contacts:manage`.",
+        "- Requires permission `chat-service:contacts:update`.",
         "- Route values: `id`.",
     ];
 
@@ -37,7 +37,7 @@ public sealed class UpdateContactEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Contacts (Admin)")
-        .RequirePermissions(ChatPermissions.Contact.Manage)
+        .RequirePermissions(ChatPermissions.Contact.Update)
         .WithSummary("Chat_UpdateContact")
         .WithDisplayName("Update Contact API")
         .WithDescription(API_DESC.JoinToString("\n"))

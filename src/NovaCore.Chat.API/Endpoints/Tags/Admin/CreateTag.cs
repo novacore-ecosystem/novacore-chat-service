@@ -17,7 +17,7 @@ public sealed class CreateTagEndpoint : ICarterModule
         "As a support administrator, I create a label for support conversations.",
         "",
         "## Notes",
-        "- Requires permission `chat-service:setups:manage`.",
+        "- Requires permission `chat-service:setups:create`.",
         "- `code` is unique (409 when used). `color` is a display color.",
     ];
 
@@ -37,7 +37,7 @@ public sealed class CreateTagEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Tags (Admin)")
-        .RequirePermissions(ChatPermissions.Setup.Manage)
+        .RequirePermissions(ChatPermissions.Setup.Create)
         .WithSummary("Chat_CreateTag")
         .WithDisplayName("Create Tag API")
         .WithDescription(API_DESC.JoinToString("\n"))

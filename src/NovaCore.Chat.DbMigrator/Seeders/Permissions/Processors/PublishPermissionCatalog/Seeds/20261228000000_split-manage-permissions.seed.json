@@ -1,0 +1,13 @@
+{
+  "added": [
+    { "key": "chat-service:setups:create", "group": "chat-setup", "providers": ["Role", "User"] },
+    { "key": "chat-service:setups:update", "group": "chat-setup", "providers": ["Role", "User"] },
+    { "key": "chat-service:contacts:update", "group": "chat-contact", "providers": ["Role", "User"] },
+    { "key": "chat-service:dead-letters:retry", "group": "chat-dead-letter", "providers": ["Role", "User"] }
+  ],
+  "removed": [
+    "chat-service:setups:manage",
+    "chat-service:contacts:manage",
+    "chat-service:dead-letters:manage"
+  ]
+}

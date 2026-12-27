@@ -17,7 +17,7 @@ public sealed class UpdateTagEndpoint : ICarterModule
         "As a support administrator, I rename, recolor, reorder or deactivate a label.",
         "",
         "## Notes",
-        "- Requires permission `chat-service:setups:manage`.",
+        "- Requires permission `chat-service:setups:update`.",
         "- Route values: `id`.",
     ];
 
@@ -39,7 +39,7 @@ public sealed class UpdateTagEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Tags (Admin)")
-        .RequirePermissions(ChatPermissions.Setup.Manage)
+        .RequirePermissions(ChatPermissions.Setup.Update)
         .WithSummary("Chat_UpdateTag")
         .WithDisplayName("Update Tag API")
         .WithDescription(API_DESC.JoinToString("\n"))

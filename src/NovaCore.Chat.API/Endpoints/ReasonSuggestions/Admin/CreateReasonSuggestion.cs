@@ -16,7 +16,7 @@ public sealed class CreateReasonSuggestionEndpoint : ICarterModule
         "As a support administrator, I add a suggested reason customers can pick when asking for help.",
         "",
         "## Notes",
-        "- Requires permission `chat-service:setups:manage`.",
+        "- Requires permission `chat-service:setups:create`.",
         "- `texts` is keyed by language code. `code` is unique (409 when used).",
     ];
 
@@ -35,7 +35,7 @@ public sealed class CreateReasonSuggestionEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("ReasonSuggestions (Admin)")
-        .RequirePermissions(ChatPermissions.Setup.Manage)
+        .RequirePermissions(ChatPermissions.Setup.Create)
         .WithSummary("Chat_CreateReasonSuggestion")
         .WithDisplayName("Create Reason Suggestion API")
         .WithDescription(API_DESC.JoinToString("\n"))

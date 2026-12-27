@@ -11,7 +11,7 @@ public sealed class MakeDefaultQueueEndpoint : ICarterModule
         "As a support administrator, I choose the queue that receives conversations when none is named.",
         "",
         "## Notes",
-        "- Requires permission `chat-service:setups:manage`.",
+        "- Requires permission `chat-service:setups:update`.",
         "- Route values: `id`.",
     ];
 
@@ -27,7 +27,7 @@ public sealed class MakeDefaultQueueEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Queues (Admin)")
-        .RequirePermissions(ChatPermissions.Setup.Manage)
+        .RequirePermissions(ChatPermissions.Setup.Update)
         .WithSummary("Chat_MakeDefaultQueue")
         .WithDisplayName("Make Default Queue API")
         .WithDescription(API_DESC.JoinToString("\n"))

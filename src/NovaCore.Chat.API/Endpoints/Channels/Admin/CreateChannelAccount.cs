@@ -23,7 +23,7 @@ public sealed class CreateChannelAccountEndpoint : ICarterModule
         "As an admin, I connect a Zalo Official Account so customer messages reach the support queue.",
         "",
         "## Notes",
-        "- Requires permission `chat-service:setups:manage`.",
+        "- Requires permission `chat-service:setups:create`.",
         "- `externalId` is the Official Account id; `appId` and `secretKey` verify incoming events; `accessToken` sends replies and `refreshToken` renews it automatically (access token lasts about 25 hours on Zalo).",
         "- `queueId` is optional; empty uses the default queue. The same account cannot be connected twice (409).",
         "",
@@ -51,7 +51,7 @@ public sealed class CreateChannelAccountEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Channels (Admin)")
-        .RequirePermissions(ChatPermissions.Setup.Manage)
+        .RequirePermissions(ChatPermissions.Setup.Create)
         .WithSummary("Chat_CreateChannelAccount")
         .WithDisplayName("Create Channel Account API")
         .WithDescription(API_DESC.JoinToString("\n"))

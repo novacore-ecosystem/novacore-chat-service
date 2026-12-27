@@ -17,7 +17,7 @@ public sealed class UpdateQueueEndpoint : ICarterModule
         "As a support administrator, I rename, reorder or deactivate a queue.",
         "",
         "## Notes",
-        "- Requires permission `chat-service:setups:manage`.",
+        "- Requires permission `chat-service:setups:update`.",
         "- Route values: `id`.",
     ];
 
@@ -39,7 +39,7 @@ public sealed class UpdateQueueEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Queues (Admin)")
-        .RequirePermissions(ChatPermissions.Setup.Manage)
+        .RequirePermissions(ChatPermissions.Setup.Update)
         .WithSummary("Chat_UpdateQueue")
         .WithDisplayName("Update Queue API")
         .WithDescription(API_DESC.JoinToString("\n"))

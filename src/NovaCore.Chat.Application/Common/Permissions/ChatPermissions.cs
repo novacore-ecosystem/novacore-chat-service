@@ -20,16 +20,18 @@ public static class ChatPermissions
     {
         /// <summary>Read the queues and labels</summary>
         public const string View = "chat-service:setups:view";
-        /// <summary>Change queues, labels and reason suggestions</summary>
-        public const string Manage = "chat-service:setups:manage";
+        /// <summary>Create</summary>
+        public const string Create = "chat-service:setups:create";
+        /// <summary>Change</summary>
+        public const string Update = "chat-service:setups:update";
     }
 
     public static class Contact
     {
         /// <summary>Read customer contacts</summary>
         public const string View = "chat-service:contacts:view";
-        /// <summary>Change customer contacts</summary>
-        public const string Manage = "chat-service:contacts:manage";
+        /// <summary>Change</summary>
+        public const string Update = "chat-service:contacts:update";
     }
 
     public static class SystemMessage
@@ -43,6 +45,6 @@ public static class ChatPermissions
         /// <summary>Read events that kept failing</summary>
         public const string View = "chat-service:dead-letters:view";
         /// <summary>Run failed events again</summary>
-        public const string Manage = "chat-service:dead-letters:manage";
+        public const string Retry = "chat-service:dead-letters:retry";
     }
 }
